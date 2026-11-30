@@ -197,5 +197,3 @@ it and importing review files people downloaded before it existed.
 ## Deployment
 
 The site is a GitHub Pages project site, served from `/<repo>/`. The workflow sets `ELEVENTY_PATH_PREFIX` so links get that prefix; locally the prefix is `/`. Colab links point at `EDC-AICC/ai-ds-development` on the `main` branch.
-
-Test Change
