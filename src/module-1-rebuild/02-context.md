@@ -6,7 +6,7 @@ navLabel: Context Is King
 
 {% section "Average weight by unit", "average-weight-by-unit" %}
 
-You are a junior analyst at a hospital. A manager who orders equipment asks for the average patient weight in each unit. You give an AI assistant this request.
+You are an analyst at a hospital. A manager who orders equipment asks for the average patient weight in each unit. You give an AI assistant this request.
 
 > Our patient table has the columns patient_id, unit, age, and weight_kg. Write a script that gives the average patient weight for each unit.
 
