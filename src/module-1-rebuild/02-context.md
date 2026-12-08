@@ -101,7 +101,7 @@ The ICU's average was easy to catch because half its rows were 999. In a unit of
 
 {% section "Readmissions", "readmissions" %}
 
-A hospital administrator wants fewer patients coming back to the hospital within 30 days of going home. She gives an AI assistant the patient records with this request.
+For this next case, a hospital administrator wants fewer patients coming back to the hospital within 30 days of going home. She gives an AI assistant the patient records with this request.
 
 > What best predicts whether a patient comes back to the hospital within 30 days of going home?
 
@@ -132,11 +132,11 @@ An AI could list both reasons a long stay might go with a return visit. It can't
     Anyone who reads the finding needs to know about the policy to read it correctly.
 {% endsort %}
 
-The link between long stays and return visits is real in the records. At this hospital, the length of a stay partly stands in for something the records don't hold, which is whether the patient has support at home.
+The link between long stays and return visits is real in the records. But at this hospital, the length of a stay partly stands in for something the records don't hold: whether the patient has support at home. Without that context, the finding points the hospital in the wrong direction.
 
 {% section "Call times and a sales jump", "call-times-and-a-sales-jump" %}
 
-In each of these cases, a real pattern in a company's data leads to a recommendation.
+In each of these next cases, a real pattern in a company's data leads to a recommendation. As you read, ask yourself what context the AI didn't have, and how it might change the recommendation.
 
 ### The call center
 
