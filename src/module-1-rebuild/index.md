@@ -7,9 +7,7 @@ title: The AI-Enhanced Data Practitioner
 
 AI can write code, clean data, and draft analyses in seconds, so what's left for you to do? Quite a lot! This module looks at how AI is changing data work, and why your critical thinking, judgment, and understanding of your project's context matter more than ever.
 
-Within this module there are four sections and a final reflection. Each section follows the same process. You'll start with a piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
-
-Here's what you'll work through, in order:
+Within this module there are four sections and a final reflection, described below. Each section follows the same process. You'll start with a piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
 
 1. **The Evolving Role.** Watch an AI write a script in thirty seconds. Then figure out what it couldn't have known about your work.
 2. **Context Is King.** Sometimes the math is right and the answer is still wrong. You'll see how that happens in a hospital, a call center, and a hardware chain, and what it takes to catch it.
@@ -17,10 +15,8 @@ Here's what you'll work through, in order:
 4. **Decision Lab.** Now it's your turn. You'll audit an AI's recommendation, decide how much to trust it, and choose what to do next.
 5. **Final Reflection.** Answer three short questions about what you've learned, and turn them in.
 
-Keep one idea in mind throughout the module.
-
 {% callout "highlight" %}
-AI can accelerate data work, but you remain responsible for the quality, context, and consequences of the work.
+Ultimately, this model is about the fact that AI can accelerate data tasks, but you remain responsible for the quality, context, and consequences of the work.
 {% endcallout %}
 
 {% reflect "Before you start, think of the last time you used an AI tool for school, work, or something of your own. What did you check before you used what it gave you?" %}
