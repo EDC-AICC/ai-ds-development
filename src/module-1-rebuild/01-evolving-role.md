@@ -10,13 +10,13 @@ navLabel: The Evolving Role
 Let's start with our first piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
 {% edccallout %}
 
-You work on the analytics team at an online outdoor gear shop. Marketing is planning an early-access sale for the shop's best customers. They ask you for a list of customers grouped by **lifetime value**, which is the total each customer has spent at the shop.
+You work on the analytics team at an online outdoor gear shop. The marketing team is planning an early-access sale for the shop's best customers. They ask you for a list of customers grouped by **lifetime value**, which is the total each customer has spent at the shop.
 
 You give an AI assistant the shop's orders table with this request.
 
 > Here is our orders table. Write a script that totals what each customer has spent and groups the customers into three tiers by that total.
 
-Thirty seconds later it's done. The script runs without an error, and this is what it returns.
+Thirty seconds later and the AI assistant is done. The script runs without an error, and this is what it returns:
 
 {% smalltable "Lifetime value list from the AI's script" %}
 | Customer | Lifetime value | Tier |
