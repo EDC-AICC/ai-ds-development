@@ -3,7 +3,9 @@ order: 2
 title: "Context Is King: Business, Organization, and Users"
 navLabel: Context Is King
 ---
-
+{% callout "highlight" %}
+In the last section, you saw an AI miss something that wasn't in its data. This section is about that something: context. Context is what the numbers don't say, like what a code means, or what was happening outside the dataset. You'll work through cases from a hospital, a call center, and a hardware chain, and decide what context each one needed.
+{% endcallout %}
 {% section "Average weight by unit", "average-weight-by-unit" %}
 
 You are an analyst at a hospital. A manager who orders equipment asks for the average patient weight in each unit. You give an AI assistant this request.
