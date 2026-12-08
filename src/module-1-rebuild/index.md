@@ -28,7 +28,7 @@ This course is built on an industry-informed profile of a role called the AI-Enh
 
 > **The AI-Enhanced Data Practitioner, within an organizational context, leverages, orchestrates, assesses, and innovates with AI technology and systems to accelerate and more effectively support the data lifecycle and data governance to collect, transform, and analyze data, build in-house agentic AI tools and fine-tune models, evaluate and communicate results in order to inform and guide decision-making and produce products/services and increase efficiencies.**
 
-The course looks at different parts of this definition. This first module starts with knowing what AI can speed up, and what you still need to understand, check, and decide.
+The course looks at different parts of this definition. Module 1 starts with knowing what AI can speed up, and what you still need to understand, check, and decide.
 
 {% section "Essential Question and Learning Objectives", "essential-question-and-learning-objectives" %}
 
