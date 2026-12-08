@@ -8,7 +8,7 @@ navLabel: The Evolving Role
 
 {% callout "highlight" %}
 Let's start with our first piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
-{% edccallout %}
+{% endcallout %}
 
 You work on the analytics team at an online outdoor gear shop. The marketing team is planning an early-access sale for the shop's best customers. They ask you for a list of customers grouped by **lifetime value**, which is the total each customer has spent at the shop.
 
@@ -97,6 +97,20 @@ Nothing on the screen pointed to the problem. The script finished, the list look
 [ ] Give the same request to a different AI tool and compare the lists.
     A second tool given only the orders table has the same gap. It can't subtract refunds it has never seen.
 {% endchoice %}
+
+{% callout "highlight" %} A quick note about Human Judgment Checkpoints
+
+You'll see a box like the one below at key moments throughout this course. Here's what it's about.
+
+What is human judgment? It's everything you bring that the AI doesn't: your knowledge of how your organization works, what its terms really mean, who will use the results, and what's at stake if something is wrong. AI works from the information in front of it. You know what's not in front of it.
+
+Why does it matter? AI can produce work that looks polished and runs without errors, and still be wrong for your situation. Code that runs isn't the same as an analysis you can trust. A checkpoint is where you pause and close that gap before anyone acts on the results.
+
+How will they appear? Each checkpoint shows up as a boxed prompt right after a piece of AI-generated work. It has a short scenario line and a set of questions to ask yourself.
+
+What should you do with them? Treat them as a pause to think, not a quiz. Read the work, then go through the questions one at a time. Some may not apply to every situation, and that's fine. The goal is to build a habit you can carry into your own work, so these questions become automatic.
+
+Here's your first one: {% endcallout %}
 
 {% callout "checkpoint", "Human Judgment Checkpoint" %}
 The code runs. Is the analysis ready to use?
