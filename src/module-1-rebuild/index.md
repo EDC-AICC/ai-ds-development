@@ -16,7 +16,7 @@ Within this module there are four sections and a final reflection, described bel
 5. **Final Reflection.** Answer three short questions about what you've learned, and turn them in.
 
 {% callout "highlight" %}
-Ultimately, this model is about the fact that AI can accelerate data tasks, but you remain responsible for the quality, context, and consequences of the work.
+Ultimately, AI can accelerate data tasks, but you remain responsible for the quality, context, and consequences of the work.
 {% endcallout %}
 
 {% reflect "Before you start, think of the last time you used an AI tool for school, work, or something of your own. What did you check before you used what it gave you?" %}
