@@ -30,7 +30,8 @@ This course is built on an industry-informed profile of a role called the AI-Enh
 
 The course looks at different parts of this definition. This first module starts with knowing what AI can speed up, and what you still need to understand, check, and decide.
 
-{% section "Essential Question and Learning Objectives", "essential-question-and-objectives" %}
+{% section "Essential Question and Learning Objectives", "essential-question-and-learning-objectives" %}
+
 Each module in this course focuses on an Essential Question and includes Learning Objectives that will help you answer that question.
 
 ### Module 1's Essential Question
