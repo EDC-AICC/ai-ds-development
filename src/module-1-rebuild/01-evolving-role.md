@@ -100,7 +100,7 @@ Nothing on the screen pointed to the problem. The script finished, the list look
 
 {% callout "highlight" %} A quick note about Human Judgment Checkpoints
 
-Throughout this course, a box like the one below will ask you to pause and think. Human judgment is what you bring that AI doesn't: how your organization works, what its terms really mean, and what's at stake if something is wrong. Think through the questions one at a time. If some don't apply, that's fine. The goal is to make this habit automatic.
+Throughout this course, a box like the one below will ask you to pause and think. Human judgment is what you bring that AI doesn't: how your organization or project works, what its terms really mean, and what's at stake if something is wrong. If some of the questions don't apply, that's fine. The goal is to make your human judgment an automatic habit.
 
 Here's your first one: {% endcallout %}
 
