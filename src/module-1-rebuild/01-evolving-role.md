@@ -6,7 +6,9 @@ navLabel: The Evolving Role
 
 {% section "The lifetime value list", "the-lifetime-value-list" %}
 
+{% callout "highlight" %}
 Let's start with our first piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
+{% edccallout %}
 
 You work on the analytics team at an online outdoor gear shop. Marketing is planning an early-access sale for the shop's best customers. They ask you for a list of customers grouped by **lifetime value**, which is the total each customer has spent at the shop.
 
