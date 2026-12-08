@@ -5,15 +5,17 @@ title: The AI-Enhanced Data Practitioner
 
 {% section "This module", "this-module" %}
 
-AI can now write code, clean data, and draft analyses in seconds. This module is about what that changes in a data practitioner's work, and what stays with you.
+AI can write code, clean data, and draft analyses in seconds, so what's left for you to do? Quite a lot! This module looks at how AI is changing data work, and why your critical thinking, judgment, and understanding of your project's context matter more than ever.
 
-There are four parts and a final reflection. Each part works the same way. You start with a piece of AI-generated work and something to check or work out. Then you read what happened and why.
+Within this module there are four sections and a final reflection. Each section follows the same process. You'll start with a piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
 
-1. **The Evolving Role.** An AI writes a script in thirty seconds. You find out what it couldn't have known.
-2. **Context Is King.** Calculations that are correct and still mean the wrong thing, in a hospital, a call center, and a hardware chain.
-3. **When AI Fails.** Three ways AI-generated work goes wrong, most of them without an error message.
-4. **Decision Lab.** You audit an AI's recommendation yourself and decide what to do with it.
-5. **Final Reflection.** Three short questions that you turn in.
+Here's what you'll work through, in order:
+
+1. **The Evolving Role.** Watch an AI write a script in thirty seconds. Then figure out what it couldn't have known about your work.
+2. **Context Is King.** Sometimes the math is right and the answer is still wrong. You'll see how that happens in a hospital, a call center, and a hardware chain, and what it takes to catch it.
+3. **When AI Fails.** Explore three ways AI-generated work goes wrong. Most of them don't show an error message, so you'll practice spotting them anyway.
+4. **Decision Lab.** Now it's your turn. You'll audit an AI's recommendation, decide how much to trust it, and choose what to do next.
+5. **Final Reflection.** Answer three short questions about what you've learned, and turn them in.
 
 Keep one idea in mind throughout the module.
 
