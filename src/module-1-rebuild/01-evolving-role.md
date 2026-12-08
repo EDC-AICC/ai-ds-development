@@ -3,7 +3,9 @@ order: 1
 title: The Evolving Role of the Data Practitioner
 navLabel: The Evolving Role
 ---
-
+{% callout "highlight" %}
+When AI writes the code in seconds, the work that's left is the work that needs you - the human data practitioner. In this section, you'll start with an AI-generated customer list for an online gear shop and check it before it goes out. Then you'll sort which data jobs AI can handle and which still need you, and finish with a cleaning script that looks fine until you take a closer look.
+{% endcallout %}
 {% section "The lifetime value list", "the-lifetime-value-list" %}
 
 {% callout "highlight" %}
