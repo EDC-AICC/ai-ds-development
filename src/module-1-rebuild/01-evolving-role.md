@@ -100,15 +100,7 @@ Nothing on the screen pointed to the problem. The script finished, the list look
 
 {% callout "highlight" %} A quick note about Human Judgment Checkpoints
 
-You'll see a box like the one below at key moments throughout this course. Here's what it's about.
-
-What is human judgment? It's everything you bring that the AI doesn't: your knowledge of how your organization works, what its terms really mean, who will use the results, and what's at stake if something is wrong. AI works from the information in front of it. You know what's not in front of it.
-
-Why does it matter? AI can produce work that looks polished and runs without errors, and still be wrong for your situation. Code that runs isn't the same as an analysis you can trust. A checkpoint is where you pause and close that gap before anyone acts on the results.
-
-How will they appear? Each checkpoint shows up as a boxed prompt right after a piece of AI-generated work. It has a short scenario line and a set of questions to ask yourself.
-
-What should you do with them? Treat them as a pause to think, not a quiz. Read the work, then go through the questions one at a time. Some may not apply to every situation, and that's fine. The goal is to build a habit you can carry into your own work, so these questions become automatic.
+Throughout this course, a box like the one below will ask you to pause and think. Human judgment is what you bring that AI doesn't: how your organization works, what its terms really mean, and what's at stake if something is wrong. Think through the questions one at a time. If some don't apply, that's fine. The goal is to make this habit automatic.
 
 Here's your first one: {% endcallout %}
 
