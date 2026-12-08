@@ -3,10 +3,12 @@ order: 4
 title: The Human-in-the-Loop Decision Lab
 navLabel: Decision Lab
 ---
-
+{% callout "highlight" %}
+You've seen how AI-generated work goes wrong. Now it's your turn to decide what to do about it. In this section, you'll practice auditing, which means carefully checking an AI's work before anyone acts on it. You'll start with a bus route recommendation, learn three decisions you can make about any AI-generated result, and finish with an audit of your own that you complete and turn in.
+{% endcallout %}
 {% section "The Route 42 report", "the-route-42-report" %}
 
-You are a data analyst at a city transit authority. Leadership wants to cut weekend operating costs and asks which Sunday bus service the city could do without. They estimate that ending one route's Sunday service would save about $120,000 per quarter.
+For this case, you are a data analyst at a city transit authority. Leadership wants to cut weekend operating costs and asks which Sunday bus service the city could do without. They estimate that ending one route's Sunday service would save about $120,000 per quarter.
 
 You give an AI assistant the last 12 weeks of tap-in logs, which record each rider who taps a fare card when boarding, with this request.
 
@@ -157,7 +159,7 @@ The third answer has to be specific. "Check the data" doesn't say what to look a
 
 {% section "Practice: smart meters", "practice-smart-meters" %}
 
-A city utility uses an AI model to review smart meter data from homes across the city. The goal is to find households with unusual energy use, so the city can send them notices about saving energy or charge penalties for excessive use.
+This case will allow you to practice a quick audit. A city utility uses an AI model to review smart meter data from homes across the city. The goal is to find households with unusual energy use, so the city can send them notices about saving energy or charge penalties for excessive use.
 
 The AI lists the 200 addresses with the highest steady power use during weekday daytime hours. It labels them "high-waste" and prepares a batch of penalty notices. The script processed thousands of hourly readings in seconds, with no errors.
 
@@ -177,13 +179,13 @@ The home may be heated with electricity and badly insulated.
 **What verification step is required?** Before any notice goes out, check the 200 addresses against the utility's records of customers who depend on medical equipment, if it keeps them. Then have staff contact a sample of the remaining homes to ask what runs during the day.
 {% endreflect %}
 
-{% section "Your audit", "your-audit" %}
+{% section "Your audit assignment", "your-audit-assignment" %}
 
-This audit is yours to complete and turn in.
+This audit is your assignment to complete and turn in.
 
 ### The background
 
-An enterprise human resources department wants to reduce sudden employee turnover. It asks an AI analytics tool to analyze internal workplace metrics, including badge swipes, email volume, and internal chat frequency, across its offices to identify employees at high risk of leaving.
+A large company's human resources department wants to reduce sudden employee turnover (how often employees suddenly quit). It asks an AI analytics tool to analyze workplace data, such as badge swipes, email volume, and chat activity across its offices, to identify employees at high risk of leaving.
 
 ### The AI-generated report
 
@@ -192,7 +194,7 @@ The AI flags employees who show a sharp decline in internal chat-message volume 
 The database queries run smoothly, the machine-learning classification model achieves 91% accuracy on historical logs, and the dashboard looks ready for executive review.
 
 {% assignment "Your Audit" %}
-Complete the framework on your own before discussing your response with others.
+Use the three questions below to complete your audit. You can't type into this table on the page, so copy the questions into a document or notes app and write your answers there. Then submit your work the way your instructor tells you to. Complete the framework on your own before discussing your response with others.
 
 | What did the AI generate? | What organizational, operational, or human context is missing? | What specific human verification step or prompt adjustment is required? |
 | --- | --- | --- |
