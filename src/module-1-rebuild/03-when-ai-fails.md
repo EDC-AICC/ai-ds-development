@@ -8,7 +8,7 @@ So far, the AI's mistakes came from context it couldn't see. This section looks 
 {% endcallout %}
 {% section "Missing revenue", "missing-revenue" %}
 
-You work in finance at a company that sells to other businesses. Your manager wants the average revenue per account for last quarter. You give an AI assistant the revenue export with this request.
+In this first case, you work in finance at a company that sells to other businesses. Your manager wants the average revenue per account for last quarter. You give an AI assistant the revenue export with this request.
 
 > Clean our revenue export, handle any missing values in the revenue column, and give me the average revenue per account.
 
@@ -82,7 +82,7 @@ Filling blanks with 0 is a convenient default, because it lets every later calcu
 
 {% section "Missing test scores", "missing-test-scores" %}
 
-A school district analyst gives an AI assistant the district's test results with this request.
+For your next case, a school district analyst gives an AI assistant the district's test results with this request.
 
 > Handle the missing test scores so the file can be analyzed.
 
@@ -126,7 +126,7 @@ Replacing missing values with the median is a reasonable method in many datasets
 
 {% section "Names the AI guessed", "names-the-ai-guessed" %}
 
-A product analyst wants a list of the customers who opted into a new beta dashboard. She doesn't show the AI assistant the customer table. She gives it this request.
+This next case introduces a second type of AI failure. In this case, a product analyst wants a list of the customers who opted into a new beta dashboard. She doesn't show the AI assistant the customer table. She gives it this request.
 
 > Write code that lists the customers who opted into the beta dashboard.
 
@@ -175,7 +175,7 @@ An AI that hasn't seen your table can only guess at its column names and values.
 
 {% section "Removing outliers", "removing-outliers" %}
 
-An online store's analyst is building a sales forecast. She gives an AI assistant last week's transactions with this request.
+This final case introduces the third type of AI failure. I this case, an online store's analyst is building a sales forecast. She gives an AI assistant last week's transactions with this request.
 
 > Clean last week's transactions before I build a forecast. Remove any noise.
 
@@ -210,11 +210,11 @@ Before accepting a cleaning step, look at the rows it removed.
 
 {% section "Three kinds of failure", "three-kinds-of-failure" %}
 
-AI-generated data work fails in three ways, and most of them give no error message.
+As you have just seen, AI-generated data work fails in three ways, and most of them give no error message.
 
 - **Silent logic bug.** The code runs and treats a value as meaning something it doesn't. A blank revenue treated as $0 is one.
 - **Hallucination.** The AI uses a name or value that sounds right and doesn't exist in your data or your tools. A column called `beta_user` in a table that calls it `beta_opt_in` is one.
-- **Statistical blind spot.** A standard rule or statistic gets used on data it doesn't suit, such as data with a few huge values. Real bulk orders removed as outliers is one.
+- **Statistical blind spot.** A standard rule or statistic gets used on data where it doesn't fit, such as data with a few huge values. Real bulk orders removed as outliers is one.
 
 {% sort "Each of these is something an AI-written script did. Sort it by the kind of failure.", "Silent logic bug", "Hallucination", "Statistical blind spot" %}
 [3] It reports an average rating of 3 stars when nearly every rating is 1 or 5
@@ -231,15 +231,10 @@ AI-generated data work fails in three ways, and most of them give no error messa
     The AI had never seen the company's code, and the name sounded like something it would have.
 {% endsort %}
 
-Two more statistical blind spots have names you will meet in later work.
-
-- **Class imbalance** is when one group is far larger than the other. If 2% of transactions are fraud, a model that calls every transaction honest is 98% accurate and catches no fraud.
-- **Data leakage** is when a model is built with information it wouldn't have at the moment it has to predict. A model that predicts who will cancel, using a column that is only filled in after a customer cancels, is one example.
-
 {% callout "checkpoint", "Human Judgment Checkpoint" %}
-**Zero errors does not equal correct logic.**
+**It is important to remember that zero errors does not equal correct logic.**
 
-Before accepting AI-generated code or analysis, ask yourself:
+Before accepting AI-generated code or analysis, build your judgment habit by asking yourself the following questions:
 
 - Does the code perform the task I intended?
 - Does it use the correct fields and definitions?
