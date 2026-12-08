@@ -109,7 +109,6 @@ The code runs. Is the analysis ready to use?
 
 Ask yourself:
 
-- What did AI accelerate?
 - What assumptions did AI make?
 - What organizational definitions or rules were missing?
 - How could those missing rules change the result?
@@ -142,6 +141,9 @@ Here are six things that have to happen before the list goes to marketing.
 The three jobs on the "Needs you" side were part of data work before AI. They used to share the day with hours of writing and debugging code. With the code written in seconds, they take up a larger share of the work.
 
 {% section "A cleaning script", "a-cleaning-script" %}
+{% callout "highlight" %}
+The gear shop's problem was a table the AI never saw. Here's another way AI can miss something. This time you're at a different organization, and the AI only sees a small slice of the data.
+{% endcallout %}
 
 You do data work for a subscription service that is moving to a new billing system. You show an AI the first three rows of the customer export, with this request.
 
