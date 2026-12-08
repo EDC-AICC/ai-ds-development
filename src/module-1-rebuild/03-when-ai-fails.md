@@ -3,7 +3,9 @@ order: 3
 title: "When AI Fails: Risks, Hallucinations, and Silent Logic Bugs"
 navLabel: When AI Fails
 ---
-
+{% callout "highlight" %}
+So far, the AI's mistakes came from context it couldn't see. This section looks at mistakes that come from the AI's own choices: a convenient default, a name that sounds right, or a standard rule applied to data where it doesn't work. Most of them run without an error message, so nothing warns you. You'll work through four cases, then learn names for the three kinds of failure so you can notice (and fix) them in your own work.
+{% endcallout %}
 {% section "Missing revenue", "missing-revenue" %}
 
 You work in finance at a company that sells to other businesses. Your manager wants the average revenue per account for last quarter. You give an AI assistant the revenue export with this request.
