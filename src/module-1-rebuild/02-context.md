@@ -166,7 +166,7 @@ The totals the AI was given didn't say what was sold, and nothing in the sales d
 {% endreflect %}
 
 {% callout "checkpoint", "Human Judgment Checkpoint" %}
-Before accepting an AI-generated analysis, ask:
+Before accepting an AI-generated analysis, remember that you are building a habit of using your human judgment. Ask yourself the following questions:
 
 1. What do these data actually represent?
 2. Are there organizational conventions or coding rules that the AI does not know?
