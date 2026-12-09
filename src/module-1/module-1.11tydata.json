@@ -1,13 +1,13 @@
 {
   "layout": "shell.njk",
   "module": {
-    "key": "m1r",
-    "label": "Module 1 (rebuild)",
-    "title": "The AI-Enhanced Data Practitioner (rebuild)",
-    "url": "/module-1-rebuild/",
-    "rank": 1.5,
-    "kicker": "Module 01 \u00b7 rebuild",
+    "key": "m1",
+    "label": "Module 1",
+    "title": "The AI-Enhanced Data Practitioner",
+    "url": "/module-1/",
+    "rank": 1,
+    "kicker": "Module 01 \u00b7 draft",
     "blurb": "In this module, you will explore how AI is changing data work and why your judgment matters. You'll check AI-generated work for problems it can't catch on its own, such as missing context and mistakes that don't show an error message, and practice deciding whether to accept, fix, or reject what AI gives you.",
-    "status": "Rebuild \u00b7 for review"
+    "status": "Full draft"
   }
 }
