@@ -4,35 +4,118 @@ title: Stakeholders, Users, Goals, and Success Criteria
 navLabel: Stakeholders and Success
 ---
 
-{% section "Who Needs to Be Considered?", "who-needs-to-be-considered" %}
+{% section "A pilot that cut waste", "a-pilot-that-cut-waste" %}
 
-You will often hear the word **stakeholder** in workplace data projects. A **stakeholder** is someone who has an interest in the work or may be affected by its outcome. A **user** is the person or group who will actually use the analysis, recommendation, or tool to take an action or make a decision. These roles are not always the same person.
+You are on the analytics team at a 60-store grocery chain that wants to reduce the produce it throws away. Before changing anything across all its stores, the chain runs a pilot. For one month, one store cuts its produce orders. These are that store's weekly numbers before and during the pilot.
 
-In the grocery-chain example, reducing waste affects more than the executive who requested the project. Inventory managers, data teams, store employees, customers, and food-safety staff may all have different needs and concerns. Review the graphic below to see the different people and roles you may need to consider when framing a data problem, along with the questions and concerns each brings to the work.
+{% smalltable "One store's weekly numbers" %}
+| measure | before the pilot | during the pilot |
+| --- | --- | --- |
+| Produce thrown away | $4,000 | $1,000 |
+| Produce sales | $50,000 | $44,000 |
+| Products out of stock at closing | 2% | 9% |
+| Complaints about empty shelves | 5 | 40 |
+| Staff hours spent on markdowns | 10 | 6 |
+{% endsmalltable %}
 
-{% figure "module2-stakeholders.svg", "Stakeholder types, a question to ask, an example, and what they care about. Decision owner: who can approve or change what happens? Example, Regional Inventory Director. Cares whether ordering, markdown, or other practices should change. Data owner or steward: who manages or defines the data? Example, Retail Data/IT Team. Cares whether the data are valid and terms such as waste are correctly understood. Affected parties: who experiences the real-world effects? Example, customers and store employees. Customers may find empty shelves; employees may face added work or complaints. Risk or compliance owner: who sets limits on what is allowed? Example, food-safety or compliance staff. Cares about food safety, regulations, privacy, and other unacceptable risks. Primary user: who will actually use the analysis or recommendation? Example, Store Inventory Manager. Needs useful recommendations that can be acted on during day-to-day work." %}
+{% answer "By how many dollars a week did the pilot cut the produce the store throws away?", "3000 | 3k | 3 thousand" %}
+Hint: Subtract the amount thrown away during the pilot from the amount thrown away before it.
+If 1000: $1,000 is what the store still throws away each week. Subtract it from the $4,000 before the pilot.
+If 6000: $6,000 is how far weekly produce sales fell. Use the row for produce thrown away.
+If 75: 75% is the size of the cut as a percentage. The question asks for dollars.
+$3,000 a week. The store went from throwing away $4,000 of produce to $1,000, which is a cut of 75%.
+{% endanswer %}
 
-{% section "Goals: What Are You Actually Trying to Improve?", "goals" %}
+{% reflect "The request was to reduce produce waste, and the pilot cut it by 75%. Would you tell the chain to roll the pilot out to all 60 stores?" %}
+I wouldn't yet. Weekly produce sales fell by $6,000. Products out of stock at closing went from 2% to 9%, and complaints about empty shelves went from 5 to 40.
 
-Different stakeholders may define success differently. A project can improve one number and still fail overall. For example, a grocery chain could dramatically reduce produce waste by ordering much less produce. But if customers frequently find empty shelves, that would not be a successful result. A stronger goal might be:
+Waste improved, and the store got worse for its customers. Whether that counts as a success depends on who you ask.
+{% endreflect %}
 
-> **Minimize the cost of avoidable produce waste while maintaining the required level of product availability.**
+{% choice "Under which goal would the pilot not count as a success?" %}
+[ ] Reduce the cost of produce waste by at least half.
+    The pilot cut waste by 75%, so it meets this goal. Sales and empty shelves aren't part of it.
+[x] Minimize the cost of avoidable produce waste while maintaining the required level of product availability.
+    Products out of stock at closing went from 2% to 9% during the pilot, so availability was not maintained. A project can improve one number and still fail overall. This goal protects what customers find on the shelves as well as cutting waste, and a goal worded this way would have caught the problem before a rollout.
+[ ] Reduce the cost of produce waste by at least half while keeping staff hours spent on markdowns from rising.
+    This goal protects staff time as well as cutting waste. Markdown hours fell from 10 to 6, so the pilot meets it. Sales and empty shelves aren't part of it.
+[ ] Reduce the cost of produce waste by at least half while keeping empty-shelf complaints under 50 a week in each store.
+    Complaints rose from 5 a week to 40, which is still under 50, so the pilot meets this goal. The number chosen for the limit decides the verdict.
+{% endchoice %}
 
-This goal recognizes the needs of more than one stakeholder.
+{% section "Stakeholders and users", "stakeholders-and-users" %}
 
-{% section "Defining Success Criteria", "defining-success-criteria" %}
+You are on the analytics team at a grocery chain that wants to reduce produce waste. Your team plans to send each store a daily list of products that are likely to spoil, so the store's orders can be adjusted.
 
-**Success criteria** are measurable conditions that tell you whether the project actually worked. Instead of saying simply, "reduce waste," you need to decide what successful improvement would look like.
+{% reflect "List everyone you can think of who would be affected by that daily list, or who would have a say in it." %}
+The person in each store who places the produce order and would work from the list. The director who decides how stores are allowed to order. The data team that produces the numbers behind the list. Food-safety staff, who set rules about what can be sold. Customers, who find the shelves full or empty. Store employees, who restock the shelves and hear the complaints.
+{% endreflect %}
 
-| Success Criterion | What It Measures | Example |
-|---|---|---|
-| **Waste reduction** | Reduction in produce discarded because of spoilage or overstock | At least X% reduction in waste |
-| **Waste cost reduction** | Financial value of avoided waste | At least $X in annual savings |
-| **Availability maintained** | Whether customers can still find expected products | Stockout rate does not increase by more than X% |
-| **Sales maintained** | Whether waste reduction causes lost sales | Produce sales remain within +/- X% of previous sales |
-| **Decision adoption** | Whether inventory planners actually use the recommendations | At least X% of eligible recommendations are reviewed or acted upon |
-| **Prediction performance** | Whether the analytical system is reliable enough to be useful | Meets an agreed accuracy or reliability target |
-| **Operational feasibility** | Whether the recommendations can actually be carried out | Recommendations respect supplier, shelf-life, and ordering limits |
+You will often hear the word **stakeholder** in workplace data projects. A stakeholder is someone who has an interest in the work or may be affected by its outcome. A **user** is the person or group who will actually use the analysis, recommendation, or tool to take an action or make a decision. The user and the other stakeholders are often different people.
+
+Here are five kinds of stakeholder to look for when you frame a data problem. Each one comes with a question to ask.
+
+- **Decision owner.** Who can approve or change what happens? At the grocery chain this is the Regional Inventory Director, who cares whether ordering, markdown, or other practices should change.
+- **Data owner or steward.** Who manages or defines the data? This is the Retail Data/IT Team, who care whether the data are valid and whether terms such as "waste" are correctly understood.
+- **Affected parties.** Who experiences the real-world effects? Customers may find empty shelves, and store employees may face added work or complaints.
+- **Risk or compliance owner.** Who sets limits on what is allowed? Food-safety or compliance staff care about food safety, regulations, privacy, and other unacceptable risks.
+- **Primary user.** Who will actually use the analysis or recommendation? This is the Store Inventory Manager, who needs useful recommendations that can be acted on during day-to-day work.
+
+{% choice "Each store gives produce that is near the end of its shelf life to a local food bank. If the daily list works, the stores will have less to give. Which kind of stakeholder is the food bank?" %}
+[ ] Decision owner
+    The food bank has no say in how the stores order.
+[ ] Data owner or steward
+    The food bank doesn't manage or define the chain's data.
+[x] Affected party
+    The food bank never sees the list, and what it receives changes because of it. Affected parties can be outside the organization, which makes them easy to leave out.
+[ ] Risk or compliance owner
+    The food bank doesn't set limits on what the stores are allowed to do.
+[ ] Primary user
+    The primary user works from the list. The food bank never sees it.
+{% endchoice %}
+
+{% section "Success criteria", "success-criteria" %}
+
+A grocery chain wants to reduce produce waste. In a one-month pilot, one store cut its produce orders. These are that store's weekly numbers before and during the pilot.
+
+{% smalltable "One store's weekly numbers" %}
+| measure | before the pilot | during the pilot |
+| --- | --- | --- |
+| Produce thrown away | $4,000 | $1,000 |
+| Produce sales | $50,000 | $44,000 |
+| Products out of stock at closing | 2% | 9% |
+| Complaints about empty shelves | 5 | 40 |
+| Staff hours spent on markdowns | 10 | 6 |
+{% endsmalltable %}
+
+Over the pilot, produce thrown away fell by 75% and produce sales fell by 12%.
+
+{% sort "Suppose the chain had agreed on these five success criteria before the pilot began. Did the pilot meet each one?", "The pilot met it", "The pilot missed it" %}
+[1] Produce thrown away falls by 70% or more
+    It fell by 75%.
+[2] Products out of stock at closing stay under 5%
+    Out-of-stock products were at 9% during the pilot.
+[1] Produce sales fall by 15% or less
+    Sales fell by 12%.
+[1] Complaints about empty shelves stay under 50 a week
+    Complaints rose from 5 a week to 40, which is still under 50.
+[2] Produce sales fall by 5% or less
+    Sales fell by 12%, which is more than 5%.
+{% endsort %}
+
+**Success criteria** are measurable conditions that tell you whether the project actually worked. Instead of saying simply "reduce waste," you decide what successful improvement would look like.
+
+The pilot passes a sales criterion set at 15% and misses one set at 5%. The number matters as much as the measure, and the stakeholders have to agree on it before the work starts. Criteria about sales, stock, and complaints are guardrails. They limit what the project is allowed to make worse.
+
+These are kinds of success criteria the grocery project could use. Each X is a number the stakeholders would agree on.
+
+- **Waste reduction.** Reduction in produce discarded because of spoilage or overstock. Example: at least X% reduction in waste.
+- **Waste cost reduction.** Financial value of avoided waste. Example: at least $X in annual savings.
+- **Availability maintained.** Whether customers can still find expected products. Example: stockout rate does not increase by more than X%.
+- **Sales maintained.** Whether waste reduction causes lost sales. Example: produce sales remain within +/- X% of previous sales.
+- **Decision adoption.** Whether inventory planners actually use the recommendations. Example: at least X% of eligible recommendations are reviewed or acted upon.
+- **Prediction performance.** Whether the analytical system is reliable enough to be useful. Example: meets an agreed accuracy or reliability target.
+- **Operational feasibility.** Whether the recommendations can actually be carried out. Example: recommendations respect supplier, shelf-life, and ordering limits.
 
 Success criteria should reflect real organizational conditions. A recommendation that cannot reach the user in time to act, for example, may not be useful even if the analysis itself is accurate.
 
@@ -59,11 +142,13 @@ Those actions might improve the **on-time percentage** while making the service 
 | **Data and IT teams** | Stable definitions, good data coverage, and reliable systems | Missing data may affect some routes or equipment more than others. |
 | **City or regulator** | Equitable and accountable public service | Budget goals may outweigh access needs. |
 
-### Active Learning: Stakeholder, User, Goal, and Success Criterion Activity
+### Stakeholder, User, Goal, and Success Criterion Activity
+
+Click on each item below and follow the instructions to complete the activity.
 
 {% accordion %}
 {% fold "Step 1" %}
-Review the stakeholder table. Notice how the goal and risk change depending on whose perspective you consider.
+Review the stakeholder table above. Notice how the goal and risk change depending on whose perspective you consider.
 {% endfold %}
 {% fold "Step 2" %}
 Ask AI to identify:
@@ -95,35 +180,59 @@ Check whether AI:
 - Which conflict requires a human value, policy, or organizational decision?
 {% endtryit %}
 
-{% section "AI Output Critique: The \"Efficient\" Recommendation", "ai-output-critique" %}
+{% section "Critique: removing bus stops", "critique-removing-bus-stops" %}
 
-Suppose AI recommends: **"To improve on-time performance, remove stops with fewer than 10 daily boardings and limit dwell time at each stop to 30 seconds."** Before accepting the recommendation, consider the questions below. Click each one to reveal a possible answer.
+A city transit agency wants its buses to be on time more often. A bus counts as on time if it arrives within an approved time window at selected locations.
 
-{% q "What stakeholders are missing?" %}
-Riders, people with disabilities, bus operators, accessibility advocates, and possibly city or regulatory representatives may need to be considered.
-{% endq %}
+The agency gives an AI assistant each bus's arrival and departure times at every stop and the daily boardings at each stop. It asks for the two changes that would raise the on-time percentage most. This is the AI's recommendation.
 
-{% q "What assumptions are built into the 10-rider threshold?" %}
-The recommendation assumes that a stop with fewer than 10 daily riders is not important enough to keep. But low ridership does not tell you **who** uses the stop or whether it provides essential access to work, health care, school, or another service.
-{% endq %}
+> To improve on-time performance, remove stops with fewer than 10 daily boardings and limit dwell time at each stop to 30 seconds. Check the effect on riders with limited mobility before removing stops.
 
-{% q "What additional information would you need to understand whether a stop is important?" %}
-You might examine when people use the stop, transfer connections, accessibility needs, nearby destinations, alternative transportation, cancellations, and whether particular riders depend heavily on that stop.
-{% endq %}
+Dwell time is how long a bus waits at a stop.
 
-{% q "What parts of this decision should not be delegated to AI?" %}
-AI should not decide whose access is important enough to protect or what tradeoff between efficiency, accessibility, cost, and public service is acceptable. Those decisions require human judgment and organizational accountability.
-{% endq %}
+{% reflect "The recommendation treats a stop with fewer than 10 daily boardings as one the route can lose. What does a boarding count leave out about a stop, and who should be asked before any stop is removed?" %}
+It leaves out who uses the stop, and whether the stop gives someone essential access to work, health care, school, or another service.
 
-{% section "Key Takeaways", "key-takeaways" %}
+To understand whether a stop is important, you might look at when people use it, transfer connections, accessibility needs, nearby destinations, other ways to make the trip, cancellations, and whether particular riders depend heavily on that stop.
 
-{% callout "takeaways", "Key Takeaways" %}
-- Improving a single metric can sometimes make the real-world result worse.
-- The primary user, decision owner, and people affected by the work may be different.
-- Success criteria should consider multiple stakeholders and should be measurable.
-- AI can help identify stakeholders, but it cannot decide **whose needs should govern a conflict**.
-{% endcallout %}
+The people to ask include riders, people with disabilities, bus operators, accessibility advocates, and city or regulatory representatives.
+{% endreflect %}
 
-### Before You Continue
+The recommendation would raise the number the AI was asked to raise, and the AI flagged a risk to riders with limited mobility. It had arrival times and boarding counts. It had nothing on who uses each stop, so it couldn't say which stops those riders depend on.
 
-You now have a clearer problem, know who needs to be considered, and have defined what success might look like. The next question is: **Do you actually have the information you need to solve the problem responsibly?** Having data does not automatically mean you have the **right** data, or that you can appropriately use it.
+Some of the open questions about this recommendation could be settled with more data. Others stay open however much data the agency collects.
+
+{% sort "Sort each open question about the recommendation.", "More data could settle it", "People have to decide it" %}
+[1] How many riders at each low-ridership stop use a wheelchair or another mobility device
+    The agency could count this, by survey or from ramp use.
+[1] How long a rider using a wheelchair ramp takes to board
+    Boarding times can be measured.
+[2] Whether a faster trip for most riders is worth a longer walk for a few
+    Data can show how many riders gain and how many lose. Whether the trade is acceptable is a judgment about values.
+[2] How few daily boardings a stop can have and still be kept
+    The cutoff is a rule the agency sets. Data can show what each cutoff would remove, and someone still has to pick one.
+[2] Which riders' stops are kept even when few people board there
+    This is a decision about whose needs the service protects. The agency and the public it answers to have to make it.
+[1] Whether removing the stops would raise the on-time percentage at all
+    The agency could try it on one route and measure the result.
+[2] How much lateness is acceptable in order to keep every stop
+    This is a tradeoff between two things the agency wants. Someone accountable for the service has to choose.
+[1] Which low-ridership stops are places where riders change to another route
+    Transfers can be counted at each stop.
+{% endsort %}
+
+AI should not decide whose access is important enough to protect, or what tradeoff between efficiency, accessibility, cost, and public service is acceptable. Those decisions require human judgment and organizational accountability.
+
+{% section "Pause and answer", "pause-and-answer" %}
+
+These are just for you. They aren't saved or turned in.
+
+{% reflect "A college plans to use an AI tool that flags students who are at risk of failing a course, so advisors can contact them early. Name a decision owner, a primary user, and one person or group who is affected without using the tool." %}
+The decision owner could be the dean who approves using the tool. The primary users are the advisors, who get the flags and contact students. The students who are flagged are affected without using the tool, and so are the instructors whose courses produce the flags.
+
+There are two more to find. An office that manages student records would be the data owner, and whoever handles student privacy rules would be the risk or compliance owner.
+{% endreflect %}
+
+{% reflect "Think of a number that a job, a class, or a team of yours was judged by. What did people do to improve the number that didn't improve the real thing?" %}
+Any real example works. A restaurant judged on how fast its tables turn over can rush people through their meals. A class judged on its completion rate can pass work that isn't finished. A warehouse judged on boxes packed per hour can pack them badly.
+{% endreflect %}
