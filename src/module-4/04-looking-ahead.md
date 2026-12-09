@@ -113,9 +113,3 @@ Your deliverable should include:
 Across this course, you have moved through a professional workflow of Understand → Explore → Prepare → Analyze → Share. AI can support work at every stage, but it does not replace the knowledge, context, verification, communication, and judgment you bring to the process.
 
 As an AI-Enhanced Data Practitioner, your goal is not to use AI everywhere. Your goal is to know when it adds value, how to evaluate what it produces, and when a decision, explanation, or responsibility must remain with people.
-
-{% section "Feedback on This Module", "module-feedback" %}
-
-This module is a draft, and what you write here shapes the next revision. Looking back over the whole module, what worked, what confused you, and what would you change?
-
-{% feedback "module" %}

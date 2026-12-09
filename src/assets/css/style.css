@@ -88,6 +88,13 @@ td:empty{height:3.5rem}   /* a blank row is a fill-in row; give it room */
 .smalltable table{min-width:0}
 .smalltable caption{caption-side:top; text-align:left; font-weight:600; font-size:.9rem; padding:0 0 .4rem}
 @media (max-width:560px){ .smalltable th,.smalltable td{padding:.4rem .45rem; font-size:.84rem} }
+/* On a phone, a plain table of up to three columns fits the screen the same
+   way. Wider ones keep their width and scroll sideways inside .tablescroll. */
+@media (max-width:560px){
+  .tablescroll > table:not(:has(tr > :nth-child(4))){min-width:0}
+  .tablescroll > table:not(:has(tr > :nth-child(4))) th,
+  .tablescroll > table:not(:has(tr > :nth-child(4))) td{padding:.4rem .45rem; font-size:.84rem}
+}
 
 .pill{
   font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
@@ -407,10 +414,6 @@ dialog.lightbox img{display:block; max-width:96vw; max-height:92vh; width:auto; 
   border:none; background:rgba(255,255,255,.15); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer;
 }
 .lightbox-close:hover{background:rgba(255,255,255,.3)}
-
-/* {% feedback %}: the Tally form renders light, so it gets a white card */
-.tally-embed-wrapper{margin:2.5rem 0 0; background:#fff; border-radius:8px; padding:8px 16px}
-.tally-embed-wrapper iframe{display:block}
 
 /* ---------- code highlighting ---------- */
 .token.comment,.token.prolog,.token.doctype,.token.cdata{color:var(--code-comment); font-style:italic}

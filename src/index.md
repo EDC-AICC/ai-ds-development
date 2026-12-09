@@ -2,7 +2,7 @@
 layout: base.njk
 isHome: true
 title: AI in Data Science
-kicker: Community college course · six modules
+kicker: Community college course · four modules
 standfirst: >
   Preparing AI-enhanced data practitioners. Students learn to direct AI tools on real data
   work, and to tell whether the result is any good.
