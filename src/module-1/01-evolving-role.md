@@ -12,7 +12,7 @@ When AI writes the code in seconds, the work that's left is the work that needs 
 Let's start with our first piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
 {% endcallout %}
 
-You work on the analytics team at an online outdoor gear shop. The marketing team is planning an early-access sale for the shop's best customers. They ask you for a list of customers grouped by **lifetime value**, which is the total each customer has spent at the shop.
+You work on the analytics team at an online outdoor gear shop. The marketing team is planning an early-access sale for the shop's best customers. They ask you for a list of customers grouped by **lifetime value**. That's just a way of saying how much each customer has spent at the shop in total, from their first order until now. The more someone has spent, the higher their lifetime value.
 
 You give an AI assistant the shop's orders table with this request.
 
