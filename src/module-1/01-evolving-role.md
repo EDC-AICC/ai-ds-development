@@ -60,25 +60,6 @@ $600. Refund 801 returned all $1,150 of order 5177, and refund 803 returned $90 
 
 {% section "What went wrong", "what-went-wrong" %}
 
-At an online outdoor gear shop, you gave an AI assistant the orders table and asked for a script that totals what each customer has spent. It gave Dana Whitfield a lifetime value of $1,840 and put her in the top tier. Her four orders and the shop's refunds table are below.
-
-{% smalltable "Dana Whitfield's orders" %}
-| order_id | order_date | amount |
-| --- | --- | --- |
-| 5012 | 2025-01-14 | $220 |
-| 5177 | 2025-02-02 | $1,150 |
-| 5301 | 2025-03-19 | $180 |
-| 5466 | 2025-04-07 | $290 |
-{% endsmalltable %}
-
-{% smalltable "The shop's refunds table" %}
-| refund_id | order_id | amount |
-| --- | --- | --- |
-| 801 | 5177 | $1,150 |
-| 802 | 5239 | $75 |
-| 803 | 5466 | $90 |
-{% endsmalltable %}
-
 {% reflect "The script ran without an error, and $1,840 is the correct sum of Dana's four orders. Why is it the wrong lifetime value?" %}
 The shop gave $1,240 of it back. Order 5177 was refunded in full and order 5466 in part, so Dana has spent $600. The refunds are in a separate table. The AI was given only the orders table, so its script had nothing to subtract.
 {% endreflect %}
