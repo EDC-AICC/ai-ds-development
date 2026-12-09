@@ -70,7 +70,7 @@ navLabel: When AI Fails     # optional: shorter name for the sidebar and Next bu
 
 The sidebar, breadcrumb, and Back/Next buttons are generated from `order` and `title`. Adding a page means adding a file. Adding a unit means adding a folder and its data file.
 
-`src/module-1-rebuild/` is a rebuild of Module 1, published beside the current draft in `src/module-1/` so the two can be compared. It uses the practice blocks described below. Once a decision is made, it either replaces `src/module-1/` or is deleted; nothing else depends on it.
+Module 1 uses the practice blocks described below. The other modules do not yet.
 
 ## Writing a page
 
@@ -109,7 +109,7 @@ Plain HTML is allowed where markdown falls short.
 | `{% notebook "Title", "file.ipynb" %}…{% endnotebook %}` | Colab link for a notebook in `notebooks/`. |
 | `{% slot "video", "note", "180px" %}` | Placeholder for something not built yet. Kinds: activity, video, notebook, figure, lesson. |
 | `{% todo %}…{% endtodo %}` | Author note, shown muted. |
-| `{% feedback "module" %}` | Feedback form for a module's closing "Feedback on This Module" section, the last section of its last page. Every page also has a Feedback button in the top bar that opens the same form tagged with the module, page and section. |
+| `{% feedback "module" %}` | Feedback form for a module's closing "Feedback on This Module" section, the last section of its last page. |
 
 Snippets are defined in `eleventy.config.js`. Markdown works inside paired snippets.
 

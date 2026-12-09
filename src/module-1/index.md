@@ -3,33 +3,38 @@ order: 0
 title: The AI-Enhanced Data Practitioner
 ---
 
-{% section "Overview", "overview" %}
+{% section "This module", "this-module" %}
 
-<p class="note"><strong>Estimated time:</strong> Approximately 3–4 hours. <em>Optional examples and challenges can be used for additional practice.</em></p>
+AI can write code, clean data, and draft analyses in seconds, so what's left for you to do? Quite a lot! This module looks at how AI is changing data work, and why your critical thinking, judgment, and understanding of your project's context matter more than ever.
 
-Artificial intelligence is changing how data practitioners work. AI can increasingly support tasks such as generating code, preparing data, identifying patterns, creating visualizations, automating processes, and drafting analyses. As AI takes on more of this technical work, your role does not disappear. Instead, more of your attention shifts toward **problem formulation, context, validation, interpretation, and judgment**.
+Within this module there are four sections and a final reflection, described below. Each section follows the same process. You'll start with a piece of AI-generated work that has something specific to check. After you review it and fix any issues you find, you'll see what happened and why.
 
-In this module, you will examine how generative AI is changing the day-to-day workflow of a data practitioner. You will compare where practitioners have traditionally spent much of their time with where their effort shifts when AI becomes part of the workflow.
-
-You will also explore why code and analyses that look technically correct can still be wrong for an organizational problem. You will investigate common failure modes of AI-generated data work, including hallucinations, silent logic bugs, inappropriate defaults, and analytical blind spots. Finally, you will practice a human-in-the-loop approach for deciding when an AI-generated result is ready to use, when it needs additional verification or revision, and when it should be rejected.
-
-Throughout this module, keep one central idea in mind:
+1. **The Evolving Role.** Watch an AI write a script in thirty seconds. Then figure out what it couldn't have known about your work.
+2. **Context Is King.** Sometimes the math is right and the answer is still wrong. You'll see how that happens in a hospital, a call center, and a hardware chain, and what it takes to catch it.
+3. **When AI Fails.** Explore three ways AI-generated work goes wrong. Most of them don't show an error message, so you'll practice spotting them anyway.
+4. **Decision Lab.** Now it's your turn. You'll audit an AI's recommendation, decide how much to trust it, and choose what to do next.
+5. **Final Reflection.** Answer three short questions about what you've learned, and turn them in.
 
 {% callout "highlight" %}
-AI can accelerate data work, but you remain responsible for the quality, context, and consequences of the work.
+Ultimately, AI can accelerate data tasks, but you remain responsible for the quality, context, and consequences of the work.
 {% endcallout %}
 
-{% section "What Is an AI-Enhanced Data Practitioner?", "what-is-an-ai-enhanced-data-practitioner" %}
+{% reflect "Before you start, think of the last time you used an AI tool for school, work, or something of your own. What did you check before you used what it gave you?" %}
+{% endreflect %}
 
-The industry-informed profile that serves as the foundation for this course defines the role this way:
+{% section "The role", "the-role" %}
+
+This course is built on an industry-informed profile of a role called the AI-Enhanced Data Practitioner. The profile defines the role this way.
 
 > **The AI-Enhanced Data Practitioner, within an organizational context, leverages, orchestrates, assesses, and innovates with AI technology and systems to accelerate and more effectively support the data lifecycle and data governance to collect, transform, and analyze data, build in-house agentic AI tools and fine-tune models, evaluate and communicate results in order to inform and guide decision-making and produce products/services and increase efficiencies.**
 
-You will look at different parts of this definition throughout the course. In this module, you will begin with an especially important part of the role: understanding what AI can accelerate while recognizing what **you** still need to understand, evaluate, verify, and decide.
+The course looks at different parts of this definition. Module 1 starts with knowing what AI can speed up, and what you still need to understand, check, and decide.
 
-{% section "Essential Question and Objectives", "essential-question-and-objectives" %}
+{% section "Essential Question and Learning Objectives", "essential-question-and-learning-objectives" %}
 
-### Essential Question
+Each module in this course focuses on an Essential Question and includes Learning Objectives that will help you answer that question.
+
+### Module 1's Essential Question
 
 **How does AI change your work as a data practitioner, and what knowledge and judgment must you continue to provide?**
 
@@ -43,9 +48,3 @@ You will look at different parts of this definition throughout the course. In th
 - Recognize situations requiring significant human expertise, judgment, review, or intervention.
 - Explain why AI-generated data, code, analyses, and recommendations must be critically evaluated.
 - Identify common risks and failure modes in AI-generated data work.
-
-{% section "Module Roadmap", "module-roadmap" %}
-
-Here's what you'll explore in Module 1. Each part builds toward your final Human-in-the-Loop Decision Lab.
-
-{% figure "module1-roadmap.svg", "Module 1 roadmap. Part 1, The Evolving Role of the Data Practitioner, about 45 minutes. Part 2, Context Is King: Business, Organization, and Users, about 60 minutes. Part 3, When AI Fails: Risks, Hallucinations, and Silent Logic Bugs, about 60 minutes. Part 4, Human-in-the-Loop Decision Lab, about 45 minutes." %}

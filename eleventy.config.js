@@ -404,7 +404,7 @@ ${html}
 
   /* Student feedback goes to one Tally form. Its hidden "module" and "part"
      fields get the unit label and page title, so responses stay readable if
-     numbering ever changes; the top-bar dialog also adds "section". */
+     numbering ever changes. */
   const TALLY_FORM = "NpxLEO";
   const tallySrc = (ctx, part) => `https://tally.so/embed/${TALLY_FORM}?` + [
     "alignLeft=1",
@@ -423,17 +423,6 @@ ${html}
     return `<div class="tally-embed-wrapper">
 <iframe data-tally-src="${tallySrc(this.ctx, part)}" loading="lazy" width="100%" height="340" frameborder="0" marginheight="0" marginwidth="0" title="Course feedback"></iframe>
 </div>`;
-  });
-
-  /* {% feedbackButton %}: the top-bar button and the dialog it opens. site.js
-     loads the form on first open and adds the section on screen. */
-  eleventyConfig.addShortcode("feedbackButton", function () {
-    return `<button type="button" class="feedback-btn" data-feedback-open>Feedback</button>
-<dialog class="feedback-dialog" data-feedback data-src="${attr(tallySrc(this.ctx, pagePart(this.ctx)))}" aria-label="Feedback on this page">
-<div class="feedback-head"><p class="feedback-title">Feedback on this page</p><button type="button" class="feedback-close" aria-label="Close" data-feedback-close>×</button></div>
-<p class="feedback-note">What confused you, or what worked? Your note is tagged with this page and the section you are on.</p>
-<div class="feedback-frame"><iframe title="Course feedback" width="100%" height="380" frameborder="0" marginheight="0" marginwidth="0"></iframe></div>
-</dialog>`;
   });
 
   return {

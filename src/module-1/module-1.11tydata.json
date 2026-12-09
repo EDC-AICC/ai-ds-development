@@ -7,7 +7,7 @@
     "url": "/module-1/",
     "rank": 1,
     "kicker": "Module 01 \u00b7 draft",
-    "blurb": "How AI is changing data work, why context decides whether an analysis is right, how AI-generated work fails, and a human-in-the-loop lab for auditing it.",
+    "blurb": "In this module, you will explore how AI is changing data work and why your judgment matters. You'll check AI-generated work for problems it can't catch on its own, such as missing context and mistakes that don't show an error message, and practice deciding whether to accept, fix, or reject what AI gives you.",
     "status": "Full draft"
   }
 }

@@ -116,6 +116,6 @@ As an AI-Enhanced Data Practitioner, your goal is not to use AI everywhere. Your
 
 {% section "Feedback on This Module", "module-feedback" %}
 
-This module is a draft, and what you write here shapes the next revision. Looking back over the whole module, what worked, what confused you, and what would you change? For a thought about one particular page, use the Feedback button at the top of that page.
+This module is a draft, and what you write here shapes the next revision. Looking back over the whole module, what worked, what confused you, and what would you change?
 
 {% feedback "module" %}
