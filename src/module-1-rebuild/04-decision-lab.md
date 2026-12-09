@@ -201,6 +201,5 @@ Use the three questions below to complete your audit. You can't type into this t
 | | | |
 {% endassignment %}
 
-{% discussion "Discussion Question" %}
-**What common workplace situations could cause an employee to have low internal chat activity or low office badge use that have nothing to do with wanting to quit?**
-{% enddiscussion %}
+{% reflect "What common workplace situations could cause an employee to have low internal chat activity or low office badge use that have nothing to do with wanting to quit?" %}
+{% endreflect %}
