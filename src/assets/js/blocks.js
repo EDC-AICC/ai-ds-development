@@ -21,6 +21,29 @@
     return a !== "" && b !== "" && !isNaN(a) && !isNaN(b) && Number(a) === Number(b);
   }
 
+  /* The one number in what was typed, so "3000 dollars", "$3,000 a week",
+     "3k" and "two contracts" are graded as 3000, 3000, 3000 and 2. null when
+     there is no number, or more than one ("2 of the 6"). */
+  var WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+  var MULT = { k: 1e3, thousand: 1e3, million: 1e6 };
+  function theNumber(s) {
+    var t = norm(s).replace(/[a-z]+/g, function (w) { return WORDS.hasOwnProperty(w) ? String(WORDS[w]) : w; });
+    var re = /(^|[^a-z0-9.])(-?\d+(?:\.\d+)?)(?:\s*(k|thousand|million)(?![a-z]))?/g, m, found = [];
+    while ((m = re.exec(t))) {
+      var n = Number(m[2]) * (m[3] ? MULT[m[3]] : 1);
+      if (found.indexOf(n) < 0) found.push(n);
+    }
+    return found.length === 1 ? found[0] : null;
+  }
+  /* Only for an expected answer that is a number: text answers ("Clinic B")
+     are still compared whole. */
+  function sameNumber(expected, typed) {
+    expected = norm(expected);
+    if (expected === "" || isNaN(expected)) return false;
+    var n = theNumber(typed);
+    return n !== null && n === Number(expected);
+  }
+
   /* choice: opening an option closes the others */
   each(document, ".pb-choice", function (root) {
     each(root, ".pb-opt", function (opt) {
@@ -43,14 +66,22 @@
       var typed = input.value;
       if (!norm(typed)) return;
       msg.hidden = false;
-      if (accept.some(function (a) { return same(a, typed); })) {
+      /* What was typed is tried as written first, against the answers and
+         then the "If N:" lines, so "15%" finds "If 15%:" before "If 15:".
+         Then the number in it is tried the same way. */
+      var right = false, nudge = null;
+      [same, sameNumber].forEach(function (match) {
+        if (right || nudge) return;
+        right = accept.some(function (a) { return match(a, typed); });
+        if (right) return;
+        each(root, "[data-when]", function (n) { if (!nudge && match(n.dataset.when, typed)) nudge = n; });
+      });
+      if (right) {
         msg.className = "pb-msg good";
         msg.textContent = "Correct.";
         reveal.open = true;
         return;
       }
-      var nudge = null;
-      each(root, "[data-when]", function (n) { if (!nudge && same(n.dataset.when, typed)) nudge = n; });
       nudge = nudge || root.querySelector("[data-hint]");
       msg.className = "pb-msg warn";
       if (nudge) msg.innerHTML = nudge.innerHTML;

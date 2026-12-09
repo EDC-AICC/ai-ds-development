@@ -3,13 +3,21 @@ order: 0
 title: Framing Data Problems and Understanding Context
 ---
 
-{% section "Overview", "overview" %}
+{% section "This module", "this-module" %}
 
-<p class="note"><strong>Estimated time:</strong> Approximately 3–4 hours</p>
+Good data work begins before you analyze any data. Someone at work says, "We need to reduce waste," "Our buses are running late," or "Can you use AI to help us keep more customers?" Before you open a dataset, write code, or ask AI for a solution, you need to know what problem you are trying to solve.
 
-Good data work begins **before** you start analyzing data. Imagine someone at work says, "We need to reduce waste," "Our buses are running late," or "Can you use AI to help us keep more customers?" Before you open a dataset, write code, or ask AI to recommend a solution, you need to understand what problem you are actually trying to solve.
+There are four parts. In the first three you start with a request, a table, or an AI's recommendation and something to work out. Then you read what happened and why. The fourth is the module's final activity.
 
-In this module, you will practice turning broad workplace questions into clearly defined data problems. You will identify who will use the results, who may be affected by the work, what decision needs to be supported, what success should look like, what data are needed, and what constraints or risks need to be considered. You will also use AI to help generate questions, identify missing information, compare possible approaches, and challenge assumptions. But AI cannot decide on its own which questions matter most, whether a problem is worth solving, or which tradeoffs are acceptable. Those decisions require your knowledge, judgment, and understanding of the organization and the people involved.
+1. **Workplace Request.** A grocery chain's chief operating officer sends one line: "Use AI to reduce produce waste." You work out what to ask before anyone opens the data.
+2. **Stakeholders and Success.** A pilot cuts waste by 75% and makes the store worse for its customers. You decide whether it worked, and for whom.
+3. **Data, Constraints, and Risk.** A count of ended contracts comes out wrong because of something the table's documentation says and the AI never saw. You check what the data means, what the project may use, and what could go wrong.
+4. **AI-Assisted Framing.** You frame a request from a regional parcel delivery network, with AI as a question generator and critical reviewer. The Problem Framing Brief is what you turn in.
+
+AI can help you generate questions, find missing information, compare approaches, and challenge assumptions. Which questions matter most, whether a problem is worth solving, and which tradeoffs are acceptable are decisions that need your knowledge of the organization and the people involved.
+
+{% reflect "Before you start, think of a request you were given at work or in a class that turned out to mean something different from what you first thought. What did you wish you had asked at the start?" %}
+{% endreflect %}
 
 {% section "Essential Question and Objectives", "essential-question-and-objectives" %}
 
@@ -26,9 +34,3 @@ In this module, you will practice turning broad workplace questions into clearly
 - Use AI to generate clarifying questions and explore possible approaches.
 - Critically evaluate AI-generated questions, assumptions, and recommendations.
 - Determine where AI can appropriately support your work and where human judgment is required.
-
-{% section "Module Roadmap", "module-roadmap" %}
-
-Here's what you'll explore in Module 2. Each part builds the skills you'll use to create a clear, decision-ready Problem Framing Brief.
-
-{% figure "module2-roadmap.svg", "Module 2 roadmap. Part 1, From a Workplace Request to a Clear Data Problem: turn a broad request into a problem that is specific enough to guide data work, about 45 minutes. Part 2, Stakeholders, Users, Goals, and Success Criteria: identify who will use and be affected by the work and what successful results should accomplish, about 60 minutes. Part 3, Data, Context, Constraints, Assumptions, and Risk: determine what information is actually usable and what boundaries, unknowns, and risks must be addressed, about 60 minutes. Part 4, AI-Assisted Framing and Human Judgment: bring everything together by creating and reviewing a Problem Framing Brief for a realistic workplace scenario, about 45 minutes." %}

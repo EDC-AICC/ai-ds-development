@@ -118,18 +118,18 @@ This hospital has a policy that the patient records don't mention. A patient wit
 An AI could list both reasons a long stay might go with a return visit. It can't tell which one applies at this hospital, because the policy isn't in the records.
 
 {% sort "The administrator is considering six responses to the AI's finding. With the hospital's policy in mind, sort each one.", "Risky", "Reasonable next step" %}
-[1] Set a maximum length of stay for every unit
-    The patients kept longest are often the ones with nowhere safe to recover. A maximum sends them home sooner.
 [2] Ask the staff who send patients home why some are kept longer
     They apply the policy every day, and they can say how many of the long stays it explains.
+[1] Set a maximum length of stay for every unit
+    The patients kept longest are often the ones with nowhere safe to recover. A maximum sends them home sooner.
 [1] Rate each unit's manager on how short its average stay is
     A unit that cares for more patients without help at home would rate worst for following the policy.
 [2] Have staff record who lacks help at home, then compare return visits
     This checks whether help at home explains the return visits better than the length of the stay does.
-[1] Tell the hospital's board that long stays cause return visits
-    The records show that the two go together. Nothing shows that the stay causes the return, and the board may act as if it does.
 [2] Report the finding together with a note about the policy
     Anyone who reads the finding needs to know about the policy to read it correctly.
+[1] Tell the hospital's board that long stays cause return visits
+    The records show that the two go together. Nothing shows that the stay causes the return, and the board may act as if it does.
 {% endsort %}
 
 The link between long stays and return visits is real in the records. But at this hospital, the length of a stay partly stands in for something the records don't hold: whether the patient has support at home. Without that context, the finding points the hospital in the wrong direction.

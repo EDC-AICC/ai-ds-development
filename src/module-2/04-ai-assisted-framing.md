@@ -4,7 +4,7 @@ title: AI-Assisted Framing and Human Judgment
 navLabel: AI-Assisted Framing
 ---
 
-{% section "AI as a Question Generator and Critical Reviewer", "ai-as-question-generator" %}
+{% section "Final Activity: Regional Parcel Delivery Network", "final-activity-regional-parcel-delivery-network" %}
 
 AI can be useful during problem framing. It can generate questions, organize issues, compare possibilities, and challenge assumptions. But it cannot decide:
 
@@ -14,8 +14,6 @@ AI can be useful during problem framing. It can generate questions, organize iss
 - which decisions people should delegate to an automated system.
 
 In this final activity, you will use AI as a **question generator and critical reviewer**, while you remain responsible for the decisions.
-
-{% section "Final Activity: Regional Parcel Delivery Network", "final-activity-regional-parcel-delivery-network" %}
 
 {% tryit %}
 ### The Workplace Request
@@ -46,24 +44,24 @@ A regional parcel-delivery company has experienced a decline in on-time delivery
 
 {% section "Activity Tasks", "activity-tasks" %}
 
-Work through the four phases in order. The Problem Framing Canvas is in [Appendix A](#appendix-a-problem-framing-canvas) and the three prompts are in the [AI Prompt Sequence](#ai-prompt-sequence).
+Work through the four phases in order.
 
 {% accordion %}
 {% fold "Phase 1: Create Your Own Draft (10 Minutes)" %}
-Without using AI, complete the first six sections of the **Problem Framing Canvas**.
+Without using AI, complete the first six sections of the **[Problem Framing Canvas](#appendix-a-problem-framing-canvas)**.
 
 If you do not know something, **mark it as unknown**. Do not invent information just to complete the form.
 {% endfold %}
 {% fold "Phase 2: Generate Clarifying Questions With AI (10 Minutes)" %}
-Use **Prompt A** to generate additional questions. Review the questions and decide which ones matter most.
+Use **[Prompt A](#ai-prompt-sequence)** to generate additional questions. Review the questions and decide which ones matter most.
 {% endfold %}
 {% fold "Phase 3: Challenge Your Assumptions (10 Minutes)" %}
-Use **Prompt B** to identify assumptions, missing context, and possible harms.
+Use **[Prompt B](#ai-prompt-sequence)** to identify assumptions, missing context, and possible harms.
 {% endfold %}
 {% fold "Phase 4: Review, Critique, and Revise (15 Minutes)" %}
-Use **Prompt C** to review the feasibility of your framing, your measures of success, and your guardrails.
+Use **[Prompt C](#ai-prompt-sequence)** to review the feasibility of your framing, your measures of success, and your guardrails.
 
-Then complete the remaining sections of the Problem Framing Canvas.
+Then complete the remaining sections of the [Problem Framing Canvas](#appendix-a-problem-framing-canvas).
 {% endfold %}
 {% endaccordion %}
 
@@ -134,17 +132,15 @@ Keep only issues that are supported by the scenario or are important enough to v
 
 {% section "Example Draft Problem Framing Statement", "example-draft-problem-framing-statement" %}
 
-A draft statement for this scenario might be:
+A regional parcel-delivery company's chief operating officer has asked its data team to "build an AI system that predicts late deliveries and tells dispatchers what to do." A draft problem framing statement for that request might be:
 
 > For dispatch supervisors at two pilot facilities, identify in-progress routes or packages at high risk of missing the correct customer promise window early enough for an approved operational action. The pilot will examine scan locations and timestamps, in-progress delivery routes, package identifiers, facility load, weather, traffic, and available GPS data.
 >
 > Success will be evaluated by improvement in on-time delivery and dispatcher usefulness, with guardrails for alert volume, privacy, and the prohibition on driver ranking. Before prediction work begins, the data team will validate exception codes, GPS coverage, alert timing, and which interventions are feasible.
 
-Notice what this statement **does not do**.
-
-It does not decide which AI model or technical solution should be used.
-
-The problem comes first. The technical approach comes later.
+{% reflect "The parcel-delivery draft says what the pilot will examine and how it will be evaluated. What does it leave undecided?" %}
+Which AI model or technical solution should be used. The problem comes first. The technical approach comes later.
+{% endreflect %}
 
 ### Decisions You Should Not Delegate to AI
 
@@ -165,7 +161,7 @@ To complete this module, you will create a **one-page Problem Framing Brief**.
 
 Your brief should be understandable to a **nontechnical decision-maker** and specific enough to guide the next stage of the data work. You will also submit:
 
-- a short **AI Use Record** (see [Appendix B](#appendix-b-ai-question-and-recommendation-audit)); and
+- a short **[AI Use Record](#appendix-b-ai-question-and-recommendation-audit)**; and
 - your responses to the reflection questions below.
 
 **Your Problem Framing Brief Should Include:**
@@ -204,10 +200,6 @@ What is one decision in this activity that must remain with you and other people
 
 What is one important assumption you would verify before beginning the data analysis?
 {% endassignment %}
-
-{% section "Coming Next: Module 3", "coming-next-module-3" %}
-
-In this module, you framed the problem and identified the context you need before beginning analysis. In **Module 3: Understanding, Exploring, Preparing, Analyzing, and Sharing Data with AI**, you will carry that work forward into the data itself. Your Problem Framing Brief will help you understand what the data are supposed to represent, what questions you are trying to answer, what limitations to watch for, and what your audience will ultimately need from the results. The next step is to **explore, prepare, analyze, and share the data while continuing to verify the work AI helps you produce**.
 
 {% section "Appendix A: Problem Framing Canvas", "appendix-a-problem-framing-canvas" %}
 
@@ -257,8 +249,6 @@ Possible categories include:
 | **Most important limitation** | Where was AI too general, incorrect, incomplete, biased, or based on an invented assumption? |
 | **Human decision** | What did you decide, and what evidence or stakeholder input supported your decision? |
 
-{% section "Feedback on This Module", "module-feedback" %}
+{% section "Coming Next: Module 3", "coming-next-module-3" %}
 
-This module is a draft, and what you write here shapes the next revision. Looking back over the whole module, what worked, what confused you, and what would you change?
-
-{% feedback "module" %}
+In this module, you framed the problem and identified the context you need before beginning analysis. In **Module 3: Understanding, Exploring, Preparing, Analyzing, and Sharing Data with AI**, you will carry that work forward into the data itself. Your Problem Framing Brief will help you understand what the data are supposed to represent, what questions you are trying to answer, what limitations to watch for, and what your audience will ultimately need from the results. The next step is to **explore, prepare, analyze, and share the data while continuing to verify the work AI helps you produce**.

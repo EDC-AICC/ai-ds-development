@@ -402,29 +402,6 @@ ${html}
     return `<div class="notebook"><h4>${inline(title)}</h4>\n${block(content)}\n${link}</div>`;
   });
 
-  /* Student feedback goes to one Tally form. Its hidden "module" and "part"
-     fields get the unit label and page title, so responses stay readable if
-     numbering ever changes. */
-  const TALLY_FORM = "NpxLEO";
-  const tallySrc = (ctx, part) => `https://tally.so/embed/${TALLY_FORM}?` + [
-    "alignLeft=1",
-    "hideTitle=1",
-    "transparentBackground=1",
-    "dynamicHeight=1",
-    `module=${encodeURIComponent(ctx.module ? ctx.module.label : "")}`,
-    `part=${encodeURIComponent(part)}`,
-  ].join("&");
-  const pagePart = (ctx) => (ctx.order === 0 ? `${ctx.title} (overview)` : ctx.title);
-
-  /* {% feedback "module" %}: the form inline, for the one closing section at
-     the end of a module. Without "module" it is tagged with the page. */
-  eleventyConfig.addShortcode("feedback", function (scope = "") {
-    const part = scope === "module" ? "Whole module" : pagePart(this.ctx);
-    return `<div class="tally-embed-wrapper">
-<iframe data-tally-src="${tallySrc(this.ctx, part)}" loading="lazy" width="100%" height="340" frameborder="0" marginheight="0" marginwidth="0" title="Course feedback"></iframe>
-</div>`;
-  });
-
   return {
     pathPrefix: PATH_PREFIX,
     dir: {
