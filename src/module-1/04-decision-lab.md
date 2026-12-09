@@ -147,10 +147,10 @@ The third answer has to be specific. "Check the data" doesn't say what to look a
     It doesn't say what the review should look for or what to compare the numbers with.
 [1] Ask Route 42's drivers how full the buses were during the six weeks the card readers were broken
     It names who to ask, which weeks, and what you need to learn.
-[2] Validate Route 42's tap-ins against other sources
-    It doesn't say which sources.
 [1] Ask the nursing school how many students have Sunday classes
     It names who to ask and the number you need from them.
+[2] Validate Route 42's tap-ins against other sources
+    It doesn't say which sources.
 [2] Make sure the 12 weeks were representative
     It doesn't say how anyone would find that out, or who to ask.
 [1] Ask the medical center when its Sunday shifts start and how staff get there
