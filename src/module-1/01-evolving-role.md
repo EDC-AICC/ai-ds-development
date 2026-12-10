@@ -123,6 +123,10 @@ Here are six things that have to happen before the list goes to marketing.
 
 The three jobs on the "Needs you" side were part of data work before AI. They used to share the day with hours of writing and debugging code. With the code written in seconds, they take up a larger share of the work.
 
+In this short video, Professor Michael Harris of Bunker Hill Community College walks through that shift.
+
+{% video "1254306812", "How AI changes the data workflow (Michael Harris, 1:16)", "m1-workflows.txt" %}
+
 {% section "A cleaning script", "a-cleaning-script" %}
 {% callout "highlight" %}
 The gear shop's problem was a table the AI never saw. Here's another way AI can miss something. This time you're at a different organization, and the AI only sees a small slice of the data.
