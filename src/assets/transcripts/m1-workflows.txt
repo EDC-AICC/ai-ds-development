@@ -1,0 +1,7 @@
+Hi everyone. I'm Professor Michael Harris, a data analytics professor at Bunker Hill Community College in Boston, and I wanted to talk a little bit about this image. It's comparing a traditional analytics workflow to an AI-augmented workflow, and the AI-augmented workflow is how industry is currently working.
+
+In a traditional analytics workflow, most of the time goes into the mechanics of coding. After formulating the problem, the analyst will spend hours, sometimes days or weeks, writing syntax, cleaning data, merging tables, and debugging errors. This leaves less time for basic validation report, before report generation.
+
+AI changes the location of the bottleneck. In a modern AI-augmented workflow, we still start with the human problem formation, but AI handles the syntax generation quickly in seconds or minutes. That shifts the practitioner's heavy lifting from writing the code to context creation and rigorous validation.
+
+Things like verifying metrics against business goals, checking organizational constraints, auditing outputs for bias and silent errors. AI isn't replacing the analyst. It's elevating the role from a manual coder to a critical auditor, producing the final reporting that's fully verified, sometimes in a fraction of the time it took with traditional coding methods.
