@@ -21,7 +21,7 @@ AI can help you generate questions, find missing information, compare approaches
 
 {% section "Essential Question and Objectives", "essential-question-and-objectives" %}
 
-
+Each module in this course focuses on an Essential Question and includes Learning Objectives that will help you answer that question.
 ### Essential Question
 
 **What do you need to understand before asking AI to analyze data or recommend a solution?**
