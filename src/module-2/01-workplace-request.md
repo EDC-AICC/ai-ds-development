@@ -10,7 +10,7 @@ A one-line request can point to a dozen different problems, and AI can't tell wh
 
 A grocery chain with 60 stores is losing money on produce that spoils and gets thrown away. The chief operating officer sends the analytics team one line: "Use AI to reduce produce waste."
 
-You are on that team. Store employees tell you that earlier attempts to cut waste sometimes left shelves empty and brought customer complaints.
+You are on that team. Store employees tell you that earlier attempts to cut waste often left shelves empty and brought customer complaints.
 
 {% reflect "Before anyone opens the data, what are three questions you would want the chief operating officer or the stores to answer?" %}
 A few good ones. Which stores and which products are included? When does someone need the information in order to act on it? What limits do the stores work within, such as supplier minimum orders or fixed delivery days? What would count as success?
@@ -101,7 +101,7 @@ Framing a problem means answering six questions about it before choosing a tool,
 
 {% section "A framing statement", "a-framing-statement" %}
 
-A problem framing statement says in one sentence who needs to act, on what, within what limits, and how success will be measured. You can use this structure to organize what you know.
+A problem framing statement says in one sentence who needs to act, on what, within what limits, and how success will be measured. You can use this template to organize what you know.
 
 > **[User/Decision Owner] needs to [take an action/make a decision] for [scope], subject to [constraints and policies], with success measured by [outcome/target], so that [organizational benefit], requiring [data, definitions, timing, and context].**
 
@@ -140,9 +140,9 @@ A statement like this is still a **draft**. Before the data work begins, your te
 
 {% section "Where AI can help", "where-ai-can-help" %}
 
-You are on the analytics team at a grocery chain. The chief operating officer has sent a request: "Use AI to reduce produce waste." Before starting, your team has to work out what to ask. An AI assistant can help with some of that work.
+Your team now has a whiteboard full of questions, and an AI assistant could take on some of this work. AI is good at widening the set of questions you consider and organizing them. What it doesn't know is your organization: its data, its rules, and the tradeoffs its leaders are willing to make. That part of the work stays with you.
 
-{% sort "Sort each job by who can do it.", "AI can help", "You decide" %}
+{% sort "Sort each job: can AI help with it, or do you need to decide?", "AI can help", "You decide" %}
 [1] List twenty questions someone might ask about produce waste
     AI is quick at generating possible clarifying questions, including ones you hadn't thought of.
 [2] Decide which five questions to take to the chief operating officer
