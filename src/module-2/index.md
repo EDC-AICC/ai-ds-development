@@ -20,7 +20,7 @@ AI can help you generate questions, find missing information, compare approaches
 {% endreflect %}
 
 {% section "Essential Question and Objectives", "essential-question-and-objectives" %}
-Each module in this course focuses on an Essential Question and includes Learning Objectives that will help you answer that question.
+
 
 ### Essential Question
 
