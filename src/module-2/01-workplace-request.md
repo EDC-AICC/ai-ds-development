@@ -170,20 +170,7 @@ Now you will practice framing a workplace problem yourself.
 {% fold "Step 1: Choose One Workplace Request" %}
 Choose one of these three workplace requests.
 
-<ul style="list-style:none; padding:0; margin:12px 0 16px; display:flex; flex-wrap:wrap; gap:12px;">
-  <li style="flex:1 1 200px; background-color:#E8F7F9; border-left:6px solid #1BB3C1; border-radius:10px; padding:16px 18px; color:#0A1A2A;">
-    <span aria-hidden="true" style="font-size:28px; display:block; margin-bottom:6px;">📺</span>
-    <strong style="font-size:17px;">Streaming Company</strong><br>Subscription cancellations
-  </li>
-  <li style="flex:1 1 200px; background-color:#F1F8E6; border-left:6px solid #8CC63F; border-radius:10px; padding:16px 18px; color:#0A1A2A;">
-    <span aria-hidden="true" style="font-size:28px; display:block; margin-bottom:6px;">🏭</span>
-    <strong style="font-size:17px;">Manufacturer</strong><br>Unexpected machine downtime
-  </li>
-  <li style="flex:1 1 200px; background-color:#FDF1E6; border-left:6px solid #F59E4C; border-radius:10px; padding:16px 18px; color:#0A1A2A;">
-    <span aria-hidden="true" style="font-size:28px; display:block; margin-bottom:6px;">🏥</span>
-    <strong style="font-size:17px;">Hospital Network</strong><br>Missed outpatient appointments
-  </li>
-</ul>
+
 
 - A streaming company wants to reduce the number of customers who cancel their subscriptions.
 - A manufacturer wants to reduce unexpected machine downtime.
