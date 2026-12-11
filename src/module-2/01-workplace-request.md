@@ -161,10 +161,10 @@ Your team now has a whiteboard full of questions, and an AI tool could take on s
 
 AI can widen the set of questions you consider. It ranks them by what is typical for similar companies, so the final choice needs someone who knows your organization.
 
-{% section "Try It: Generate Questions", "try-it-generate-questions" %}
+{% section "Assignment: Generate Questions", "assignment-generate-questions" %}
 
-{% tryit %}
-Now you will practice framing a workplace problem yourself.
+{% assignment %}
+For this assignment, you will practice framing a workplace problem yourself.
 
 {% accordion %}
 {% fold "Step 1: Choose One Workplace Request" %}
@@ -177,14 +177,14 @@ Choose one of these three workplace requests.
 - A hospital network wants to reduce missed outpatient appointments.
 {% endfold %}
 {% fold "Step 2: Think Without AI First" %}
-In a document, note **three questions** that you believe need to be answered before you could create a draft problem statement. **Do this before asking AI.**
+In a document that you will complete and submit, note **three questions** that you believe need to be answered before you could create a draft problem statement. **Do this before asking AI.**
 {% endfold %}
 {% fold "Step 3: Ask AI for Additional Questions" %}
-Next, use the prompt below to interact with AI:
+Next, copy the prompt below into an AI tool of your choice (for example, ChatGPT, Copilot, or Claude):
 
-> Act as a skeptical data analytics team member. The workplace request is: [paste workplace request]. Do not recommend a model or write code. Ask the questions a data practitioner must answer before generating a draft problem statement.
+> Act as a skeptical data analytics team member. The workplace request is: [paste your selected workplace request here]. Do not recommend a model or write code. Ask the questions a data practitioner must answer before generating a draft problem statement.
 >
-> A well-defined problem statement should loosely follow this template: [User/Decision Owner] needs to [take an action/make a decision] for [scope], subject to [constraints and policies], with success measured by [outcome/target], so that [organizational benefit], requiring [data, definitions, timing, and context].
+> A well-defined problem statement should loosely follow this template: [User/Decision Owner] needs to [take an action/make a decision] for [scope], subject to [constraints and policies], with success measured by [outcome/target], so that [workplace benefit], requiring [data, definitions, timing, and context].
 >
 > Organize the questions under: Essential, Useful Later, Premature/Solution-Jumping, and Unsupported/Unverifiable. Put the questions in priority order and briefly explain why each matters.
 
@@ -193,12 +193,13 @@ Next, use the prompt below to interact with AI:
 {% endtip %}
 {% endfold %}
 {% fold "Step 4: Audit the AI's Questions" %}
-Do not assume AI's priorities are correct. Decide which questions **you** would use and why.
+Do not assume AI's priorities are correct! Read the AI response carefully and use your judgment to decide which questions **you** would use and why. Add your new questions and justification to the document with your original questions.
+{% endfold %}
+{% fold "Step 5: Reflect and Respond" %}
+Add the following two questions to your document and respond to each of them thoughtfully based on your experience with the activity.
+- Did an AI-generated question make you think about something you had missed?
+- Did any AI question sound useful but depend on an assumption that was not supported by the scenario?
 {% endfold %}
 {% endaccordion %}
 
-### Reflect
-
-- Did an AI-generated question make you think about something you had missed?
-- Did any AI question sound useful but depend on an assumption that was not supported by the scenario?
-{% endtryit %}
+{% assignment %}
