@@ -163,8 +163,6 @@ AI can widen the set of questions you consider. It ranks them by what is typical
 
 {% section "Try It: Generate Questions", "try-it-generate-questions" %}
 
-{% section "Try It: Generate Questions", "try-it-generate-questions" %}
-
 {% tryit %}
 Now you will practice framing a workplace problem yourself.
 
