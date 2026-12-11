@@ -27,7 +27,7 @@ The team writes its own questions on a whiteboard. Some help the team understand
     This is a choice about how to build a forecast. Nobody has said yet that a forecast is what the stores need.
 [1] What does the chain count as waste: spoiled produce only, or marked-down produce too?
     This is about definitions. Two people who mean different things by "waste" will measure different amounts of it.
-[2] Which stores should pilot the new ordering system first?
+[2] Which stores should try out the new ordering system first?
     This is about rolling out an ordering system. Nobody knows yet which decision should change, so nobody knows whether the stores need one.
 [2] How many years of sales history can we give the model?
     This is a technical detail about a model. Which data matters depends on which decision should change.
@@ -103,7 +103,7 @@ Framing a problem means answering six questions about it before choosing a tool,
 
 A problem framing statement says in one sentence who needs to act, on what, within what limits, and how success will be measured. You can use this template to organize what you know.
 
-> **[User/Decision Owner] needs to [take an action/make a decision] for [scope], subject to [constraints and policies], with success measured by [outcome/target], so that [organizational benefit], requiring [data, definitions, timing, and context].**
+> **[User/Decision Owner] needs to [take an action/make a decision] for [scope], subject to [constraints and policies], with success measured by [outcome/target], so that [workplace benefit], requiring [data, definitions, timing, and context].**
 
 Here is one written for the marketing team at a subscription company.
 
@@ -121,7 +121,7 @@ The chief operating officer of a 60-store grocery chain asked your analytics tea
 | Who will use the result? | Store planners |
 | What can they change? | Order quantities and markdown timing |
 | Which stores and products? | Fresh produce, all 60 stores |
-| How will it start? | With a pilot in a few stores |
+| How will it start? | With a trial run in a few stores |
 | What limits apply? | Supplier lead times, minimum orders, and fixed delivery days |
 | How far ahead? | 14 days |
 | How is success measured? | Lower spoilage cost |
@@ -131,7 +131,7 @@ The chief operating officer of a 60-store grocery chain asked your analytics tea
 {% reflect "Write a problem framing statement for the grocery chain from what your team learned." %}
 Here is one draft. It is written as three sentences in place of the template's one.
 
-> For grocery store planners, identify store-produce-week combinations that are at high risk of spoiling during the next 14 days so planners can adjust order quantities or markdown timing. Evaluate the pilot by reduction in spoilage cost, while guarding against increased stockouts, excessive manual review, or uneven performance across stores. Before choosing an analytical approach, validate the definition of waste, inventory accuracy, supplier lead-time rules, and which actions planners can actually take.
+> For grocery store planners, identify store-produce-week combinations that are at high risk of spoiling during the next 14 days so planners can adjust order quantities or markdown timing. Evaluate the trial run by reduction in spoilage cost, while guarding against increased stockouts, excessive manual review, or uneven performance across stores. Before choosing an analytical approach, validate the definition of waste, inventory accuracy, supplier lead-time rules, and which actions planners can actually take.
 
 Yours will be worded differently. Check that it names the user, the action, the scope, the measure of success, and at least one guardrail.
 {% endreflect %}
@@ -159,8 +159,6 @@ Your team now has a whiteboard full of questions, and an AI tool could take on s
     This is a tradeoff, and the people accountable for the stores have to make it.
 {% endsort %}
 
-AI can widen the set of questions you consider. It ranks them by what is typical for similar companies, so the final choice needs someone who knows your organization.
-
 {% section "Assignment: Generate Questions", "assignment-generate-questions" %}
 
 {% assignment %}
@@ -169,8 +167,6 @@ For this assignment, you will practice framing a workplace problem yourself.
 {% accordion %}
 {% fold "Step 1: Choose One Workplace Request" %}
 Choose one of these three workplace requests.
-
-
 
 - A streaming company wants to reduce the number of customers who cancel their subscriptions.
 - A manufacturer wants to reduce unexpected machine downtime.
