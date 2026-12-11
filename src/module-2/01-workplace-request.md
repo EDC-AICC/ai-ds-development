@@ -4,7 +4,7 @@ title: From a Workplace Request to a Clear Data Problem
 navLabel: Workplace Request
 ---
 {% callout "highlight" %}
-A one-line request can point to a dozen different problems, and AI can't tell which one your organization actually has. In this section, you'll start with a grocery chain's request to "use AI to reduce produce waste" and work out what to ask before anyone opens the data. Then you'll learn six framing questions, write a problem statement of your own, and finish by sorting which parts of framing AI can help with and which still need you.
+A one-line request can point to a dozen different problems, and AI can't tell which one your organization actually has. In this section, you'll start with a grocery chain's request to "use AI to reduce produce waste" and figure out what to ask before anyone opens the data. Then you'll learn six framing questions, write a problem statement of your own, and finish by sorting which parts of framing AI can help with and which still need you.
 {% endcallout %}
 {% section "The request", "the-request" %}
 
