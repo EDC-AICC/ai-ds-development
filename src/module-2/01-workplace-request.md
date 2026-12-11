@@ -198,6 +198,7 @@ Add the following two questions to your document and respond to each of them tho
 - Did any AI question sound useful but depend on an assumption that was not supported by the scenario?
 {% endfold %}
 {% endaccordion %}
+
 ### What to Submit
 
 Turn in one document that includes:
