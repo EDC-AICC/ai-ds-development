@@ -187,6 +187,7 @@ Next, copy the prompt below into an AI tool of your choice (for example, ChatGPT
 {% tip %}
 **Solution-jumping** means moving too quickly to a particular tool or solution before you fully understand the problem.
 {% endtip %}
+When the AI responds, copy the full conversation (your prompt and its response) into your document.
 {% endfold %}
 {% fold "Step 4: Audit the AI's Questions" %}
 Do not assume AI's priorities are correct! Read the AI response carefully and use your judgment to decide which questions **you** would use and why. Add your new questions and justification to the document with your original questions.
@@ -197,5 +198,13 @@ Add the following two questions to your document and respond to each of them tho
 - Did any AI question sound useful but depend on an assumption that was not supported by the scenario?
 {% endfold %}
 {% endaccordion %}
+### What to Submit
+
+Turn in one document that includes:
+
+1. **Your pre-thinking:** the workplace request you chose and your three questions from Step 2, written before you used AI.
+2. **Your AI conversation:** the full prompt and response from Step 3, or a share link to it.
+3. **Your AI audit:** the questions you chose to keep from the AI's list, and why (Step 4).
+4. **Your reflection:** your answers to the two questions in Step 5.
 
 {% endassignment %}
