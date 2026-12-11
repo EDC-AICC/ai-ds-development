@@ -140,7 +140,7 @@ A statement like this is still a **draft**. Before the data work begins, your te
 
 {% section "Where AI can help", "where-ai-can-help" %}
 
-Your team now has a whiteboard full of questions, and an AI assistant could take on some of this work. AI is good at widening the set of questions you consider and organizing them. What it doesn't know is your organization: its data, its rules, and the tradeoffs its leaders are willing to make. That part of the work stays with you.
+Your team now has a whiteboard full of questions, and an AI tool could take on some of this work. AI is good at widening the set of questions you consider and organizing them. What it doesn't know is your organization: its data, its rules, and the tradeoffs its leaders are willing to make. That part of the work needs to be done by you.
 
 {% sort "Sort each job: can AI help with it, or do you need to decide?", "AI can help", "You decide" %}
 [1] List twenty questions someone might ask about produce waste
