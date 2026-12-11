@@ -8,7 +8,7 @@ In the last section, you saw an AI miss something that wasn't in its data. This 
 {% endcallout %}
 {% section "Average weight by unit", "average-weight-by-unit" %}
 
-For your first case, you are an analyst at a hospital. A manager who orders equipment asks for the average patient weight in each unit. You give an AI assistant this request.
+For your first case, you are an analyst at a hospital. A manager who orders equipment asks for the average patient weight in each unit. You give an AI tool this request.
 
 > Our patient table has the columns patient_id, unit, age, and weight_kg. Write a script that gives the average patient weight for each unit.
 
