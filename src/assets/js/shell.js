@@ -178,6 +178,7 @@
   var closeBtn = side.querySelector("[data-menu-close]");
   var behind = [document.querySelector(".topbar"), main, document.querySelector("[data-skip]")];
   function setDrawer(open, refocus) {
+    if (open) side.classList.add("was-open"); /* see shell.css: lets it slide shut before it is hidden */
     side.classList.toggle("open", open);
     document.body.classList.toggle("drawer-open", open);
     if (menu) menu.setAttribute("aria-expanded", open ? "true" : "false");

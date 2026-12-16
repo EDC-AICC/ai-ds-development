@@ -122,8 +122,12 @@ li.current > .part-link .pnum{border-color:var(--accent); color:var(--accent); b
   }
   /* Off screen is not enough: its links would still take keyboard focus
      where nobody can see them. Hidden once it has slid away. Only with
-     scripts on (.js), since without them nothing could open it again. */
-  .js .sidebar{visibility:hidden; transition:transform .22s ease, visibility 0s .22s}
+     scripts on (.js), since without them nothing could open it again.
+     The wait before hiding is for a menu that is sliding shut (.was-open:
+     it has been opened). A freshly loaded page has nothing to wait for, and
+     with the wait its links took focus for the first fifth of a second. */
+  .js .sidebar{visibility:hidden}
+  .js .sidebar.was-open{transition:transform .22s ease, visibility 0s .22s}
   .sidebar.open{transform:none}
   .js .sidebar.open{visibility:visible; transition:transform .22s ease, visibility 0s}
   .drawer-close{display:block}
