@@ -15,6 +15,10 @@ md.renderer.rules.table_close = () => "</table></div>";
    a screen reader then says whose value it is ("Dana Whitfield, $1,840")
    instead of the bare number. An empty first cell (a fill-in row) is left a
    plain cell. style.css keeps it looking like every other cell. */
+md.renderer.rules.th_open = (tokens, idx, options, env, self) => {
+  tokens[idx].attrSet("scope", "col"); /* the header row: each names its column */
+  return self.renderToken(tokens, idx, options);
+};
 md.renderer.rules.td_open = (tokens, idx, options, env, self) => {
   const cell = tokens[idx], text = tokens[idx + 1], close = tokens[idx + 2];
   if (tokens[idx - 1].type === "tr_open" && text && text.type === "inline" && text.content.trim() && close && close.type === "td_close") {
