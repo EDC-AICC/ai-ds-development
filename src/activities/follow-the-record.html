@@ -79,6 +79,9 @@
      when there is room) and wrap on a narrow screen, where the last column
      used to be cut off. */
   @media (max-width:420px){ table.a1-wide th, table.a1-wide td{padding:.28rem .35rem} }
+  /* When it does have to wrap, the time is the cell that gives: an id or an
+     amount broken across two lines reads as two values. */
+  table.a1-wide th, table.a1-wide td:not(:last-child){white-space:nowrap}
   table.a1-table th{background:var(--chrome); font-weight:600}
   table.a1-table td.nullv{color:var(--warn)}
   table.a1-table tr.you td{background:var(--accent-soft); font-weight:700}
