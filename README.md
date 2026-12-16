@@ -86,6 +86,26 @@ Between markers, write markdown. Fenced code blocks tagged with a language (```p
 
 Plain HTML is allowed where markdown falls short.
 
+## Accessibility
+
+The site is built to WCAG 2.2 AA. Most of it is automatic; a few things only the author can do.
+
+What the site does for you:
+
+- **Headings.** Use `###` and `####` under a section title for how they look. The build renumbers the tags so no level is skipped for a screen reader, and keeps the look (see `levelHeadings` in `eleventy.config.js`).
+- **Practice blocks, folds, videos, figures, tables.** Each is keyboard-operable, named for a screen reader, and announces its result. A wide table or code block can be scrolled from the keyboard.
+- **Links that leave the site** open in a new tab and say so to a screen reader.
+- **Navigation.** A skip link, landmarks, and focus that follows the reader from section to section.
+
+What stays with the author:
+
+- **Images.** The second argument of `{% figure %}` is the description a blind reader gets in place of the picture. For a chart, give the numbers. Leave it empty only for decoration.
+- **Tables.** The first row of a markdown table is its header row; make it real column names. A table that a question depends on reads best in `{% smalltable "Title" %}`, which names it.
+- **Links.** The link text says where it goes ("the Colab notebook"), never "click here".
+- **Color and position.** Do not write instructions that only work by sight ("the green box", "the chart on the right") without another way to find the thing.
+- **Video.** Captions, and a transcript as the third argument of `{% video %}`.
+- **Activities.** See the checklist in `src/activities/AUTHORING.md`.
+
 ## Snippets
 
 | Snippet | Use |
