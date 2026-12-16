@@ -67,6 +67,24 @@
     return;
   }
 
+  /* ---- targets for the #section links ----
+     The sidebar and the Back/Continue links are real links to #section-id,
+     and this script shows the section when the hash changes. A link to an id
+     that is on no element is a broken link to an accessibility checker, so
+     each section gets a target. The targets are hidden and sit at the very
+     top of the page on purpose: a browser neither scrolls to a hidden target
+     nor shows it, and it starts keyboard navigation from wherever the target
+     is, so Tab on a freshly opened lesson still begins at the skip link. */
+  var anchors = document.createElement("div");
+  anchors.hidden = true;
+  secIds.forEach(function (id) {
+    if (document.getElementById(id)) return;
+    var a = document.createElement("span");
+    a.id = id;
+    anchors.appendChild(a);
+  });
+  document.body.insertBefore(anchors, document.body.firstChild);
+
   /* ---- sidebar section list ---- */
   var secList = document.querySelector("[data-secs]");
   if (secList) {
@@ -87,50 +105,104 @@
     var i = secIds.indexOf(location.hash.replace("#", ""));
     return i >= 0 ? i : 0;
   }
+  /* The arrows are decoration: a screen reader would read "leftwards arrow".
+     aria-label gives the link its name without them. */
+  function label(btn, before, text, after) {
+    btn.textContent = (before ? before + " " : "") + text + (after ? " " + after : "");
+    btn.setAttribute("aria-label", text);
+  }
   function show(i, scroll) {
 
     sections.forEach(function (s, j) { s.classList.toggle("current", j === i); });
-    sideSecs.forEach(function (li, j) { li.classList.toggle("active", j === i); });
+    sideSecs.forEach(function (li, j) {
+      li.classList.toggle("active", j === i);
+      /* the same "you are here" for a screen reader as the highlight is for the eye */
+      if (j === i) li.firstChild.setAttribute("aria-current", "true"); else li.firstChild.removeAttribute("aria-current");
+    });
     heading.textContent = sections[i].dataset.title;
-    pos.textContent = (i + 1) + " / " + sections.length;
+    pos.innerHTML = '<span class="vh">Section ' + (i + 1) + " of " + sections.length + "</span>" +
+      '<span aria-hidden="true">' + (i + 1) + " / " + sections.length + "</span>";
 
     if (i > 0) {
-      backBtn.textContent = "← Back"; backBtn.href = "#" + secIds[i - 1];
+      label(backBtn, "←", "Back"); backBtn.href = "#" + secIds[i - 1];
     } else if (d.prevUrl) {
-      backBtn.textContent = "← " + d.prevLabel; backBtn.href = d.prevUrl;
+      label(backBtn, "←", d.prevLabel); backBtn.href = d.prevUrl;
     } else {
-      backBtn.textContent = "← All modules"; backBtn.href = d.homeUrl;
+      label(backBtn, "←", "All modules"); backBtn.href = d.homeUrl;
     }
     /* the last section of a unit's last page has nothing to continue to */
     fwdBtn.hidden = false;
     if (i < sections.length - 1) {
-      fwdBtn.textContent = "Continue →"; fwdBtn.href = "#" + secIds[i + 1];
+      label(fwdBtn, "", "Continue", "→"); fwdBtn.href = "#" + secIds[i + 1];
     } else if (d.nextUrl) {
-      fwdBtn.textContent = "Next: " + d.nextLabel + " →"; fwdBtn.href = d.nextUrl;
+      label(fwdBtn, "", "Next: " + d.nextLabel, "→"); fwdBtn.href = d.nextUrl;
     } else {
       fwdBtn.hidden = true;
     }
     if (scroll !== false) window.scrollTo({ top: 0 });
   }
 
-  window.addEventListener("hashchange", function () { show(idxFromHash()); });
+  /* Changing section swaps the page under the reader without a page load, so
+     nothing tells a screen reader it happened and keyboard focus is left on
+     the link at the bottom. Moving focus to the heading announces the new
+     section and puts the next Tab at its top. Not on first load, where the
+     browser's own start-of-page focus is right. */
+  window.addEventListener("hashchange", function () {
+    show(idxFromHash());
+    heading.focus({ preventScroll: true });
+  });
   if (!location.hash) history.replaceState(null, "", "#" + secIds[0]);
   show(idxFromHash(), false);
 
+  var side = document.getElementById("sidebar");
   document.addEventListener("keydown", function (e) {
-    if (e.target.closest("input,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+    /* Left and right belong to whatever has focus when it uses them itself
+       (a text box, a slider, a set of tabs), and to an open dialog. */
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (e.target.closest("input,textarea,select,[contenteditable],[role=slider],[role=radio],[role=tab],[role=tablist],dialog")) return;
+    /* a table or code block that takes focus so the arrows can scroll it */
+    if (e.target.closest(".tablescroll,pre,.transcript-body")) return;
+    if (document.querySelector("dialog[open]") || side.classList.contains("open")) return;
     if (e.key === "ArrowRight") fwdBtn.click();
     if (e.key === "ArrowLeft") backBtn.click();
   });
 
-  /* ---- mobile drawer ---- */
-  var side = document.getElementById("sidebar");
+  /* ---- mobile drawer ----
+     Also what a desktop browser shows when zoomed in far enough. Open, it
+     behaves like a dialog: focus moves into it, the page behind is inert (not
+     reachable by Tab or by a screen reader), Escape or the Close button shuts
+     it and hands focus back to the Menu button. Closed, CSS takes it out of
+     the tab order (see shell.css). */
   var menu = document.querySelector("[data-menu]");
   var scrim = document.querySelector("[data-scrim]");
-  function closeDrawer() { side.classList.remove("open"); document.body.classList.remove("drawer-open"); }
-  if (menu) menu.addEventListener("click", function () {
-    side.classList.add("open"); document.body.classList.add("drawer-open");
+  var closeBtn = side.querySelector("[data-menu-close]");
+  var behind = [document.querySelector(".topbar"), main, document.querySelector("[data-skip]")];
+  function setDrawer(open, refocus) {
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("drawer-open", open);
+    if (menu) menu.setAttribute("aria-expanded", open ? "true" : "false");
+    behind.forEach(function (el) { if (el) el.inert = open; });
+    if (open) {
+      /* start where the reader is: the current section, else the current part */
+      var first = side.querySelector(".side-secs li.active a") || side.querySelector("li.current > a") || side.querySelector("a");
+      if (first) first.focus();
+    } else if (refocus && menu) {
+      menu.focus();
+    }
+  }
+  function closeDrawer(refocus) { if (side.classList.contains("open")) setDrawer(false, refocus); }
+  if (menu) menu.addEventListener("click", function () { setDrawer(true); });
+  if (scrim) scrim.addEventListener("click", function () { closeDrawer(true); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { closeDrawer(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(true); });
+  /* a window widened past the phone layout while the drawer is open */
+  window.addEventListener("resize", function () { if (window.innerWidth > 900) closeDrawer(false); });
+  side.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a || !side.classList.contains("open")) return;
+    closeDrawer(false);
+    /* The section already on screen: no hashchange will come to move focus,
+       and the link that had it has just been hidden. */
+    if (a.getAttribute("href") === location.hash) heading.focus({ preventScroll: true });
   });
-  if (scrim) scrim.addEventListener("click", closeDrawer);
-  side.addEventListener("click", function (e) { if (e.target.closest("a")) closeDrawer(); });
 })();

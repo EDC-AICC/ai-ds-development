@@ -34,11 +34,13 @@ you make them. Otherwise, download your review file when you're done and send it
 {#- Turned on by reviewSync in site.json; see review-server/README.md. #}
 {%- if site.reviewSync %}
 <section class="rv-group">
-  <h2>Where comments are saved</h2>
+  <h2 id="rv-mode-h">Where comments are saved</h2>
+  <div role="radiogroup" aria-labelledby="rv-mode-h">
   <label class="rv-choice"><input type="radio" name="rv-mode" value="local" checked> This browser only.
     Download your review file to share it.</label>
   <label class="rv-choice"><input type="radio" name="rv-mode" value="sync"> Shared server.
     Everyone with the passcode sees each other's comments as they're made.</label>
+  </div>
   <div id="rv-sync" class="rv-sync" hidden>
     <p class="rv-help">The author sends you a setup link that fills these in. You can also
     paste them yourself.</p>

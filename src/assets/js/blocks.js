@@ -3,12 +3,16 @@
    feedback sits in <details>). This file adds the checking: one option open
    at a time, a typed answer compared with the accepted ones, and pile buttons
    with a count at the end. Nothing is saved or sent anywhere.
-   {% reflect %} needs no script. */
+   {% reflect %} needs no script.
+   What a sighted reader sees change (a message appearing, a pile button
+   filling in) is also said to a screen reader: messages sit in role="status"
+   regions, and each sort pick is spoken through the page's live region. */
 
 (function () {
   "use strict";
 
   function each(root, sel, fn) { [].forEach.call(root.querySelectorAll(sel), fn); }
+  function say(msg) { if (window.aidsSay) window.aidsSay(msg); }
 
   /* "$1,840.00" and "1840" are the same answer; so are "Completed." and "completed". */
   function norm(s) {
@@ -50,6 +54,8 @@
       opt.addEventListener("toggle", function () {
         if (!opt.open) return;
         each(root, ".pb-opt", function (other) { if (other !== opt) other.open = false; });
+        /* right or wrong shows as green or orange; say it as well */
+        say(opt.hasAttribute("data-right") ? "Correct." : "Not the answer.");
       });
     });
   });
@@ -61,8 +67,10 @@
     var accept = [];
     try { accept = JSON.parse(root.dataset.accept || "[]"); } catch (e) { return; }
     form.hidden = false;
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    /* .pb-form is a div (see the answer shortcode), so Enter is wired here */
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } });
+    form.querySelector(".pb-btn").addEventListener("click", check);
+    function check() {
       var typed = input.value;
       if (!norm(typed)) return;
       msg.hidden = false;
@@ -86,7 +94,7 @@
       msg.className = "pb-msg warn";
       if (nudge) msg.innerHTML = nudge.innerHTML;
       else msg.textContent = "Check your work and try again.";
-    });
+    }
   });
 
   /* sort: one pick per item, then a count */
@@ -105,14 +113,27 @@
         var ok = b.dataset.v === item.dataset.b;
         if (ok) right++;
         b.classList.add("on");
-        each(btns, "button", function (x) { x.disabled = true; });
+        /* aria-disabled, not disabled: a disabled button drops keyboard focus
+           in some browsers, and the reader would lose their place. The
+           data-done check above is what stops a second pick. */
+        each(btns, "button", function (x) {
+          x.setAttribute("aria-disabled", "true");
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
         item.classList.add(ok ? "right" : "miss");
-        item.querySelector(".pb-reveal").open = true;
+        var reveal = item.querySelector(".pb-reveal");
+        reveal.open = true;
+        /* Right or wrong shows as a color on the pile name; say it too. */
+        var why = reveal.querySelector(".pb-why");
+        var spoken = (ok ? "Correct. " : "Not quite. ") + (why ? why.textContent.trim() : "");
         if (done === total) {
           msg.hidden = false;
           msg.className = "pb-msg" + (right === total ? " good" : "");
           msg.textContent = "You matched " + right + " of " + total + ".";
+          /* one announcement: the pick, then the count */
+          spoken += " " + msg.textContent;
         }
+        say(spoken);
       });
     });
   });

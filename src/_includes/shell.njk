@@ -5,6 +5,9 @@
 <link rel="stylesheet" href="{{ '/assets/css/shell.css' | url }}">
 </head>
 <body class="shell">
+{#- First thing a keyboard reaches: jumps past the navigation. Shown only
+    while it has focus. #}
+<a class="skip" href="#main" data-skip>Skip to main content</a>
 
 {#- Every page in this unit, in reading order. In the sidebar a page shows
     navLabel if set ("Overview" for order 0, else its title); the breadcrumb
@@ -14,9 +17,12 @@
 {%- macro short(p) %}{% if p.data.navLabel %}{{ p.data.navLabel }}{% elif p.data.order == 0 %}Overview{% else %}{{ p.data.title }}{% endif %}{% endmacro %}
 {%- macro long(p) %}{% if p.data.order == 0 %}{{ short(p) }}{% else %}Part {{ p.data.order }} · {{ short(p) }}{% endif %}{% endmacro %}
 
-<aside class="sidebar" id="sidebar">
+{#- A <nav>, so it shows up in a screen reader's list of landmarks. #}
+<nav class="sidebar" id="sidebar" aria-label="Module contents">
+  <button class="skip drawer-close" type="button" data-menu-close>Close menu</button>
   <div class="side-top">
-    <a class="backlink" href="{{ '/' | url }}">← All modules</a>
+    {#- aria-label: the name without the arrow, which a screen reader would read out #}
+    <a class="backlink" href="{{ '/' | url }}" aria-label="All modules">← All modules</a>
     <p class="modtitle">{{ module.title }}</p>
   </div>
   {%- if single %}
@@ -25,7 +31,7 @@
   <ul class="side-parts">
   {%- for p in pages %}
     <li{% if p.url == page.url %} class="current"{% endif %} data-part="{{ p.url | url }}">
-      <a class="part-link" href="{{ p.url | url }}">
+      <a class="part-link" href="{{ p.url | url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>
         <span class="pnum">{{ p.data.order }}</span>
         <span class="ptitle">{{ short(p) }}</span>
       </a>
@@ -36,42 +42,45 @@
   {%- endfor %}
   </ul>
   {%- endif %}
-</aside>
+</nav>
 
 <div class="content">
-  <div class="topbar">
-    <button class="menu-btn" type="button" data-menu aria-label="Open module menu">☰ Menu</button>
+  <header class="topbar">
+    <button class="menu-btn" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a class="root" href="{{ '/' | url }}">{{ site.name }}</a><span class="sep">›</span>
+      <a class="root" href="{{ '/' | url }}">{{ site.name }}</a><span class="sep" aria-hidden="true"></span>
       {%- if not single %}
-      <a href="{{ module.url | url }}">{{ module.label }}</a><span class="sep">›</span>
+      <a href="{{ module.url | url }}">{{ module.label }}</a><span class="sep" aria-hidden="true"></span>
       {%- endif %}
-      <span class="here">{% if order == 0 %}{% if navLabel %}{{ navLabel }}{% else %}Overview{% endif %}{% else %}Part {{ order }} · {{ title }}{% endif %}</span>
+      <span class="here" aria-current="page">{% if order == 0 %}{% if navLabel %}{{ navLabel }}{% else %}Overview{% endif %}{% else %}Part {{ order }} · {{ title }}{% endif %}</span>
     </nav>
     {% include "theme-toggle.njk" %}
-  </div>
+  </header>
   <div class="scrim" data-scrim></div>
 
   {%- set adj = pages | adjacent(page.url) %}
-  <main
+  <main id="main"
     {% if adj.prev %}data-prev-url="{{ adj.prev.url | url }}" data-prev-label="{{ short(adj.prev) }}"{% endif %}
     {% if adj.next %}data-next-url="{{ adj.next.url | url }}" data-next-label="{{ long(adj.next) }}"{% endif %}
     data-home-url="{{ '/' | url }}">
     <div class="pagecol">
-      <div class="parthead"><h1 data-heading>{{ title }}</h1></div>
+      <div class="parthead"><h1 data-heading tabindex="-1">{{ title }}</h1></div>
       <div class="lesson-body" data-content data-review-root data-review-src="{{ page.inputPath }}" data-review-version="{{ build.version }}" data-review-base="{{ '/' | url }}">
-{{ content | safe }}
+{{ content | levelHeadings | safe }}
       </div>
-      <nav class="secnav" data-secnav hidden>
-        <a class="navbtn" data-back></a>
+      <nav class="secnav" data-secnav aria-label="Sections" hidden>
+        <a class="navbtn" id="sec-back" data-back></a>
         <span class="pos" data-pos></span>
         <span class="spacer"></span>
-        <a class="navbtn primary" data-fwd></a>
+        <a class="navbtn primary" id="sec-fwd" data-fwd></a>
       </nav>
     </div>
   </main>
 </div>
 
+{#- What a screen reader says after a link that opens a new tab; the build
+    points every such link here (see "new-tab-note" in eleventy.config.js). #}
+<span id="new-tab-note" hidden>opens in a new tab</span>
 <script src="{{ '/assets/js/shell.js' | url }}"></script>
 {% include "scripts.njk" %}
 </body>

@@ -1,5 +1,7 @@
 /* Theme toggle, activity frames (fullscreen button and reported heights),
-   and a lightbox for figures. */
+   a lightbox for figures, and the small accessibility helpers every page
+   shares: the skip link, spoken status messages, and keyboard access to
+   anything that scrolls on its own. */
 (function () {
   "use strict";
 
@@ -15,15 +17,76 @@
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
+  /* The button is named "Dark mode" and says whether it is on. */
   function initTheme() {
     var btn = document.getElementById("theme-toggle");
     if (!btn) return;
+    btn.setAttribute("aria-pressed", currentTheme() === "dark" ? "true" : "false");
     btn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      btn.setAttribute("aria-label", next === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
     });
+  }
+
+  /* "Skip to main content": focus goes to the page heading (a lesson page's
+     heading is the section title) or to <main>. Handled here rather than left
+     to the #main link so the lesson shell does not read it as a section. */
+  function initSkip() {
+    var skip = document.querySelector("[data-skip]");
+    if (!skip) return;
+    skip.addEventListener("click", function (e) {
+      var to = document.querySelector("[data-heading]") || document.getElementById("main");
+      if (!to) return;
+      e.preventDefault();
+      to.focus();
+      to.scrollIntoView({ block: "start" });
+    });
+  }
+
+  /* One polite live region for the whole page: say("Copied") is spoken by a
+     screen reader and shows nothing. It sits outside the lesson text. */
+  var live;
+  function say(msg) {
+    if (!live) return;
+    live.textContent = "";
+    setTimeout(function () { live.textContent = msg; }, 50);
+  }
+  function initLive() {
+    live = document.createElement("div");
+    live.className = "vh";
+    live.setAttribute("role", "status");
+    live.setAttribute("data-live", "");
+    document.body.appendChild(live);
+    window.aidsSay = say; /* blocks.js announces sort results through it */
+  }
+
+  /* A table, code block or transcript wider or taller than its box scrolls
+     inside it. A mouse or a finger can do that; a keyboard can only if the
+     box takes focus. So a box gets a tab stop while it actually scrolls, and
+     loses it when it no longer does (a wider window, a closed block). */
+  function initScrollables() {
+    var boxes = document.querySelectorAll(".tablescroll, pre, .transcript-body");
+    if (!boxes.length || !window.ResizeObserver) return;
+    function name(box) {
+      if (box.matches(".transcript-body")) return "Transcript";
+      if (box.matches("pre")) return "Code";
+      var cap = box.querySelector("caption");
+      return cap ? cap.textContent.trim() : "Table";
+    }
+    function check(box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", name(box) + ", scrollable");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex"); box.removeAttribute("role"); box.removeAttribute("aria-label");
+      }
+    }
+    var ro = new ResizeObserver(function (entries) { entries.forEach(function (en) { check(en.target); }); });
+    [].forEach.call(boxes, function (box) { ro.observe(box); });
   }
 
   /* Re-asking on resize is redundant: an activity watches for that itself.
@@ -70,14 +133,18 @@
     });
   }
 
-  /* Click a figure to see it large; Esc, the X, or a click outside closes it. */
+  /* Click a figure to see it large; Esc, the X, or a click outside closes it.
+     The picture stays a picture to a screen reader (its description is its
+     alt text). Keyboard users get a real "Enlarge image" button after it,
+     which appears when it has focus. Logos are not enlarged. */
   function initLightbox() {
-    var figures = document.querySelectorAll("figure.figure img");
+    var figures = document.querySelectorAll("figure.figure:not(.logos) img");
     if (!figures.length || typeof HTMLDialogElement === "undefined") return;
 
     var dlg = document.createElement("dialog");
     dlg.className = "lightbox";
-    dlg.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close">×</button><img alt="">';
+    dlg.setAttribute("aria-label", "Enlarged image");
+    dlg.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close enlarged image"><span aria-hidden="true">×</span></button><img alt="">';
     document.body.appendChild(dlg);
     var big = dlg.querySelector("img");
 
@@ -86,11 +153,14 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.open) dlg.close(); });
 
     [].forEach.call(figures, function (img) {
-      img.setAttribute("tabindex", "0");
-      img.setAttribute("role", "button");
       function open() { big.src = img.currentSrc || img.src; big.alt = img.alt; dlg.showModal(); }
       img.addEventListener("click", open);
-      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "skip figure-zoom";
+      btn.textContent = "Enlarge image";
+      btn.addEventListener("click", open);
+      img.insertAdjacentElement("afterend", btn);
     });
   }
 
@@ -138,7 +208,7 @@
         text = [].map.call(body.querySelectorAll("p"), function (p) { return p.textContent; }).join("\n\n");
       }
       var label = btn.textContent;
-      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 1600); }
+      function done(msg) { btn.textContent = msg; say(msg); setTimeout(function () { btn.textContent = label; }, 1600); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { done("Copy failed"); });
       } else {
@@ -172,7 +242,7 @@
     document.body.appendChild(s);
   }
 
-  function init() { initTheme(); initActivityHeights(); initFullscreen(); initLightbox(); initVimeoCaptions(); initCopyButtons(); initReview(); }
+  function init() { initLive(); initSkip(); initScrollables(); initTheme(); initActivityHeights(); initFullscreen(); initLightbox(); initVimeoCaptions(); initCopyButtons(); initReview(); }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
