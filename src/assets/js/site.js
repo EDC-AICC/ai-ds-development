@@ -87,6 +87,17 @@
     }
     var ro = new ResizeObserver(function (entries) { entries.forEach(function (en) { check(en.target); }); });
     [].forEach.call(boxes, function (box) { ro.observe(box); });
+    /* The observer answers a frame later, and only when the box itself
+       changes size. So also look now, once everything has loaded (a late
+       font can widen a table inside a box that stays the same size), and
+       whenever the page shows something new: another section, an opened
+       fold. Otherwise a reader, or a checker, that arrives in that first
+       frame finds a scrolling box it cannot reach. */
+    function checkAll() { [].forEach.call(boxes, check); }
+    checkAll();
+    window.addEventListener("load", checkAll);
+    window.addEventListener("hashchange", function () { setTimeout(checkAll, 0); });
+    document.addEventListener("toggle", checkAll, true);
   }
 
   /* Re-asking on resize is redundant: an activity watches for that itself.
