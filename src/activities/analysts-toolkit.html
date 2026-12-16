@@ -26,7 +26,7 @@
   .p2c-h:first-child{margin-top:0}
   .p2c-h b{color:var(--ink); font-weight:700; letter-spacing:.06em}
 
-  .p2c-finds{display:flex; flex-wrap:wrap; gap:.35rem; margin:0}
+  .p2c-finds{display:flex; flex-wrap:wrap; gap:.35rem; margin:0; padding:0; list-style:none}
   .p2c-find{
     font-family:var(--mono); font-size:.66rem; letter-spacing:.03em;
     border:1px solid var(--line); border-radius:99px; padding:.2rem .6rem; color:var(--slate);
@@ -59,6 +59,7 @@
     font-family:var(--mono); font-size:.72rem; line-height:1.55;
     padding:.7rem .85rem; overflow:auto; white-space:pre;
   }
+  .p2c-out:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
   .p2c-out .hit{color:var(--warn); font-weight:700}
   .p2c-note{font-size:.85rem; font-family:var(--sans); color:var(--slate);
     border-left:3px solid var(--accent); padding:.15rem 0 .15rem .7rem; margin:.7rem 0 0; white-space:normal}
@@ -67,22 +68,23 @@
 </head>
 <body>
 
-<div class="activity" id="p2c">
+<main class="activity" id="p2c">
+  <h1 class="vh">The analyst's toolkit</h1>
   <div class="activity-instructions">
     <span class="a-instr">The real clinic file, all 812 rows, and the five checks every analyst runs.
     <strong>Six defects are in this data.</strong> Pick a tool, pick a column where it wants one, and
     find all six.</span>
   </div>
   <div class="activity-body">
-    <p class="p2c-h">Tool</p>
-    <div class="p2c-toolrow" id="p2c-tools"></div>
-    <div class="p2c-colrow" id="p2c-cols"></div>
-    <p class="p2c-h">Output</p>
-    <div class="p2c-out" id="p2c-out">Pick a tool to start. Show rows is where most people begin.</div>
-    <p class="p2c-h" id="p2c-findshead">Defects <b>0 of 6</b></p>
-    <div class="p2c-finds" id="p2c-finds"></div>
+    <h2 class="p2c-h" id="p2c-toolhead">Tool</h2>
+    <div class="p2c-toolrow" id="p2c-tools" role="group" aria-labelledby="p2c-toolhead"></div>
+    <div class="p2c-colrow" id="p2c-cols" role="group" aria-labelledby="p2c-collabel"></div>
+    <h2 class="p2c-h" id="p2c-outhead">Output</h2>
+    <div class="p2c-out" id="p2c-out" role="region" aria-labelledby="p2c-outhead"><div id="p2c-text">Pick a tool to start. Show rows is where most people begin.</div><div id="p2c-msg" role="status"></div></div>
+    <h2 class="p2c-h" id="p2c-findshead">Defects <b>0 of 6</b></h2>
+    <ul class="p2c-finds" id="p2c-finds" role="list"></ul>
   </div>
-</div>
+</main>
 
 <script>
 (function(){
@@ -115,13 +117,18 @@
   function pad(s,w){ s=String(s); return s.length>=w ? s.slice(0,w) : s+" ".repeat(w-s.length); }
 
   function mark(id, note){
-    if(!got.has(id)){ got.add(id); drawFinds(); }
+    if(!got.has(id)){
+      got.add(id); drawFinds();
+      /* Screen readers hear which defect this run found, ahead of the note. */
+      const f = FINDS.find(x=>x.id===id);
+      return `<span class="vh">Defect found: ${f.label}. ${got.size} of ${FINDS.length} found. </span>` + note;
+    }
     return note;
   }
   function drawFinds(){
     $("p2c-findshead").innerHTML = `Defects <b>${got.size} of ${FINDS.length}</b>`;
     $("p2c-finds").innerHTML = FINDS.map(f=>
-      `<span class="p2c-find ${got.has(f.id)?'got':''}">${f.label}</span>`).join("");
+      `<li class="p2c-find ${got.has(f.id)?'got':''}"><span class="vh">${got.has(f.id)?'Found':'Not found yet'}: </span>${f.label}</li>`).join("");
   }
 
   function showRows(){
@@ -191,41 +198,66 @@
   function run(){
     if(!tool) return;
     const t = TOOLS.find(x=>x.id===tool);
-    if(t.needsCol && !col){ $("p2c-out").innerHTML = "This tool works one column at a time. Pick a column."; return; }
+    /* The table goes in p2c-text; the note goes in p2c-msg, a status region, so it is announced. */
+    if(t.needsCol && !col){ $("p2c-text").innerHTML = ""; $("p2c-msg").innerHTML = "This tool works one column at a time. Pick a column."; fitOut(); return; }
     let r;
     if(tool==="rows") r = showRows();
     if(tool==="count") r = countCol(col);
     if(tool==="miss") r = missing();
     if(tool==="minmax") r = minmax(col);
     if(tool==="dups") r = dups();
-    $("p2c-out").innerHTML = esc0(r.text) + (r.note?`<div class="p2c-note">${r.note}</div>`:"");
+    $("p2c-text").innerHTML = esc0(r.text);
+    let msg = r.note?`<div class="p2c-note">${r.note}</div>`:"";
     if(got.size===FINDS.length && !run.doneShown){
       run.doneShown = true;
-      $("p2c-out").innerHTML += `<div class="p2c-note"><b>All six found.</b> Notice what found them. Rows found none. Every defect fell to a count, a min, a max, or a missing-value tally, and each check took one click. In the notebook you will ask an AI to run exactly these checks on this exact file.</div>`;
+      msg += `<div class="p2c-note"><b>All six found.</b> Notice what found them. Rows found none. Every defect fell to a count, a min, a max, or a missing-value tally, and each check took one click. In the notebook you will ask an AI to run exactly these checks on this exact file.</div>`;
     }
+    $("p2c-msg").innerHTML = msg;
+    fitOut();
   }
+  /* When the output is wider than its box it scrolls sideways, so the keyboard has to reach it. */
+  function fitOut(){
+    const o = $("p2c-out");
+    if(o.scrollWidth > o.clientWidth || o.scrollHeight > o.clientHeight) o.tabIndex = 0;
+    else if(document.activeElement !== o) o.removeAttribute("tabindex");
+  }
+  let rt; window.addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(fitOut, 80); });
   function esc0(s){ return s.replace(/&(?!amp;|lt;)/g,"&amp;"); }
 
+  /* Buttons are built once and then updated in place, so keyboard focus stays on the one pressed. */
   function drawTools(){
     $("p2c-tools").innerHTML = TOOLS.map(t=>
-      `<button type="button" class="p2c-tool ${tool===t.id?'active':''}" data-t="${t.id}">${t.label}</button>`).join("");
+      `<button type="button" class="p2c-tool" data-t="${t.id}" aria-pressed="false">${t.label}</button>`).join("");
     $("p2c-tools").querySelectorAll("button").forEach(b=>{
-      b.addEventListener("click", ()=>{ tool = b.dataset.t; drawTools(); drawCols(); run(); });
+      b.addEventListener("click", ()=>{ tool = b.dataset.t; syncTools(); syncCols(); run(); });
+    });
+  }
+  function syncTools(){
+    $("p2c-tools").querySelectorAll("button").forEach(b=>{
+      const on = b.dataset.t===tool;
+      b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on));
     });
   }
   function drawCols(){
+    $("p2c-cols").innerHTML = `<span class="p2c-collabel" id="p2c-collabel">column</span>` + COLS.map(c=>
+      `<button type="button" class="p2c-col" data-c="${c}" aria-pressed="false" disabled>${c}</button>`).join("");
+    $("p2c-cols").querySelectorAll("button").forEach(b=>{
+      b.addEventListener("click", ()=>{ col = b.dataset.c; syncCols(); run(); });
+    });
+    syncCols();
+  }
+  function syncCols(){
     const t = TOOLS.find(x=>x.id===tool);
-    const on = t && t.needsCol;
+    const on = !!(t && t.needsCol);
     /* Hidden rather than removed, so switching tools never reflows the card. */
     $("p2c-cols").style.visibility = on ? "visible" : "hidden";
-    $("p2c-cols").innerHTML = `<span class="p2c-collabel">column</span>` + COLS.map(c=>
-      `<button type="button" class="p2c-col ${col===c?'active':''}" data-c="${c}" ${on?"":"disabled"}>${c}</button>`).join("");
     $("p2c-cols").querySelectorAll("button").forEach(b=>{
-      b.addEventListener("click", ()=>{ col = b.dataset.c; drawCols(); run(); });
+      const act = b.dataset.c===col;
+      b.disabled = !on; b.classList.toggle("active", act); b.setAttribute("aria-pressed", String(act));
     });
   }
 
-  drawFinds(); drawTools(); drawCols();
+  drawFinds(); drawTools(); drawCols(); fitOut();
 
 })();
 </script>

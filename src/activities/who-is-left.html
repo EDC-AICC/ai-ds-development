@@ -45,7 +45,8 @@
   .seg button:first-child{border-left:0}
   .seg button:hover{background:var(--accent-soft)}
   .seg button[aria-pressed="true"]{background:var(--accent); color:#fff}
-  .seg button:focus-visible{outline:2px solid var(--ink); outline-offset:-3px}
+  /* Drawn inside the button, since .seg clips. Dark ring then white ring, so it shows on both the white and the filled button. */
+  .seg button:focus-visible{outline:2px solid #fff; outline-offset:-4px; box-shadow:inset 0 0 0 2px var(--ink)}
   @media (max-width:430px){
     .controls{grid-template-columns:1fr; gap:.15rem}
     .clabel{margin-top:.4rem}
@@ -68,10 +69,10 @@
   .cell.dup{background:var(--k-dup)} .cell.bad{background:var(--k-bad)} .cell.noc{background:var(--k-noc)}
   /* Dropped: an empty outline in the colour of the problem that dropped it. */
   .cell.x{background:transparent; box-shadow:inset 0 0 0 1px var(--ring)}
-  .legend{display:flex; flex-wrap:wrap; gap:.25rem .9rem; margin:.55rem 0 0; font-size:.74rem; color:var(--slate)}
-  .legend span{display:inline-flex; align-items:center; gap:.35rem}
+  .legend{display:flex; flex-wrap:wrap; gap:.25rem .9rem; margin:.55rem 0 0; padding:0; list-style:none; font-size:.74rem; color:var(--slate)}
+  .legend li{display:inline-flex; align-items:center; gap:.35rem}
   .key{display:inline-block; width:10px; height:10px; border-radius:2px}
-  .key.x{background:transparent; box-shadow:inset 0 0 0 1px #9aa6b2}
+  .key.x{background:transparent; box-shadow:inset 0 0 0 1px var(--edge)}
   .cap{font-size:.74rem; color:var(--slate); margin:.2rem 0 0; font-family:var(--mono)}
   :root{--clean:#cbd3dc; --k-dup:#5d6b7a; --k-bad:var(--warn); --k-noc:var(--accent)}
 
@@ -80,7 +81,8 @@
 </head>
 <body>
 
-<div class="activity" id="wl">
+<main class="activity" id="wl">
+  <h1 class="vh">Who is left</h1>
   <div class="activity-instructions">
     <span class="a-instr">AI's cleaning script drops every row that has a problem. <strong>Decide what each fix
     should do</strong>, and watch who is left in the file.</span>
@@ -89,40 +91,40 @@
     <p class="stepnote">The switches start where AI's script left them.</p>
 
     <div class="controls">
-      <span class="clabel" id="l-dup"><i class="k" style="background:var(--k-dup)"></i>Duplicate copies <span class="c">15 rows</span></span>
+      <span class="clabel" id="l-dup"><i class="k" aria-hidden="true" style="background:var(--k-dup)"></i>Duplicate copies <span class="c">15 rows</span></span>
       <div class="seg" role="group" aria-labelledby="l-dup" data-key="dup">
         <button type="button" data-v="1" aria-pressed="true">Remove the copy</button><button type="button" data-v="0" aria-pressed="false">Keep both</button>
       </div>
-      <span class="clabel" id="l-bad"><i class="k" style="background:var(--k-bad)"></i>Impossible age or copay <span class="c">24 rows</span></span>
+      <span class="clabel" id="l-bad"><i class="k" aria-hidden="true" style="background:var(--k-bad)"></i>Impossible age or copay <span class="c">24 rows</span></span>
       <div class="seg" role="group" aria-labelledby="l-bad" data-key="bad">
         <button type="button" data-v="1" aria-pressed="true">Drop the row</button><button type="button" data-v="0" aria-pressed="false">Blank the value</button>
       </div>
-      <span class="clabel" id="l-noc"><i class="k" style="background:var(--k-noc)"></i>No county <span class="c">248 rows</span></span>
+      <span class="clabel" id="l-noc"><i class="k" aria-hidden="true" style="background:var(--k-noc)"></i>No county <span class="c">248 rows</span></span>
       <div class="seg" role="group" aria-labelledby="l-noc" data-key="noc">
         <button type="button" data-v="1" aria-pressed="true">Drop the row</button><button type="button" data-v="0" aria-pressed="false">Keep, flag it</button>
       </div>
     </div>
 
-    <div class="head" aria-live="polite">
-      <div class="stats">
+    <div class="head">
+      <div class="stats" role="status" aria-atomic="true">
         <p class="stat" id="s-rows"><span class="n" id="n-rows">812</span><span class="of">of <b>812</b><br>rows kept</span></p>
         <p class="stat" id="s-pats"><span class="n" id="n-pats">200</span><span class="of">of <b>200</b><br>patients still in the file</span></p>
       </div>
-      <div class="grid-wrap" aria-hidden="true">
-        <div class="grid" id="grid"></div>
+      <div class="grid-wrap">
+        <div class="grid" id="grid" role="img" aria-label="Grid of 812 squares"></div>
         <p class="cap">Each square is one row of the raw file (812), grouped by problem</p>
-        <div class="legend">
-          <span><i class="key" style="background:var(--k-dup)"></i>Duplicate copy</span>
-          <span><i class="key" style="background:var(--k-bad)"></i>Impossible value</span>
-          <span><i class="key" style="background:var(--k-noc)"></i>No county</span>
-          <span><i class="key" style="background:var(--clean)"></i>No problem</span>
-          <span><i class="key x"></i>Dropped</span>
-        </div>
+        <ul class="legend" role="list">
+          <li><i class="key" aria-hidden="true" style="background:var(--k-dup)"></i>Duplicate copy</li>
+          <li><i class="key" aria-hidden="true" style="background:var(--k-bad)"></i>Impossible value</li>
+          <li><i class="key" aria-hidden="true" style="background:var(--k-noc)"></i>No county</li>
+          <li><i class="key" aria-hidden="true" style="background:var(--clean)"></i>No problem</li>
+          <li><i class="key x" aria-hidden="true"></i>Dropped</li>
+        </ul>
       </div>
     </div>
 
   </div>
-</div>
+</main>
 
 <script>
 (function(){
@@ -170,6 +172,13 @@
       cells[j].style.setProperty("--ring", x ? ringOf(r) : "transparent");
       if(!x){ rows++; kept.add(r.pid); }
     });
+    /* The picture in words, for screen readers. */
+    const n = {dup:0, bad:0, noc:0, "":0}, out = {dup:0, bad:0, noc:0, "":0};
+    ORDER.forEach(r=>{ n[r.kind]++; if(dropped(r)) out[r.kind]++; });
+    const part = (k, name)=> `${n[k]} ${name}, ${out[k]===0 ? "none" : out[k]===n[k] ? "all" : out[k]} dropped${out[k]>0 && !st[k] ? " for another problem" : ""}`;
+    grid.setAttribute("aria-label", `Grid of ${ORDER.length} squares, one for each row of the raw file, grouped by problem. `
+      + `${part("dup","duplicate copies")}. ${part("bad","with an impossible value")}. ${part("noc","with no county and no other problem")}. `
+      + `${n[""]} with no problem, none dropped. A dropped row is drawn as an empty outline.`);
     $("n-rows").textContent = rows;
     $("n-pats").textContent = kept.size;
     $("s-pats").className = "stat " + (kept.size < 200 ? "lost" : "whole");

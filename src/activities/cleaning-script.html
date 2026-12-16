@@ -34,18 +34,21 @@
   }
   table{border-collapse:collapse; width:100%; font-size:.84rem; margin:0 0 .8rem}
   th,td{text-align:left; padding:.3rem .4rem; border-bottom:1px solid var(--line); vertical-align:middle}
-  th{font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; color:var(--slate); font-weight:600}
-  td.mono{font-family:var(--mono); font-size:.78rem}
+  thead th{font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; color:var(--slate); font-weight:600}
+  tbody th{font-weight:400}
+  td.mono, tbody th.mono{font-family:var(--mono); font-size:.78rem}
   th.pick, td.pick{width:1.9rem; padding-left:0; padding-right:.2rem}
   th.after, td.after{border-left:2px solid var(--line); padding-left:.6rem}
   button.mark{
     width:1.45rem; height:1.45rem; padding:0; border:1.5px solid var(--slate); border-radius:4px; background:var(--card);
-    cursor:pointer; font-size:.85rem; line-height:1; color:#fff; display:block;
+    cursor:pointer; font-size:.85rem; line-height:1; color:#fff; display:block; position:relative;
   }
+  /* Same look, but the pressable area reaches 24 by 24. */
+  button.mark::before{content:""; position:absolute; inset:-3px}
   button.mark[aria-pressed="true"]{background:var(--accent); border-color:var(--accent)}
   tr.pickable{cursor:pointer}
-  tr.pickable:hover td{background:#f6f9fb}
-  td.waiting{color:#a9b3bd}
+  tr.pickable:hover td, tr.pickable:hover th{background:#f6f9fb}
+  td.waiting{color:#66727f}
   td.emptied{background:var(--warn-soft); color:var(--warn); font-weight:700}
   tr.lost td.before{color:var(--warn); font-weight:700}
   .verdict{font-family:var(--mono); font-size:.8rem; font-weight:700; display:block; text-align:center}
@@ -55,21 +58,23 @@
   .cs-msg{border-radius:6px; padding:.6rem .75rem; font-size:.92rem; margin:0; background:var(--warn-soft)}
   .cs-msg p{margin:0 0 .5rem}
   .cs-msg p:last-child{margin-bottom:0}
+  .cs-msg:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
   .cs-legend{font-size:.8rem; color:var(--slate)}
   .cs-legend .hit{color:var(--good)}
   .cs-legend .miss{color:var(--warn)}
   @media (max-width:420px){
     .activity-body{padding:.8rem .6rem 1rem}
     table{font-size:.76rem}
-    td.mono{font-size:.7rem}
+    td.mono, tbody th.mono{font-size:.7rem}
     th,td{padding:.28rem .22rem}
-    th{font-size:.6rem; letter-spacing:0}
+    thead th{font-size:.6rem; letter-spacing:0}
     th.after, td.after{padding-left:.4rem}
   }
 </style>
 </head>
 <body>
-<div class="activity">
+<main class="activity">
+  <h1 class="vh">The cleaning script</h1>
   <div class="activity-body">
     <div class="cs-head">
       <p class="cs-step">Predict, then run</p>
@@ -79,14 +84,15 @@
     <pre class="cs-code">df["signup_date"] = pd.to_datetime(df["signup_date"], errors="coerce")</pre>
 
     <table>
-      <thead><tr><th class="pick"></th><th>ID</th><th>Signup date</th><th class="after">After the script</th><th>Billing</th><th>Fee</th></tr></thead>
+      <caption class="vh">Eight customers and their signup dates, before and after the script</caption>
+      <thead><tr><th class="pick" scope="col" ><span class="vh">Your mark</span></th><th scope="col">ID</th><th scope="col">Signup date</th><th class="after" scope="col">After the script</th><th scope="col">Billing</th><th scope="col">Fee</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
 
     <button class="btn primary" type="button" id="run">Run the script</button>
-    <div class="cs-msg" id="msg" hidden aria-live="polite"></div>
+    <div role="status"><div class="cs-msg" id="msg" tabindex="-1" hidden></div></div>
   </div>
-</div>
+</main>
 
 <script src="../assets/activity/embed.js"></script>
 <script>
@@ -112,13 +118,17 @@
   var $ = function (id) { return document.getElementById(id); };
   var rows = $("rows");
 
-  function cell(text, cls) {
-    var td = document.createElement("td");
+  function cell(text, cls, head) {
+    var td = document.createElement(head ? "th" : "td");
+    if (head) td.scope = "row";
     td.className = cls; td.textContent = text;
     return td;
   }
 
   function paint() {
+    /* Rebuilding the rows destroys the button that has focus, so remember
+       which row it was in and put focus back on that row's new button. */
+    var held = document.activeElement && rows.contains(document.activeElement) ? document.activeElement.getAttribute("data-row") : null;
     rows.innerHTML = "";
     var lost = 0, hits = 0, extra = 0;
     DATA.forEach(function (r, i) {
@@ -135,6 +145,7 @@
         b.type = "button"; b.className = "mark";
         b.setAttribute("aria-pressed", marks[i] ? "true" : "false");
         b.setAttribute("aria-label", "Mark " + r[0] + " as losing its signup date");
+        b.setAttribute("data-row", i);
         b.textContent = marks[i] ? "✓" : "";
         b.addEventListener("click", function (e) { e.stopPropagation(); marks[i] = !marks[i]; paint(); });
         tr.addEventListener("click", function () { marks[i] = !marks[i]; paint(); });
@@ -142,12 +153,13 @@
       } else if (marks[i] || gone) {
         var v = document.createElement("span"), hit = marks[i] && gone;
         v.className = "verdict " + (hit ? "hit" : "miss");
-        v.textContent = hit ? "✓" : marks[i] ? "✗" : "•";
+        v.innerHTML = "<span aria-hidden=\"true\">" + (hit ? "✓" : marks[i] ? "✗" : "•") + "</span><span class=\"vh\">" +
+          (hit ? "You marked it and it was emptied" : marks[i] ? "You marked it and it kept its date" : "It was emptied and you didn't mark it") + "</span>";
         pick.appendChild(v);
       }
       if (ran && gone) tr.classList.add("lost");
       tr.appendChild(pick);
-      tr.appendChild(cell(r[0], "mono"));
+      tr.appendChild(cell(r[0], "mono", true));
       tr.appendChild(cell(r[1], "mono before"));
       tr.appendChild(cell(!ran ? "?" : gone ? "NaT" : r[1], "mono after " + (!ran ? "waiting" : gone ? "emptied" : "")));
       tr.appendChild(cell(r[2], ""));
@@ -155,9 +167,18 @@
       rows.appendChild(tr);
     });
 
+    if (held !== null) {
+      var again = rows.querySelector("button[data-row=\"" + held + "\"]");
+      if (again) again.focus({preventScroll:true});
+    }
+
+    /* Run the script is about to be hidden. Start over is the one control
+       left, so focus goes there; the result is read out by the status region. */
+    var onRun = document.activeElement === $("run");
     $("run").hidden = ran;
     $("msg").hidden = !ran;
-    if (!ran) return;
+    if (!ran) { $("msg").innerHTML = ""; return; }
+    if (onRun || held !== null) $("msg").focus({preventScroll:true});
     $("msg").innerHTML = "<p>The script ran with no error and no warning. It emptied " + lost + " signup dates. You marked " + hits + " of the " + lost +
       (extra ? ", and " + extra + " that kept " + (extra === 1 ? "its" : "their") + " date." : ".") +
       "</p><p>The date for C-104 was real. It was written month first, as 03/15/2021. The other dates are written year first, so the script read the whole column that way and emptied C-104 along with the two placeholders.</p>" +

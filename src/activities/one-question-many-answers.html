@@ -102,7 +102,7 @@
   .on-num-badge{display:inline-flex; align-items:center; justify-content:center; flex:none;
     width:1.6rem; height:1.6rem; border-radius:50%; background:var(--accent); color:#fff;
     font:700 .78rem var(--mono); margin-right:.55rem}
-  .on-steptitle{display:flex; align-items:center; font-size:1rem; font-weight:700; color:var(--ink); margin:0 0 .15rem}
+  .on-steptitle{display:flex; align-items:center; font-size:1rem; font-weight:700; line-height:inherit; color:var(--ink); margin:0 0 .15rem}
   .on-fill{font-size:1.05rem; font-weight:600; line-height:1.6; margin:.3rem 0 .75rem; padding:.7rem .85rem;
     background:var(--card); border:1px solid var(--line); border-radius:8px}
   .on-blank{display:inline-block; min-width:3.4ch; text-align:center; border-bottom:2px solid var(--slate);
@@ -135,12 +135,12 @@
   .on-verdict b{color:var(--ink)}
   .on-verdict.good{border-left-color:var(--good)}
   .on-verdict.warn{border-left-color:var(--warn)}
-  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 </style>
 </head>
 <body>
 
-<div class="activity" id="on">
+<main class="activity" id="on">
+  <h1 class="vh">One question, many answers</h1>
   <div class="activity-instructions">
     <span class="a-instr">One question has several honest answers in this file. <strong>Make the choices AI would
     otherwise make for you</strong>, watch the answer move, then fill in the report.</span>
@@ -150,7 +150,7 @@
 
     <div class="on-stephead">
       <div class="lead">
-        <p class="on-steptitle"><span class="on-num-badge">1</span>Make the choices</p>
+        <h2 class="on-steptitle"><span class="on-num-badge" aria-hidden="true">1</span><span class="vh">Step 1: </span>Make the choices</h2>
         <p class="on-stepnote">Each switch is a decision a prompt usually leaves to AI.</p>
       </div>
     </div>
@@ -174,7 +174,7 @@
       </div>
     </div>
 
-    <div class="on-head" id="on-head" aria-live="polite">
+    <div class="on-head" id="on-head">
       <p class="on-big"><span class="on-num" id="on-num">19</span><span class="on-unit" id="on-unit"></span></p>
       <p class="on-def" id="on-def"></p>
       <div class="on-waffle-wrap" aria-hidden="true">
@@ -184,16 +184,18 @@
       </div>
     </div>
 
+    <p class="vh" id="on-live" role="status"></p>
+
     <div class="on-seen" id="on-seen"></div>
 
     <div class="on-s2" id="on-s2">
-      <p class="on-steptitle"><span class="on-num-badge">2</span>Fill in the funder report</p>
+      <h2 class="on-steptitle"><span class="on-num-badge" aria-hidden="true">2</span><span class="vh">Step 2: </span>Fill in the funder report</h2>
       <p class="on-stepnote">One of the numbers you made fits this sentence exactly. Use the switches above to work out which, then answer.</p>
       <div class="on-q">
         <p class="on-qstem">Which number belongs in the blank?</p>
-        <p class="on-fill"><span class="on-blank" id="on-blank">&nbsp;</span> patients had at least one visit recorded as Uninsured in 2022–2023. Self-Pay is reported separately.</p>
-        <fieldset class="on-choices" id="on-picks"><legend class="sr">Number for the blank</legend></fieldset>
-        <p class="on-verdict" id="on-v1" aria-live="polite" hidden></p>
+        <p class="on-fill"><span class="on-blank" id="on-blank">&nbsp;<span class="vh">blank</span></span> patients had at least one visit recorded as Uninsured in 2022–2023. Self-Pay is reported separately.</p>
+        <fieldset class="on-choices" id="on-picks"><legend class="vh">Number for the blank</legend></fieldset>
+        <div role="status"><p class="on-verdict" id="on-v1" hidden></p></div>
         <div class="on-qfoot">
           <button class="btn" id="on-again" type="button" hidden>Try again</button>
           <button class="btn primary" id="on-check" type="button" disabled>Check answer</button>
@@ -201,7 +203,7 @@
       </div>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 (function(){
@@ -306,7 +308,11 @@
     }
     $("on-def").innerHTML = `<b>${r.num}</b> of <b>${r.den}</b> ${unitWord} · counted from ${base}` +
       (st.sp ? "" : " · Self-Pay not counted");
+    /* The big number counts up on screen; screen readers get the settled answer once. */
+    live = `${display(st)} ${$("on-unit").textContent}. ${$("on-def").textContent}.`;
   }
+  let live = "";
+  function announce(){ $("on-live").textContent = `${live} ${seen.size} of 16 answers produced.`; }
 
   /* ---- answers seen: each chip is a button that puts its switches back ---- */
   const seen = new Map();          // answer shown -> the switches that first produced it
@@ -323,7 +329,7 @@
       const v = b.dataset.v;
       setState(seen.get(v));
       const again = $("on-seen").querySelector(`.on-chip[data-v="${v}"]`);
-      if(again) again.focus();
+      if(again) again.focus({preventScroll:true});
     }));
   }
 
@@ -336,7 +342,7 @@
   ];
   let pick = null, checked = false;
   function drawPicks(){
-    $("on-picks").innerHTML = `<legend class="sr">Number for the blank</legend>` + PICKS.map((x,i)=>{
+    $("on-picks").innerHTML = `<legend class="vh">Number for the blank</legend>` + PICKS.map((x,i)=>{
       let cls = pick===i ? "sel" : "", mark = "";
       if(checked){
         cls = "done " + (x.good ? "good" : (pick===i ? "bad" : ""));
@@ -350,7 +356,7 @@
       pick = +r.value; drawPicks();
       const blank = $("on-blank"); blank.textContent = PICKS[pick].n; blank.className = "on-blank";
       $("on-check").disabled = false;
-      $("on-picks").querySelector(`input[value="${pick}"]`).focus();
+      $("on-picks").querySelector(`input[value="${pick}"]`).focus({preventScroll:true});
     }));
     const blank = $("on-blank");
     if(checked) blank.className = "on-blank " + (PICKS[pick].good ? "good" : "bad");
@@ -361,15 +367,15 @@
     const x = PICKS[pick], v = $("on-v1");
     v.hidden = false; v.className = "on-verdict " + (x.good ? "good" : "warn");
     v.innerHTML = x.good ? x.why : `${x.why} The number that fits is 19.`;
-    $("on-check").hidden = true; $("on-again").hidden = false; $("on-again").focus();
+    $("on-check").hidden = true; $("on-again").hidden = false; $("on-again").focus({preventScroll:true});
   });
   $("on-again").addEventListener("click", ()=>{
     pick = null; checked = false;
-    $("on-blank").innerHTML = "&nbsp;"; $("on-blank").className = "on-blank";
+    $("on-blank").innerHTML = '&nbsp;<span class="vh">blank</span>'; $("on-blank").className = "on-blank";
     $("on-v1").hidden = true;
     $("on-check").hidden = false; $("on-check").disabled = true; $("on-again").hidden = true;
     drawPicks();
-    $("on-picks").querySelector("input").focus();
+    $("on-picks").querySelector("input").focus({preventScroll:true});
   });
 
   /* ---- controls ---- */
@@ -383,7 +389,7 @@
     });
     if(pctChanged) shown = st.pct ? compute(st).pct : compute(st).num;
     if(unitChanged) layout(false);
-    paint(); headline(); track();
+    paint(); headline(); track(); announce();
   }
   document.querySelectorAll(".on-seg").forEach(seg=>{
     const key = seg.dataset.key;
