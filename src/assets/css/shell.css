@@ -5,123 +5,332 @@
    this file's layout rules. */
 
 /* ---------- frame ---------- */
-body.shell{display:flex; min-height:100vh; align-items:stretch}
-body.shell main{flex:1; padding:2.4rem 0 1rem}
-.content{flex:1; min-width:0; display:flex; flex-direction:column}
-.pagecol{max-width:46rem; margin:0 auto; padding:0 2rem; width:100%}
+body.shell {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+}
+body.shell main {
+  flex: 1;
+  padding: 2.4rem 0 1rem;
+}
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pagecol {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
 
 /* ---------- topbar (breadcrumb, not a masthead) ---------- */
-.topbar{
-  display:flex; align-items:center; gap:.9rem;
-  border-bottom:1px solid var(--line); background:var(--card);
-  padding:.5rem 1.25rem;
-  position:sticky; top:0; z-index:40; min-height:2.6rem;
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  padding: 0.5rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 2.6rem;
 }
-.crumbs{display:flex; align-items:center; gap:.45rem; min-width:0; flex:1; flex-wrap:nowrap; overflow:hidden;
-  font-size:.82rem; color:var(--slate); white-space:nowrap}
-.crumbs a{color:var(--slate); text-decoration:none}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  font-size: 0.82rem;
+  color: var(--slate);
+  white-space: nowrap;
+}
+.crumbs a {
+  color: var(--slate);
+  text-decoration: none;
+}
 /* .crumbs hides its overflow (a long title ends in "…"), which would cut
    off a ring drawn outside the link; draw it inside instead. */
-.crumbs a:focus-visible{outline-offset:-2px}
-.crumbs a:hover{color:var(--accent)}
+.crumbs a:focus-visible {
+  outline-offset: -2px;
+}
+.crumbs a:hover {
+  color: var(--accent);
+}
 /* The "›" between crumbs is decoration, drawn by CSS so it is not text on
    the page (it is deliberately faint, and a contrast checker would fail it). */
-.crumbs .sep{color:var(--line); flex:none}
-.crumbs .sep::before{content:"›"; content:"›" / ""}
-.crumbs .here{color:var(--ink); font-weight:600; overflow:hidden; text-overflow:ellipsis}
-.menu-btn{display:none}
-.drawer-close{display:none}
+.crumbs .sep {
+  color: var(--line);
+  flex: none;
+}
+.crumbs .sep::before {
+  content: "›";
+  content: "›" / "";
+}
+.crumbs .here {
+  color: var(--ink);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu-btn {
+  display: none;
+}
+.drawer-close {
+  display: none;
+}
 /* keep a focused link clear of the sticky bar when the page scrolls to it */
-html{scroll-padding-top:4rem}
+html {
+  scroll-padding-top: 4rem;
+}
 
 /* the theme toggle docks into the topbar on shell pages */
-body.shell #theme-toggle{
-  position:static; width:2rem; height:2rem; box-shadow:none; flex:none;
+body.shell #theme-toggle {
+  position: static;
+  width: 2rem;
+  height: 2rem;
+  box-shadow: none;
+  flex: none;
 }
 
 /* ---------- sidebar ----------
    Two visual levels only: part rows, and the current part's section list
    indented beneath it. The single accent pill is "where you are". */
-.sidebar{
-  width:17.5rem; flex:none; border-right:1px solid var(--line); background:var(--card);
-  position:sticky; top:0; height:100vh; overflow-y:auto;
-  display:flex; flex-direction:column;
+.sidebar {
+  width: 17.5rem;
+  flex: none;
+  border-right: 1px solid var(--line);
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
-.side-top{padding:1.15rem 1.2rem 1rem; border-bottom:1px solid var(--line)}
-.side-top .backlink{
-  display:inline-block; font-family:var(--mono); font-size:.68rem; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--slate); text-decoration:none; margin-bottom:.5rem;
+.side-top {
+  padding: 1.15rem 1.2rem 1rem;
+  border-bottom: 1px solid var(--line);
 }
-.side-top .backlink:hover{color:var(--accent)}
-.side-top .modtitle{font-family:var(--serif); font-size:1.05rem; font-weight:600; line-height:1.35; margin:0}
+.side-top .backlink {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+}
+.side-top .backlink:hover {
+  color: var(--accent);
+}
+.side-top .modtitle {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+}
 
-.side-parts{list-style:none; margin:0; padding:.8rem .8rem 1.4rem; flex:1}
-.side-parts > li{margin:0 0 .15rem}
-.part-link{
-  display:flex; align-items:center; gap:.7rem; text-decoration:none;
-  color:var(--ink); font-size:.95rem; font-weight:600;
-  padding:.5rem .65rem; border-radius:8px;
+.side-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0.8rem 0.8rem 1.4rem;
+  flex: 1;
 }
-.part-link:hover{background:var(--chrome)}
-li.current > .part-link{background:var(--chrome)}
-.part-link .pnum{
-  font-family:var(--mono); font-size:.7rem; font-weight:600; color:var(--slate);
-  flex:none; width:1.5rem; height:1.5rem; border-radius:50%;
-  border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+.side-parts > li {
+  margin: 0 0 0.15rem;
 }
-li.current > .part-link .pnum{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
-.part-link .ptitle{flex:1; min-width:0}   /* a long part name wraps onto a second line */
+.part-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+}
+.part-link:hover {
+  background: var(--chrome);
+}
+li.current > .part-link {
+  background: var(--chrome);
+}
+.part-link .pnum {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--slate);
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+li.current > .part-link .pnum {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.part-link .ptitle {
+  flex: 1;
+  min-width: 0;
+} /* a long part name wraps onto a second line */
 
-.side-secs{list-style:none; margin:.2rem 0 .8rem; padding:0}
-.side-secs li{margin:0 0 1px}
-.side-secs a{
-  display:block; text-decoration:none;
-  color:var(--slate); font-size:.88rem; line-height:1.35;
-  padding:.38rem .65rem .38rem 2.85rem; border-radius:8px;
+.side-secs {
+  list-style: none;
+  margin: 0.2rem 0 0.8rem;
+  padding: 0;
 }
-.side-secs a:hover{color:var(--ink); background:var(--chrome)}
-.side-secs li.active a{color:var(--accent); font-weight:600; background:var(--accent-soft)}
+.side-secs li {
+  margin: 0 0 1px;
+}
+.side-secs a {
+  display: block;
+  text-decoration: none;
+  color: var(--slate);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  padding: 0.38rem 0.65rem 0.38rem 2.85rem;
+  border-radius: 8px;
+}
+.side-secs a:hover {
+  color: var(--ink);
+  background: var(--chrome);
+}
+.side-secs li.active a {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-soft);
+}
 
 /* ---------- page heading: the section you are on ---------- */
-.parthead{margin:0 0 1.5rem}
-.parthead h1{font-family:var(--serif); font-size:1.7rem; line-height:1.2; font-weight:600; margin:0; text-wrap:balance}
+.parthead {
+  margin: 0 0 1.5rem;
+}
+.parthead h1 {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+}
 
 /* ---------- sections ----------
-   shell.js wraps the content between {% section %} markers into
-   <section data-title> blocks and stamps .js on <html>. Without JS the page
-   falls back to one long scroll with the section bars visible. */
-.js .lesson-body .sectionbar{display:none}
-.lesson-body section[data-title]{display:none}
-.lesson-body section[data-title].current{display:block; animation:secfade .22s ease}
-@keyframes secfade{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
-@media (prefers-reduced-motion:reduce){ .lesson-body section[data-title].current{animation:none} }
+   The build wraps each {% section %} in <section data-title>, and the page
+   is marked .js before it is drawn (head.njk). With scripts on, one section
+   shows at a time and its title is the page's h1. Without them the lesson
+   is one long scroll with a title bar on each section, and the sidebar's
+   section links are left out, since there is nothing for them to switch. */
+.js .lesson-body .sectionbar {
+  display: none;
+}
+.js .lesson-body section[data-title] {
+  display: none;
+}
+.js .lesson-body section[data-title].current {
+  display: block;
+  animation: secfade 0.22s ease;
+}
+@keyframes secfade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .lesson-body section[data-title].current {
+    animation: none;
+  }
+}
+html:not(.js) .side-secs {
+  display: none;
+}
 
 /* ---------- section footer nav ---------- */
-.secnav[hidden],.navbtn[hidden]{display:none}
-.secnav{
-  display:flex; align-items:center; gap:1rem; margin:2.6rem 0 0;
-  border-top:1px solid var(--line); padding:1.1rem 0 2.6rem;
+.secnav[hidden],
+.navbtn[hidden] {
+  display: none;
 }
-.secnav .spacer{flex:1}
-.secnav .pos{font-family:var(--mono); font-size:.72rem; color:var(--slate)}
-.navbtn{
-  display:inline-block; text-decoration:none; cursor:pointer; text-align:center;
-  font-family:var(--sans); font-size:.9rem; font-weight:600;
-  border:1px solid var(--line); color:var(--slate); background:var(--card);
-  border-radius:8px; padding:.5rem 1rem;
+.secnav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.6rem 0 0;
+  border-top: 1px solid var(--line);
+  padding: 1.1rem 0 2.6rem;
 }
-.navbtn:hover{border-color:var(--accent); color:var(--accent)}
-.navbtn.primary{background:var(--accent); border-color:var(--accent); color:var(--paper)}
-.navbtn.primary:hover{filter:brightness(1.08); color:var(--paper)}
+.secnav .spacer {
+  flex: 1;
+}
+.secnav .pos {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--slate);
+}
+.navbtn {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--slate);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+}
+.navbtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.navbtn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.navbtn.primary:hover {
+  filter: brightness(1.08);
+  color: var(--paper);
+}
 
 /* ---------- mobile ---------- */
-.scrim{display:none}
-@media (max-width:900px){
-  body.shell{display:block}
-  .sidebar{
-    position:fixed; inset:0 18% 0 0; z-index:60; height:auto; width:auto;
-    transform:translateX(-103%); transition:transform .22s ease;
-    box-shadow:0 0 30px var(--shadow);
+.scrim {
+  display: none;
+}
+@media (max-width: 900px) {
+  body.shell {
+    display: block;
+  }
+  .sidebar {
+    position: fixed;
+    inset: 0 18% 0 0;
+    z-index: 60;
+    height: auto;
+    width: auto;
+    transform: translateX(-103%);
+    transition: transform 0.22s ease;
+    box-shadow: 0 0 30px var(--shadow);
   }
   /* Off screen is not enough: its links would still take keyboard focus
      where nobody can see them. Hidden once it has slid away. Only with
@@ -129,44 +338,116 @@ li.current > .part-link .pnum{border-color:var(--accent); color:var(--accent); b
      The wait before hiding is for a menu that is sliding shut (.was-open:
      it has been opened). A freshly loaded page has nothing to wait for, and
      with the wait its links took focus for the first fifth of a second. */
-  .js .sidebar{visibility:hidden}
-  .js .sidebar.was-open{transition:transform .22s ease, visibility 0s .22s}
-  .sidebar.open{transform:none}
-  .js .sidebar.open{visibility:visible; transition:transform .22s ease, visibility 0s}
-  .drawer-close{display:block}
-  .drawer-close.skip:focus{position:absolute; left:auto; right:.6rem; top:.6rem}
-  body.shell.drawer-open .scrim{
-    display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:55;
+  .js .sidebar {
+    visibility: hidden;
   }
-  .menu-btn{
-    display:inline-flex; align-items:center; gap:.4rem; flex:none; cursor:pointer;
-    appearance:none; border:1px solid var(--line); background:var(--card); color:var(--ink);
-    border-radius:7px; padding:.3rem .6rem; font-size:.82rem; font-weight:600;
+  .js .sidebar.was-open {
+    transition:
+      transform 0.22s ease,
+      visibility 0s 0.22s;
   }
-  .pagecol{padding:0 1.25rem}
-  .crumbs .root{display:none}
-  .crumbs .root + .sep{display:none}
+  .sidebar.open {
+    transform: none;
+  }
+  .js .sidebar.open {
+    visibility: visible;
+    transition:
+      transform 0.22s ease,
+      visibility 0s;
+  }
+  .drawer-close {
+    display: block;
+  }
+  .drawer-close.skip:focus {
+    position: absolute;
+    left: auto;
+    right: 0.6rem;
+    top: 0.6rem;
+  }
+  body.shell.drawer-open .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 55;
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: none;
+    cursor: pointer;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .pagecol {
+    padding: 0 1.25rem;
+  }
+  .crumbs .root {
+    display: none;
+  }
+  .crumbs .root + .sep {
+    display: none;
+  }
 }
-@media (prefers-reduced-motion:reduce){ .sidebar{transition:none} }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}
 
 /* On the narrowest screens (a small phone, or a desktop zoomed to 400%) a
    long Next label goes onto its own row sooner than push the row off the
    page, which it did when a reader widened letter and word spacing. */
-@media (max-width:360px){
-  .secnav{flex-wrap:wrap; row-gap:.7rem}
-  .navbtn.primary{margin-left:auto}
+@media (max-width: 360px) {
+  .secnav {
+    flex-wrap: wrap;
+    row-gap: 0.7rem;
+  }
+  .navbtn.primary {
+    margin-left: auto;
+  }
 }
 
 /* a one-page unit (Course details) lists its sections directly, no part row */
-.side-secs.single{margin:.6rem 0 1.4rem; padding:0 .8rem}
-.side-secs.single a{padding-left:.9rem}
+.side-secs.single {
+  margin: 0.6rem 0 1.4rem;
+  padding: 0 0.8rem;
+}
+.side-secs.single a {
+  padding-left: 0.9rem;
+}
 
 /* ---------- embed mode (?embed) ----------
    No shell chrome; just the content, sized to whatever frames it. */
-.embed .sidebar,.embed .topbar,.embed .scrim,.embed .secnav{display:none !important}
-.embed body.shell{display:block}
-.embed body.shell main{padding:.75rem 0 .5rem}
-.embed .pagecol{max-width:none; padding:0 1rem}
-.embed .parthead{margin:0 0 1rem}
-.embed .parthead h1{font-size:1.4rem}
-.embed-all .lesson-body .sectionbar{display:flex}
+.embed .sidebar,
+.embed .topbar,
+.embed .scrim,
+.embed .secnav {
+  display: none !important;
+}
+.embed body.shell {
+  display: block;
+}
+.embed body.shell main {
+  padding: 0.75rem 0 0.5rem;
+}
+.embed .pagecol {
+  max-width: none;
+  padding: 0 1rem;
+}
+.embed .parthead {
+  margin: 0 0 1rem;
+}
+.embed .parthead h1 {
+  font-size: 1.4rem;
+}
+.embed-all .lesson-body .sectionbar {
+  display: flex;
+}

@@ -6,7 +6,7 @@ Course site. Static HTML built with [Eleventy](https://www.11ty.dev/) from markd
 
 ```bash
 npm install
-npm run dev
+npm start
 ```
 
 Serves at <http://localhost:8080>. `npm run build` writes the site to `_site/`.
@@ -25,11 +25,13 @@ src/
   module-4/             one unit: overview + parts
   activities/           self-contained interactive HTML, one file per activity
                         (see AUTHORING.md there before writing one)
-  assets/css, js, img   site styles, scripts, images
+  assets/css, img       site styles, images
+  assets/js/            page scripts, one small file per behavior; main.js lists them
   assets/review/        review mode (loaded only for reviewers)
   data/                 CSVs the notebooks load
   _includes/            layouts and shared partials
   _data/site.json       site name and footer
+eleventy.config.js      build settings; the work is in _config/, one file per job
 notebooks/              Colab notebooks
 review-server/          optional sync server for review mode
 test/                   npm test
@@ -70,7 +72,7 @@ navLabel: When AI Fails     # optional: shorter name for the sidebar and Next bu
 
 The sidebar, breadcrumb, and Back/Next buttons are generated from `order` and `title`. Adding a page means adding a file. Adding a unit means adding a folder and its data file.
 
-Modules 1 and 2 use the practice blocks described below. Modules 3 and 4 do not yet.
+Modules 1, 2 and 4 use the practice blocks described below. Module 3 does not yet.
 
 ## Writing a page
 
@@ -92,7 +94,7 @@ The site is built to WCAG 2.2 AA. Most of it is automatic; a few things only the
 
 What the site does for you:
 
-- **Headings.** Use `###` and `####` under a section title for how they look. The build renumbers the tags so no level is skipped for a screen reader, and keeps the look (see `levelHeadings` in `eleventy.config.js`).
+- **Headings.** Use `###` and `####` under a section title for how they look. The build renumbers the tags so no level is skipped for a screen reader, and keeps the look (see `levelHeadings` in `_config/accessibility.js`).
 - **Practice blocks, folds, videos, figures, tables.** Each is keyboard-operable, named for a screen reader, and announces its result. A wide table or code block can be scrolled from the keyboard.
 - **Links that leave the site** open in a new tab and say so to a screen reader.
 - **Navigation.** A skip link, landmarks, and focus that follows the reader from section to section. The left and right arrow keys change section only when nothing in particular has focus; on a button, a link or a text box they do what that control does.
@@ -102,7 +104,7 @@ What stays with the author:
 
 - **Images.** The second argument of `{% figure %}` is the description a blind reader gets in place of the picture. For a chart, give the numbers. Leave it empty only for decoration.
 - **Tables.** The first row of a markdown table is its header row; make it real column names. Every table needs a name, which a screen reader announces on entering it. A table that a question depends on reads best in `{% smalltable "Title" %}`, which shows the name as its title. Any other table goes in `{% tablename "Name" %}…{% endtablename %}`, which gives it a name only a screen reader hears; use the heading it already sits under.
-- **Folds.** A fold's title should make sense on its own. When it cannot ("Step 1"), a third argument is added after the title for a screen reader only: `{% fold "Step 1", "of the stakeholder activity" %}`.
+- **Folds.** A fold's title should make sense on its own. When it cannot ("Step 1"), a second argument is added after the title for a screen reader only: `{% fold "Step 1", "of the stakeholder activity" %}`.
 - **Links.** The link text says where it goes ("the Colab notebook"), never "click here".
 - **Color and position.** Do not write instructions that only work by sight ("the green box", "the chart on the right") without another way to find the thing.
 - **Video.** Captions, and a transcript as the third argument of `{% video %}`.
@@ -127,12 +129,9 @@ What stays with the author:
 | `{% tryit %}…{% endtryit %}` | Hands-on exercise, shown as a card. |
 | `{% tip %}…{% endtip %}` | Short aside with a Tip label. |
 | `{% iconbox "file.png" %}…{% endiconbox %}` | Shaded box with a small image from `src/assets/img/` on the left. |
-| `{% concept %}…{% endconcept %}` | Lesson summary box. Also `aihelps`, `aiprompt`, `aieval`. |
 | `{% notebook "Title", "file.ipynb" %}…{% endnotebook %}` | Colab link for a notebook in `notebooks/`. |
-| `{% slot "video", "note", "180px" %}` | Placeholder for something not built yet. Kinds: activity, video, notebook, figure, lesson. |
-| `{% todo %}…{% endtodo %}` | Author note, shown muted. |
 
-Snippets are defined in `eleventy.config.js`. Markdown works inside paired snippets.
+Snippets are defined in `_config/snippets.js`. Markdown works inside paired snippets.
 
 ## Practice blocks
 
@@ -180,14 +179,14 @@ $400. Two of the four orders were completed.
 
 `{% smalltable "Dana Whitfield's orders" %}…{% endsmalltable %}` around a markdown table makes a short table fit a phone screen instead of scrolling sideways, and gives it a title. Use it when a question depends on every column being visible. The title is optional; it is shown above the table and is what a screen reader announces as the table's name.
 
-The blocks are defined in `eleventy.config.js` under "practice blocks", styled in `style.css`, and checked by `src/assets/js/blocks.js`. A block written wrongly (no `[x]`, a pile number that doesn't exist) stops the build with a message naming the page.
+The blocks are defined in `_config/practice-blocks.js`, styled in `style.css`, and checked by `src/assets/js/practice.js`. A block written wrongly (no `[x]`, a pile number that doesn't exist) stops the build with a message naming the page.
 
 ## Embedding in an LMS
 
 Add `?embed` to any page URL to get the content without the sidebar and navigation. Add `#section-id` to show one section, or leave it off for the whole page. Add `&theme=light` or `&theme=dark` to match the host page.
 
 ```html
-<iframe src="https://SITE/module-1/04-decision-lab/?embed&theme=light#try-it-yourself-hr-retention-and-burnout-risk-model"
+<iframe src="https://SITE/module-1/04-decision-lab/?embed&theme=light#your-audit-assignment"
         width="100%" height="900" style="border:none"></iframe>
 ```
 
@@ -214,6 +213,12 @@ it locally, run `npm run review-server` (passcode `review`) and open
 it and importing review files people downloaded before it existed.
 
 `npm test` runs the tests for the review logic, the stores and the server.
+
+## Making changes
+
+Wording changes can be made straight on `main` in GitHub's web editor; the site republishes in about a minute. A page that is written wrongly (a practice block with no `[x]`, a section with no id) stops the build. The live site then stays as it was, and the failed run under the repo's Actions tab names the page and the problem.
+
+Changes to the site itself (layouts, styles, scripts, the build settings in `eleventy.config.js` and `_config/`) go on a branch and in through a pull request.
 
 ## Deployment
 

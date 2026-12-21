@@ -1,2 +1,3 @@
-<script src="{{ '/assets/js/site.js' | url }}"></script>
-<script src="{{ '/assets/js/blocks.js' | url }}"></script>
+{#- Every page's script (see the list at the top of main.js). If it cannot
+    load, the .js mark comes off, so a lesson shows in full rather than blank. #}
+<script type="module" src="{{ '/assets/js/main.js' | url }}" onerror="document.documentElement.classList.remove('js')"></script>

@@ -1,5 +1,5 @@
 /* Review mode on lesson pages: highlights, comment cards, the review bar.
-   Loaded by site.js only when review mode is on. */
+   Loaded by ../js/review-mode.js only when review mode is on. */
 
 import { closeAll, editorOpen, openCard, openEditor, showPopup, toast } from "./cards.js";
 import { findQuote, makeQuote, newMark } from "./core.js";
