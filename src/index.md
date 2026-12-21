@@ -6,7 +6,7 @@ kicker: Community college course · four modules
 standfirst: >
   Preparing AI-enhanced data practitioners. Students learn to direct AI tools on real data
   work, and to tell whether the result is any good.
-description: A six-module course introducing community college students to the role of the AI-enhanced data practitioner.
+description: A four-module course introducing community college students to the role of the AI-enhanced data practitioner.
 ---
 
 ## Modules

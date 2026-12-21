@@ -3,7 +3,13 @@
 <title>{{ title }}{% if not isHome %} — {{ site.name }}{% endif %}</title>
 {# review mode reads this; empty means sync is not set up #}
 <meta name="review-sync" content="{{ 'on' if site.reviewSync else '' }}">
-{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{#- A page with no description of its own (every lesson page) is described by
+    its title and module, with the course's one-line summary from the home page. #}
+{%- if description %}
+<meta name="description" content="{{ description }}">
+{%- elif title %}
+<meta name="description" content="{{ title }}{% if module and module.label %}, {{ module.label }}{% endif %} of {{ site.name }}. Students learn to direct AI tools on real data work, and to tell whether the result is any good.">
+{%- endif %}
 
 {# no-flash: apply a saved theme choice before first paint #}
 <script>
