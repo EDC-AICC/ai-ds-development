@@ -20,10 +20,19 @@ body.shell main{flex:1; padding:2.4rem 0 1rem}
 .crumbs{display:flex; align-items:center; gap:.45rem; min-width:0; flex:1; flex-wrap:nowrap; overflow:hidden;
   font-size:.82rem; color:var(--slate); white-space:nowrap}
 .crumbs a{color:var(--slate); text-decoration:none}
+/* .crumbs hides its overflow (a long title ends in "…"), which would cut
+   off a ring drawn outside the link; draw it inside instead. */
+.crumbs a:focus-visible{outline-offset:-2px}
 .crumbs a:hover{color:var(--accent)}
+/* The "›" between crumbs is decoration, drawn by CSS so it is not text on
+   the page (it is deliberately faint, and a contrast checker would fail it). */
 .crumbs .sep{color:var(--line); flex:none}
+.crumbs .sep::before{content:"›"; content:"›" / ""}
 .crumbs .here{color:var(--ink); font-weight:600; overflow:hidden; text-overflow:ellipsis}
 .menu-btn{display:none}
+.drawer-close{display:none}
+/* keep a focused link clear of the sticky bar when the page scrolls to it */
+html{scroll-padding-top:4rem}
 
 /* the theme toggle docks into the topbar on shell pages */
 body.shell #theme-toggle{
@@ -114,7 +123,18 @@ li.current > .part-link .pnum{border-color:var(--accent); color:var(--accent); b
     transform:translateX(-103%); transition:transform .22s ease;
     box-shadow:0 0 30px var(--shadow);
   }
+  /* Off screen is not enough: its links would still take keyboard focus
+     where nobody can see them. Hidden once it has slid away. Only with
+     scripts on (.js), since without them nothing could open it again.
+     The wait before hiding is for a menu that is sliding shut (.was-open:
+     it has been opened). A freshly loaded page has nothing to wait for, and
+     with the wait its links took focus for the first fifth of a second. */
+  .js .sidebar{visibility:hidden}
+  .js .sidebar.was-open{transition:transform .22s ease, visibility 0s .22s}
   .sidebar.open{transform:none}
+  .js .sidebar.open{visibility:visible; transition:transform .22s ease, visibility 0s}
+  .drawer-close{display:block}
+  .drawer-close.skip:focus{position:absolute; left:auto; right:.6rem; top:.6rem}
   body.shell.drawer-open .scrim{
     display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:55;
   }
@@ -128,6 +148,14 @@ li.current > .part-link .pnum{border-color:var(--accent); color:var(--accent); b
   .crumbs .root + .sep{display:none}
 }
 @media (prefers-reduced-motion:reduce){ .sidebar{transition:none} }
+
+/* On the narrowest screens (a small phone, or a desktop zoomed to 400%) a
+   long Next label goes onto its own row sooner than push the row off the
+   page, which it did when a reader widened letter and word spacing. */
+@media (max-width:360px){
+  .secnav{flex-wrap:wrap; row-gap:.7rem}
+  .navbtn.primary{margin-left:auto}
+}
 
 /* a one-page unit (Course details) lists its sections directly, no part row */
 .side-secs.single{margin:.6rem 0 1.4rem; padding:0 .8rem}

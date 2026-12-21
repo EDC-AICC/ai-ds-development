@@ -42,7 +42,7 @@ The problem is structural. It's about sequence and about who performs each step.
   <div class="whohead">Who does the thinking · <b>as currently structured</b></div>
   <div class="whobody">
     <p class="task">Task: standardise the messy visit_type column</p>
-    <ul class="steps">
+    <ol class="steps">
       <li><span class="who us">we do it</span><span class="what">We run <code>value_counts()</code> and discover 16 spellings</span></li>
       <li><span class="who us">we do it</span><span class="what">We decide which spellings map to which category</span></li>
       <li><span class="who us">we do it</span><span class="what">We write those mappings into the prompt</span></li>
@@ -50,7 +50,7 @@ The problem is structural. It's about sequence and about who performs each step.
       <li><span class="who them">student</span><span class="what">Student pastes the code and runs it</span></li>
       <li><span class="who us">we do it</span><span class="what">We supply the reference answer</span></li>
       <li><span class="who them">student</span><span class="what">Student compares the two outputs</span></li>
-    </ul>
+    </ol>
     <div class="tally bad">The student only performs 5 and 7. Every decision (what the problem
     is, how to solve it, how to evaluate if it worked) has been made by someone else.</div>
   </div>
@@ -93,7 +93,7 @@ still there. Only the order and the ownership move.
   <div class="whohead">Who does the thinking · <b>under the proposed structure</b></div>
   <div class="whobody">
     <p class="task">Task: standardise the messy visit_type column</p>
-    <ul class="steps">
+    <ol class="steps">
       <li><span class="who them">student</span><span class="what">Student runs an exploratory prompt and discovers the 16 spellings</span></li>
       <li><span class="who them">student</span><span class="what">Student decides which spellings map together — and which need a stakeholder</span></li>
       <li><span class="who them">student</span><span class="what">Student writes the prompt, specifying the mapping and asking what it will cost</span></li>
@@ -101,7 +101,7 @@ still there. Only the order and the ownership move.
       <li><span class="who them">student</span><span class="what">Student runs it and checks for silently nulled values</span></li>
       <li><span class="who them">student</span><span class="what">Student records what they checked and what they concluded</span></li>
       <li><span class="who us">we do it</span><span class="what">We show how a practitioner did it, and why</span></li>
-    </ul>
+    </ol>
     <div class="tally good">The student performs five of the seven steps — every judgment call,
     plus the checking. The AI writes code, which is the one thing it should be doing. We enter
     once, at the end, as a comparison rather than as an instruction.</div>

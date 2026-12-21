@@ -11,6 +11,23 @@ const md = markdownIt({ html: true, breaks: false, linkify: true });
    instead of widening the page. */
 md.renderer.rules.table_open = () => '<div class="tablescroll"><table>';
 md.renderer.rules.table_close = () => "</table></div>";
+/* The first cell of each body row is that row's header: moving down a column,
+   a screen reader then says whose value it is ("Dana Whitfield, $1,840")
+   instead of the bare number. An empty first cell (a fill-in row) is left a
+   plain cell. style.css keeps it looking like every other cell. */
+md.renderer.rules.th_open = (tokens, idx, options, env, self) => {
+  tokens[idx].attrSet("scope", "col"); /* the header row: each names its column */
+  return self.renderToken(tokens, idx, options);
+};
+md.renderer.rules.td_open = (tokens, idx, options, env, self) => {
+  const cell = tokens[idx], text = tokens[idx + 1], close = tokens[idx + 2];
+  if (tokens[idx - 1].type === "tr_open" && text && text.type === "inline" && text.content.trim() && close && close.type === "td_close") {
+    cell.tag = "th";
+    cell.attrSet("scope", "row");
+    close.tag = "th";
+  }
+  return self.renderToken(tokens, idx, options);
+};
 /* Links that leave the course site (Colab, references, partner sites) open in
    a new tab so the lesson stays where the student left it. Links between
    course pages and #anchors stay in the same tab. */
@@ -91,6 +108,50 @@ export default function (eleventyConfig) {
     };
   });
 
+  /* Heading levels. Authors pick ### or #### under a section title for how
+     big it looks, so a section can open on an h3 or h4 straight after the
+     page's h1. Screen reader users move around by heading level and
+     accessibility checkers fail a skipped level, so the layout runs lesson
+     content through this: within each section the first heading becomes an
+     h2 and deeper ones follow without gaps. Each keeps a class naming the
+     level it was written as (hl-3 for ###), which is what style.css styles,
+     so the page looks exactly as written. */
+  eleventyConfig.addFilter("levelHeadings", (html) =>
+    String(html || "").split(/(?=<div class="sectionbar")/).map((part) => {
+      const stack = []; /* open outline: [{ was, now }] */
+      let closing = 2;
+      /* Code samples and comments can hold heading tags as text; leave them be. */
+      return part.split(/(<pre\b[\s\S]*?<\/pre>|<!--[\s\S]*?-->)/i).map((chunk, n) => n % 2 ? chunk :
+        chunk.replace(/<(\/?)h([1-6])\b([^>]*)>/gi, (m, slash, lvl, attrs) => {
+          if (slash) return `</h${closing}>`;
+          const was = Number(lvl);
+          /* The section's own title is hidden once shell.js runs (the page's
+             h1 shows it instead), so the section's content starts at h2. With
+             scripts off, or in an LMS embed of a whole page, the title shows
+             as an h2 and the content under it starts at h2 as well: flatter
+             than ideal, but no level is skipped. */
+          if (/\bsectiontitle\b/.test(attrs)) { closing = was; return m; }
+          while (stack.length && stack[stack.length - 1].was >= was) stack.pop();
+          const now = Math.min(stack.length ? stack[stack.length - 1].now + 1 : 2, 6);
+          stack.push({ was, now });
+          closing = now;
+          const cls = /(^|\s)class=(["'])/.test(attrs)
+            ? attrs.replace(/(^|\s)class=(["'])/, `$1class=$2hl-${was} `)
+            : ` class="hl-${was}"${attrs}`;
+          return `<h${now}${cls}>`;
+        })).join("");
+    }).join(""));
+
+  /* Every link that opens a new tab says so to a screen reader: it points at
+     the words "opens in a new tab", which the layouts hold once per page
+     (#new-tab-note), so nothing is added to the lesson text. Done here on the
+     finished page, so links written as raw HTML in a lesson are covered too. */
+  eleventyConfig.addTransform("new-tab-note", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/<a\b[^>]*\btarget="_blank"[^>]*>/g, (a) =>
+      /\baria-describedby=/.test(a) ? a : a.replace(/>$/, ' aria-describedby="new-tab-note">'));
+  });
+
   /* Activities are copied verbatim: the ignore keeps their inline JS away
      from Nunjucks, and the html-only copy keeps AUTHORING.md out of the site. */
   eleventyConfig.ignores.add("src/activities/**");
@@ -107,7 +168,7 @@ export default function (eleventyConfig) {
   <div class="activity-header">
     <a class="activity-title" href="${src}" target="_blank" rel="noopener">${inline(label)}</a>
     <button class="activity-fullscreen-btn" type="button" title="Open fullscreen" data-fullscreen>
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
       Fullscreen
     </button>
   </div>
@@ -126,7 +187,7 @@ export default function (eleventyConfig) {
       throw new Error(`{% video "${vimeoId}" %} in ${this.page.inputPath} needs a numeric Vimeo id`);
     }
     const src = `https://player.vimeo.com/video/${vimeoId}?dnt=1&title=0&byline=0&portrait=0`;
-    const player = `<figure class="video"><div class="video-frame"><iframe src="${src}" title="${attr(title)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen data-vimeo></iframe></div></figure>`;
+    const player = `<figure class="video" role="none"><div class="video-frame"><iframe src="${src}" title="${attr(title)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen data-vimeo></iframe></div></figure>`;
     if (!transcript) return player;
     const text = fs.readFileSync(`src/assets/transcripts/${transcript}`, "utf8");
     const paras = text.trim().split(/\n\s*\n/)
@@ -165,7 +226,10 @@ ${pre}</details>`;
     if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) {
       throw new Error(`{% section "${title}" %} in ${this.page.inputPath} needs an id: {% section "${title}", "short-id" %} (lowercase letters, digits, hyphens)`);
     }
-    return `<div class="sectionbar" data-sec="${id}"><span class="sectiontitle">${inline(title)}</span></div>`;
+    /* The title is a real heading for when scripts are off and the bars
+       show; with shell.js running the bar is hidden and the page's h1
+       carries the section title instead. */
+    return `<div class="sectionbar" data-sec="${id}"><h2 class="sectiontitle">${inline(title)}</h2></div>`;
   });
 
   eleventyConfig.addPairedShortcode("todo", function (content, label = "To write") {
@@ -182,7 +246,7 @@ ${pre}</details>`;
     };
     const k = kinds[kind] || kinds.activity;
     return `<div class="slot" style="min-height:${attr(height)}">
-  <div class="slothead"><span class="sloticon">${k.icon}</span><span class="slotlabel">${k.label}</span></div>
+  <div class="slothead"><span class="sloticon" aria-hidden="true">${k.icon}</span><span class="slotlabel">${k.label}</span></div>
   <div class="slotbody">${note ? inline(note) : "Not built yet."}</div>
 </div>`;
   });
@@ -204,6 +268,12 @@ ${pre}</details>`;
      opened with no script at all (the feedback sits in <details>);
      assets/js/blocks.js adds the checking. Deleting a block from a lesson
      removes it cleanly. The README shows how to write each one. */
+
+  /* Each block's question gets an id, so its text box is named by the
+     question itself (aria-labelledby) instead of a generic "Your answer". */
+  let blockCount = 0;
+  const qid = () => `pbq-${++blockCount}`;
+  eleventyConfig.on("eleventy.before", () => { blockCount = 0; });
 
   /* No blank lines, so markdown keeps the whole block as one piece of HTML. */
   const oneBlock = (html) => html.replace(/\n\s*\n/g, "\n");
@@ -241,6 +311,19 @@ ${pre}</details>`;
     return oneBlock(`<div class="smalltable">${html}</div>`);
   });
 
+  /* {% tablename "Name" %} a markdown table {% endtablename %}
+     A table with no visible title still needs a name for a screen reader,
+     which announces it on entering the table ("Data Practitioner Review
+     Protocol, table, 5 rows"). The name becomes a <caption> that only a
+     screen reader sees. Use the heading the table already sits under, so
+     nothing new is written. A table with a visible title uses smalltable. */
+  eleventyConfig.addPairedShortcode("tablename", function (content, name) {
+    let html = md.render(String(content || "").trim());
+    if (!html.includes("<table>")) throw new Error(`{% tablename %} in ${this.page.inputPath} needs a markdown table inside it.`);
+    if (!name) throw new Error(`{% tablename %} in ${this.page.inputPath} needs a name: {% tablename "Name" %}.`);
+    return oneBlock(html.replace("<table>", `<table><caption class="vh">${inline(name)}</caption>`));
+  });
+
   /* {% reflect "Question" %}sample answer{% endreflect %}
      A question to stop and answer. The box saves nothing. */
   eleventyConfig.addPairedShortcode("reflect", function (content, question) {
@@ -248,8 +331,9 @@ ${pre}</details>`;
     const reveal = sample
       ? `<details class="pb-reveal"><summary>Compare with a sample answer</summary><div class="pb-why">${block(sample)}</div></details>`
       : "";
-    return oneBlock(`<div class="pb pb-reflect"><p class="pb-label">Pause and answer</p><div class="pb-q">${block(question)}</div>
-<textarea class="pb-box" rows="3" aria-label="Your answer" placeholder="Type your answer here if it helps you think. It isn't saved or turned in."></textarea>
+    const id = qid();
+    return oneBlock(`<div class="pb pb-reflect"><p class="pb-label">Pause and answer</p><div class="pb-q" id="${id}">${block(question)}</div>
+<textarea class="pb-box" rows="3" aria-labelledby="${id}" placeholder="Type your answer here if it helps you think. It isn't saved or turned in."></textarea>
 ${reveal}</div>`);
   });
 
@@ -268,8 +352,13 @@ ${reveal}</div>`);
     const html = opts.map((o) =>
       `<details class="pb-opt"${o.mark === "x" ? " data-right" : ""}><summary><span>${inline(o.text)}</span></summary><div class="pb-why">${block(o.why || (o.mark === "x" ? "Correct." : "Look again."))}</div></details>`
     ).join("\n");
-    return oneBlock(`<div class="pb pb-choice"><p class="pb-label">Quick check</p><div class="pb-q">${block(question)}</div>
+    /* The options sit in a group named by the question, so a screen reader
+       moving through them hears which question they answer. */
+    const id = qid();
+    return oneBlock(`<div class="pb pb-choice"><p class="pb-label">Quick check</p><div class="pb-q" id="${id}">${block(question)}</div>
+<div class="pb-opts" role="group" aria-labelledby="${id}">
 ${html}
+</div>
 </div>`);
   });
 
@@ -299,9 +388,15 @@ ${html}
     if (!explanation) throw new Error(`${what} in ${this.page.inputPath} needs an explanation that states the answer.`);
     const nudgeHtml = nudges.map((n) => `<div data-when="${attr(n.when)}">${block(n.say)}</div>`).join("") +
       (hint ? `<div data-hint>${block(hint)}</div>` : "");
-    return oneBlock(`<div class="pb pb-answer" data-accept="${attr(JSON.stringify(accepted))}"><p class="pb-label">Work it out</p><div class="pb-q">${block(question)}</div>
-<form class="pb-form" hidden><input class="pb-input" type="text" autocomplete="off" aria-label="Your answer"><button class="pb-btn" type="submit">Check</button></form>
-<div class="pb-msg" hidden aria-live="polite"></div>
+    /* A div, not a <form>: every form on a page is a landmark to a screen
+       reader, and a lesson can hold a dozen of these. blocks.js checks the
+       answer on Enter or the button. The message sits in a status region
+       that is on the page from the start, so its text is announced when it
+       appears. */
+    const id = qid();
+    return oneBlock(`<div class="pb pb-answer" data-accept="${attr(JSON.stringify(accepted))}"><p class="pb-label">Work it out</p><div class="pb-q" id="${id}">${block(question)}</div>
+<div class="pb-form" hidden><input class="pb-input" type="text" autocomplete="off" aria-labelledby="${id}"><button class="pb-btn" type="button">Check</button></div>
+<div role="status"><div class="pb-msg" hidden></div></div>
 <div class="pb-nudges" hidden>${nudgeHtml}</div>
 <details class="pb-reveal"><summary>Show the answer</summary><div class="pb-why">${block(explanation)}</div></details>
 </div>`);
@@ -323,11 +418,12 @@ ${html}
     const html = items.map((it) => {
       const n = Number(it.mark);
       if (!(n >= 1 && n <= piles.length)) throw new Error(`${what} in ${this.page.inputPath}: "${it.text}" needs a pile number from 1 to ${piles.length} in its brackets.`);
-      return `<div class="pb-item" data-b="${n}"><p class="pb-text">${inline(it.text)}</p><div class="pb-btns" hidden>${buttons}</div><details class="pb-reveal"><summary>Show the answer</summary><div class="pb-why">${block(`**${piles[n - 1]}.** ${it.why}`)}</div></details></div>`;
+      const id = qid();
+      return `<div class="pb-item" data-b="${n}"><p class="pb-text" id="${id}">${inline(it.text)}</p><div class="pb-btns" role="group" aria-labelledby="${id}" hidden>${buttons}</div><details class="pb-reveal"><summary>Show the answer</summary><div class="pb-why">${block(`**${piles[n - 1]}.** ${it.why}`)}</div></details></div>`;
     }).join("\n");
     return oneBlock(`<div class="pb pb-sort"><p class="pb-label">Sort it</p><div class="pb-q">${block(prompt)}</div>
 ${html}
-<div class="pb-msg" hidden aria-live="polite"></div>
+<div class="pb-msg" hidden></div>
 </div>`);
   });
 
@@ -341,8 +437,12 @@ ${html}
 
   /* Click-to-open blocks. {% fold "Title" %}…{% endfold %} is one item; wrap
      several in {% accordion %}…{% endaccordion %} to number them. */
-  eleventyConfig.addPairedShortcode("fold", function (content, title) {
-    return `<details class="fold"><summary>${inline(title)}</summary><div class="fold-body">\n${block(content)}\n</div></details>`;
+  /* An optional third argument is said to a screen reader only, after the
+     title, for a fold whose title means little on its own ("Step 1"):
+     {% fold "Step 1", "of the stakeholder activity" %}. */
+  eleventyConfig.addPairedShortcode("fold", function (content, title, context = "") {
+    const more = context ? `<span class="vh"> ${inline(context)}</span>` : "";
+    return `<details class="fold"><summary>${inline(title)}${more}</summary><div class="fold-body">\n${block(content)}\n</div></details>`;
   });
   eleventyConfig.addPairedShortcode("accordion", function (content) {
     return `<div class="accordion">\n${content}\n</div>`;
@@ -381,7 +481,9 @@ ${html}
   eleventyConfig.addShortcode("figure", function (file, alt = "", caption = "") {
     const src = withPrefix(`assets/img/${file}`);
     const cap = caption ? `<figcaption>${inline(caption)}</figcaption>` : "";
-    return `<figure class="figure"><img src="${src}" alt="${attr(alt)}" loading="lazy">${cap}</figure>`;
+    /* A <figure> with no caption tells a screen reader "figure" and nothing
+       more, so it is announced only when it has a caption to be named by. */
+    return `<figure class="figure"${cap ? "" : ' role="none"'}><img src="${src}" alt="${attr(alt)}" loading="lazy">${cap}</figure>`;
   });
 
   /* Lesson summary boxes, one per recurring beat of the theory segments:
@@ -398,8 +500,12 @@ ${html}
   eleventyConfig.addPairedShortcode("notebook", function (content, title, notebook = "") {
     const link = notebook
       ? `<a class="btn-colab" href="${colabUrl(notebook)}" target="_blank" rel="noopener">Open in Colab →</a>`
-      : `<a class="btn-colab is-placeholder" href="#" onclick="return false;">Open in Colab →</a>`;
-    return `<div class="notebook"><h4>${inline(title)}</h4>\n${block(content)}\n${link}</div>`;
+      : `<a class="btn-colab is-placeholder" role="link" aria-disabled="true">Open in Colab →</a>`;
+    /* The link gets its own <p>, and no blank line sits before it. Left bare
+       after a blank line, markdown wrapped the link and the closing </div>
+       in a <p> together, which is invalid HTML and left an empty <p> behind
+       the card. */
+    return `<div class="notebook"><h4>${inline(title)}</h4>\n${block(content).trim()}\n<p>${link}</p></div>`;
   });
 
   return {

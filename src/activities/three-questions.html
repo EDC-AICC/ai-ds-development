@@ -34,16 +34,23 @@
   .p1c-stephead{display:flex; align-items:center; gap:1rem; margin:0 0 .6rem}
   .p1c-stephead .lead{flex:1; min-width:0}
   .p1c-step{font-family:var(--mono); font-size:.66rem; letter-spacing:.09em; text-transform:uppercase;
-    color:var(--accent); margin:0 0 .15rem}
+    color:var(--accent); margin:0 0 .15rem; font-weight:400; line-height:inherit}
   .p1c-stepnote{font-size:.85rem; color:var(--slate); margin:0}
   .p1c-stephead .btn{flex:none}
   @media (max-width:560px){ .p1c-stephead{flex-wrap:wrap} .p1c-stephead .btn{margin-left:auto} }
-  .p1c-q.spent.off{opacity:.5}
+  .p1c-q.spent.off{opacity:.64}
   .p1c-q.key{border-color:#bfe0c8; background:var(--good-soft); opacity:1}
   .p1c-q{
     border:1px solid var(--line); border-radius:8px; padding:.5rem .7rem; margin:0 0 .45rem;
     background:#fcfdfe; cursor:pointer; font-size:.9rem;
   }
+  button.p1c-q, button.p1c-b{display:block; width:100%; font:inherit; color:inherit; text-align:left; line-height:inherit}
+  button.p1c-q{font-size:.9rem}
+  button.p1c-b{font-size:.88rem}
+  .p1c-q.key::before, .p1c-b.good .tag::after, .p1c-b.bad .tag::after{font-weight:700}
+  .p1c-q.key::before{content:"\2713\00a0"; content:"\2713\00a0" / ""; color:var(--good)}
+  .p1c-b.good .tag::after{content:"\00a0\2713"; content:"\00a0\2713" / ""; color:var(--good)}
+  .p1c-b.bad .tag::after{content:"\00a0\2715"; content:"\00a0\2715" / ""; color:var(--warn)}
   .p1c-q:hover{border-color:var(--accent)}
   .p1c-q.on{border-color:var(--accent); background:var(--accent-soft)}
   .p1c-q.spent{cursor:default}
@@ -73,7 +80,8 @@
 </head>
 <body>
 
-<div class="activity" id="p1c">
+<main class="activity" id="p1c">
+  <h1 class="vh">Three questions</h1>
   <div class="activity-instructions">
     <span class="a-instr">The director is free for a moment. <strong>Ask three questions</strong>, read
     what they get you, then choose the brief the answers support.</span>
@@ -81,17 +89,19 @@
   <div class="activity-body">
     <div class="p1c-stephead">
       <div class="lead">
-        <p class="p1c-step">Step 1 · Ask the director</p>
-        <p class="p1c-stepnote" id="p1c-stage">Pick 3 of the 7 questions. 0 chosen.</p>
+        <h2 class="p1c-step">Step 1 · Ask the director</h2>
+        <p class="p1c-stepnote" id="p1c-stage" role="status">Pick 3 of the 7 questions. 0 chosen.</p>
       </div>
       <button class="btn primary" id="p1c-go" type="button" disabled>Ask them</button>
     </div>
     <div id="p1c-questions"></div>
     <div class="p1c-briefs" id="p1c-briefs"></div>
-    <p class="p1c-verdict" id="p1c-qfeedback" hidden></p>
-    <p class="p1c-verdict" id="p1c-verdict" hidden></p>
+    <div role="status" id="p1c-live" tabindex="-1">
+      <p class="p1c-verdict" id="p1c-qfeedback" hidden></p>
+      <p class="p1c-verdict" id="p1c-verdict" hidden></p>
+    </div>
   </div>
-</div>
+</main>
 
 <script>
 (function(){
@@ -139,8 +149,14 @@
       const key = decided && (x.key==="decision" || x.key==="audience");
       const off = asked && !on && !key;
       const showAnswer = (asked && on) || key;
-      return `<div class="p1c-q ${on&&!key?'on':''} ${key?'key':''} ${asked?'spent':''} ${off?'off':''}" data-i="${i}" tabindex="0" role="button">
+      const cls = `p1c-q ${on&&!key?'on':''} ${key?'key':''} ${asked?'spent':''} ${off?'off':''}`;
+      /* A real button while it can be chosen; plain text once the questions are spent. */
+      if(!asked) return `<button type="button" class="${cls}" data-i="${i}" aria-pressed="${on}"${!on && picked.size>=3 ? ' aria-disabled="true"' : ''}>
         ${x.q}
+      </button>`;
+      const state = key ? "One of the two questions that matter. " : (on ? "You asked: " : "Not asked: ");
+      return `<div class="${cls}" data-i="${i}" tabindex="-1">
+        <span class="vh">${state}</span>${x.q}
         ${showAnswer ? `<p class="p1c-a">${x.a}</p>` : ""}
       </div>`;
     }).join("");
@@ -151,10 +167,16 @@
         if(picked.has(i)) picked.delete(i);
         else if(picked.size < 3) picked.add(i);
         drawQuestions(); sync();
+        focusKey("p1c-questions", ".p1c-q", i);
       };
       el.addEventListener("click", toggle);
-      el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
     });
+  }
+
+  /* Re-drawing replaces the element that had focus; put focus back on its twin. */
+  function focusKey(boxId, cls, i){
+    const el = $(boxId).querySelector(`${cls}[data-i="${i}"]`);
+    if(el) el.focus({preventScroll:true});
   }
 
   function sync(){
@@ -174,7 +196,7 @@
     if(!asked){ $("p1c-briefs").innerHTML = ""; return; }
     let h = `<div class="p1c-stephead" style="margin-top:1.1rem">
       <div class="lead">
-        <p class="p1c-step">Step 2 · Choose the brief</p>
+        <h2 class="p1c-step">Step 2 · Choose the brief</h2>
         <p class="p1c-stepnote">Pick the one brief the answers support, then send it.</p>
       </div>
       <button class="btn primary" id="p1c-send" type="button" ${sel===null||decided?"disabled":""}>${decided?"Sent":"Send this brief"}</button>
@@ -182,26 +204,36 @@
     h += BRIEFS.map((b,i)=>{
       let cls = sel===i ? "sel" : "";
       if(decided){ cls = b.good ? "good" : (sel===i ? "bad" : ""); }
-      return `<div class="p1c-b ${cls}" data-i="${i}" tabindex="0" role="button">
+      if(!decided) return `<button type="button" class="p1c-b ${cls}" data-i="${i}" aria-pressed="${sel===i}">
         <span class="tag">${b.tag}</span>${b.t}
-        ${decided && (sel===i || b.good) ? `<p class="p1c-why">${b.why}</p>` : ""}
+      </button>`;
+      const state = b.good ? (sel===i ? "Your choice, the brief the answers support. " : "The brief the answers support. ")
+                           : (sel===i ? "Your choice, not the brief the answers support. " : "");
+      return `<div class="p1c-b ${cls}" data-i="${i}" tabindex="-1">
+        <span class="tag">${b.tag}</span>${state ? `<span class="vh">${state}</span>` : ""}${b.t}
+        ${sel===i || b.good ? `<p class="p1c-why">${b.why}</p>` : ""}
       </div>`;
     }).join("");
     $("p1c-briefs").innerHTML = h;
     $("p1c-briefs").querySelectorAll(".p1c-b").forEach(el=>{
       const pick = ()=>{
         if(decided) return;
-        sel = (sel === +el.dataset.i) ? null : +el.dataset.i;
+        const i = +el.dataset.i;
+        sel = (sel === i) ? null : i;
         drawBriefs();
+        focusKey("p1c-briefs", ".p1c-b", i);
       };
       el.addEventListener("click", pick);
-      el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
     });
     const send = $("p1c-send");
     if(send) send.addEventListener("click", ()=>{
       if(sel===null || decided) return;
       decided = true;
       drawQuestions(); drawBriefs(); questionFeedback(); verdict();
+      /* Send is gone or off now. Focus the status region (not the brief, which
+         would read the verdict a second time) so it is not lost to the body. */
+      const ae = document.activeElement;
+      if(!ae || ae === document.body || ae.disabled) $("p1c-live").focus({preventScroll:true});
     });
   }
 
@@ -233,6 +265,7 @@
     if(asked || picked.size!==3) return;
     asked = true;
     drawQuestions(); drawBriefs(); sync();
+    focusKey("p1c-questions", ".p1c-q", Math.min(...picked));
   });
 
   drawQuestions(); sync();

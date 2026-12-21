@@ -23,7 +23,9 @@
 .rv-btn.primary{background:var(--accent); border-color:var(--accent); color:var(--paper)}
 .rv-btn.primary:hover{filter:brightness(1.08); color:var(--paper)}
 .rv-btn.danger:hover{border-color:var(--warn); color:var(--warn)}
-.rv-btn:focus-visible,.rv-chip:focus-visible,.rv-file:focus-visible + .rv-btn{outline:2px solid var(--accent); outline-offset:2px}
+/* The file input is out of sight and its <label> is the button, so the
+   label wears the focus ring (the label comes before the input on /review/). */
+.rv-btn:focus-visible,.rv-chip:focus-visible,.rv-file:focus-visible + .rv-btn,.rv-row:has(.rv-file:focus-visible) label.rv-btn{outline:2px solid var(--accent); outline-offset:2px}
 .rv-btn[disabled]{opacity:.5; cursor:default}
 
 .rv-help{color:var(--slate); font-size:.88rem}
@@ -45,7 +47,8 @@
 .rv-panel .rv-group{border-top:1px solid var(--line); padding:.5rem 0 1.25rem}
 .rv-panel h2{font-size:1.3rem; margin:1.25rem 0 .75rem}
 .rv-field{display:flex; flex-direction:column; gap:.3rem; font-size:.9rem; font-weight:600; margin:0 0 .9rem; max-width:24rem}
-.rv-field input{font:400 1rem var(--sans); padding:.5rem .6rem; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink)}
+.rv-field input{font:400 1rem var(--sans); padding:.5rem .6rem; border:1px solid var(--edge, var(--line)); border-radius:6px; background:var(--card); color:var(--ink)}
+.rv-field input::placeholder,.rv-editor textarea::placeholder,.rv-editor input::placeholder{color:var(--slate); opacity:1}
 .rv-field input:focus{outline:2px solid var(--accent); outline-offset:1px}
 .rv-choice{display:block; margin:0 0 .6rem; font-size:.95rem}
 .rv-choice input{margin-right:.4rem}
@@ -82,7 +85,7 @@ mark.rv-del{text-decoration:line-through; text-decoration-color:var(--rv-dot)}
 .rv-card{max-height:min(28rem, 70vh); overflow:auto}
 .rv-editor-title{margin:0 0 .4rem; font-weight:700}
 .rv-editor .rv-field{max-width:none}
-.rv-editor textarea,.rv-editor input{font:400 .95rem/1.45 var(--sans); padding:.45rem .55rem; border:1px solid var(--line);
+.rv-editor textarea,.rv-editor input{font:400 .95rem/1.45 var(--sans); padding:.45rem .55rem; border:1px solid var(--edge, var(--line));
   border-radius:6px; background:var(--paper); color:var(--ink); resize:vertical; width:100%}
 .rv-editor textarea:focus,.rv-editor input:focus{outline:2px solid var(--accent); outline-offset:1px}
 .rv-editor .rv-row{margin:0}

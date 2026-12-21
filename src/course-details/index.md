@@ -40,7 +40,7 @@ The industry-informed profile behind this course emphasizes both sides of the ro
 
 Review the graphic below to learn about the five-stage process that you'll use throughout the course as you work through a series of data problems. This progression reflects the way real data work often happens. You may move back and forth between stages as you learn more about the problem and the data.
 
-{% figure "data-practice-process.png", "The Data Practice Process: Understand, Explore, Prepare, Analyze, Share. Three questions to keep asking: How can AI support my work? How do I know whether its output is trustworthy and appropriate? What knowledge and judgment do I need to contribute?" %}
+{% figure "data-practice-process.webp", "The Data Practice Process. You will use this five-stage process throughout the course. The stages, in order. Understand: clarify the problem, the people involved, the goals, and the data you have available. Explore: investigate the data; look for patterns, missing values, and new questions. Prepare: clean, organize, and transform the data so it can be used appropriately. Analyze: use AI and other tools to find patterns, answer questions, and create visualizations. Share: communicate findings, explain what the results mean, and discuss limitations and next steps. Three Questions to Keep Asking. At every stage of your work, keep these questions in mind. How can AI support my work? Look for ways AI can help you work faster and more effectively. How do I know whether its output is trustworthy and appropriate? Check for accuracy, fit, and possible risks. What knowledge and judgment do I need to contribute? Your understanding of the real-world context is essential." %}
 
 {% section "Module 0: Python Readiness", "module-0-python-readiness" %}
 
@@ -113,7 +113,7 @@ By the end of Module 2, you will be able to:
 
 Now you will put the course process into action:
 
-{% figure "data-practice-stages.png", "The five stages: Understand, Explore, Prepare, Analyze, Share." %}
+{% figure "data-practice-stages.webp", "The five stages, in order. Understand: clarify the problem, the people involved, the goals, and the data you have available. Explore: investigate the data; look for patterns, missing values, and new questions. Prepare: clean, organize, and transform the data so it can be used appropriately. Analyze: use AI and other tools to find patterns, answer questions, and create visualizations. Share: communicate findings, explain what the results mean, and discuss limitations and next steps." %}
 
 You will work with data much more directly in this module. You will begin by connecting the dataset to the problem you are trying to solve. Then you will explore the data, investigate missing or unusual values, prepare the data for analysis, conduct analyses, create visualizations, and communicate what you find.
 

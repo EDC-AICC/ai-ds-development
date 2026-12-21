@@ -9,7 +9,7 @@ title: Understanding, Exploring, Preparing, Analyzing, and Sharing Data with AI
 
 In Module 2, you learned to frame a data problem before touching any data. In this module, you carry that framing into the data itself. You will work through the full course process on a real, messy dataset:
 
-{% figure "data-practice-stages.png", "The five stages: Understand, Explore, Prepare, Analyze, Share." %}
+{% figure "data-practice-stages.webp", "The five stages, in order. Understand: clarify the problem, the people involved, the goals, and the data you have available. Explore: investigate the data; look for patterns, missing values, and new questions. Prepare: clean, organize, and transform the data so it can be used appropriately. Analyze: use AI and other tools to find patterns, answer questions, and create visualizations. Share: communicate findings, explain what the results mean, and discuss limitations and next steps." %}
 
 A community outpatient clinic has two years of visit records, entered by many hands. The file has missing values, dates written more than one way, the same field spelled several ways, and some records entered twice. The clinic director has a vague request about it. You will turn that request into a clear question, find out what is actually in the file, fix what you find, answer the question, and communicate the answer to someone who will act on it.
 

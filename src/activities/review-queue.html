@@ -47,6 +47,7 @@
   button.btn.quiet{border-color:var(--line); color:var(--slate)}
   button.btn.quiet:hover{background:var(--chrome)}
   button.btn:disabled{opacity:.45; cursor:default}
+  .a2-data:focus-visible, .a2-progress:focus-visible, .a2-feedback:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
   /* ---- data table ---- */
   table.a1-table{border-collapse:collapse; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:.76rem; margin:.2rem 0 .6rem}
@@ -63,6 +64,9 @@
   .a2-data table{font-family:var(--mono); font-size:.76rem}
   tr.a2-hl td{background:var(--warn-soft)}
   tr.a2-hl-good td{background:var(--good-soft)}
+  /* a bar at the start of a highlighted row, so the highlight does not rest on tint alone */
+  tr.a2-hl td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+  tr.a2-hl-good td:first-child{box-shadow:inset 3px 0 0 var(--good)}
   .a2-progress{font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--slate); margin:.2rem 0 .6rem}
   .a2-q{font-weight:600; margin:0 0 .7rem}
   .a2-q::before{content:"Question asked: "; font-weight:400; color:var(--slate)}
@@ -86,7 +90,8 @@
 </head>
 <body>
 
-<div class="activity" id="act2">
+<main class="activity" id="act2">
+  <h1 class="vh">Review queue</h1>
     <div class="activity-instructions">
   <span class="a-instr">Read the question, read the AI's answer, then <strong>check it against the table</strong> before you decide. The table never changes. Every answer can be verified from it.</span>
   <div class="a-actions">
@@ -95,37 +100,37 @@
 </div>
   <div class="activity-body">
     <div class="a2-grid">
-      <div class="a2-data">
-        <p class="a2-caption">the whole orders table, 8 rows</p>
-        <table class="a1-table" id="a2-table">
-          <thead><tr><th>order_id</th><th>customer</th><th>region</th><th>amount</th><th>status</th></tr></thead>
+      <div class="a2-data" id="a2-data">
+        <p class="a2-caption" id="a2-caption">the whole orders table, 8 rows</p>
+        <table class="a1-table" id="a2-table" aria-labelledby="a2-caption">
+          <thead><tr><th scope="col">order_id</th><th scope="col">customer</th><th scope="col">region</th><th scope="col">amount</th><th scope="col">status</th></tr></thead>
           <tbody>
-            <tr id="a2-r0"><td>O-1</td><td>ana</td><td>US</td><td>40</td><td>paid</td></tr>
-            <tr id="a2-r1"><td>O-2</td><td>ben</td><td>EU</td><td>25</td><td>paid</td></tr>
-            <tr id="a2-r2"><td>O-3</td><td>ana</td><td>US</td><td>60</td><td>refunded</td></tr>
-            <tr id="a2-r3"><td>O-4</td><td>cho</td><td>EU</td><td>30</td><td>paid</td></tr>
-            <tr id="a2-r4"><td>O-5</td><td>dev</td><td>US</td><td>40</td><td>paid</td></tr>
-            <tr id="a2-r5"><td>O-6</td><td>ben</td><td>EU</td><td>45</td><td>paid</td></tr>
-            <tr id="a2-r6"><td>O-7</td><td>eli</td><td class="nullv">∅</td><td>40</td><td>paid</td></tr>
-            <tr id="a2-r7"><td>O-8</td><td>cho</td><td>EU</td><td>20</td><td>refunded</td></tr>
+            <tr id="a2-r0"><td><span class="vh" id="a2-m0"></span>O-1</td><td>ana</td><td>US</td><td>40</td><td>paid</td></tr>
+            <tr id="a2-r1"><td><span class="vh" id="a2-m1"></span>O-2</td><td>ben</td><td>EU</td><td>25</td><td>paid</td></tr>
+            <tr id="a2-r2"><td><span class="vh" id="a2-m2"></span>O-3</td><td>ana</td><td>US</td><td>60</td><td>refunded</td></tr>
+            <tr id="a2-r3"><td><span class="vh" id="a2-m3"></span>O-4</td><td>cho</td><td>EU</td><td>30</td><td>paid</td></tr>
+            <tr id="a2-r4"><td><span class="vh" id="a2-m4"></span>O-5</td><td>dev</td><td>US</td><td>40</td><td>paid</td></tr>
+            <tr id="a2-r5"><td><span class="vh" id="a2-m5"></span>O-6</td><td>ben</td><td>EU</td><td>45</td><td>paid</td></tr>
+            <tr id="a2-r6"><td><span class="vh" id="a2-m6"></span>O-7</td><td>eli</td><td class="nullv"><span aria-hidden="true">∅</span><span class="vh">empty</span></td><td>40</td><td>paid</td></tr>
+            <tr id="a2-r7"><td><span class="vh" id="a2-m7"></span>O-8</td><td>cho</td><td>EU</td><td>20</td><td>refunded</td></tr>
           </tbody>
         </table>
       </div>
       <div class="a2-case">
-        <p class="a2-progress" id="a2-progress">Case 1 of 5</p>
+        <p class="a2-progress" id="a2-progress" tabindex="-1">Case 1 of 5</p>
         <p class="a2-q" id="a2-q"></p>
-        <div class="a2-bubble" id="a2-bubble" aria-live="polite"></div>
+        <div class="a2-bubble" id="a2-bubble"></div>
         <div class="a2-buttons" id="a2-buttons">
           <button class="btn primary" id="a2-ship" type="button">Looks right, ship it</button>
           <button class="btn" id="a2-flag" type="button">Something's off, flag it</button>
         </div>
-        <div class="a2-feedback" id="a2-feedback" hidden></div>
+        <div role="status"><div class="a2-feedback" id="a2-feedback" tabindex="-1" hidden></div></div>
         <div class="a2-nextrow"><button class="btn quiet" id="a2-next" type="button" hidden>Next case →</button></div>
       </div>
     </div>
   </div>
-  <div class="activity-status" id="a2-status">Score: nothing decided yet. Take your time. Reviewers who rush are the ones who ship the bad ones.</div>
-</div>
+  <div class="activity-status" id="a2-status" role="status">Score: nothing decided yet. Take your time. Reviewers who rush are the ones who ship the bad ones.</div>
+</main>
 
 <script>
 (function(){
@@ -178,10 +183,10 @@
   let idx = 0, shippedWrong = 0, flaggedWrong = 0, caught = 0, correctShips = 0, decided = false;
 
   function clearHighlights(){
-    for(let i=0;i<8;i++){ $("a2-r"+i).classList.remove("a2-hl","a2-hl-good"); }
+    for(let i=0;i<8;i++){ $("a2-r"+i).classList.remove("a2-hl","a2-hl-good"); $("a2-m"+i).textContent = ""; }
   }
   function highlight(rows, good){
-    rows.forEach(r=>$("a2-r"+r).classList.add(good ? "a2-hl-good" : "a2-hl"));
+    rows.forEach(r=>{ $("a2-r"+r).classList.add(good ? "a2-hl-good" : "a2-hl"); $("a2-m"+r).textContent = "Highlighted row. "; });
   }
   function renderCase(){
     decided = false;
@@ -205,11 +210,11 @@
     highlight(c.rows, !c.wrong);
     if(shipped){
       fb.className = "a2-feedback " + (c.wrong ? "bad" : "good");
-      fb.innerHTML = c.explainShip;
+      fb.innerHTML = srNote(!c.wrong, c.rows) + c.explainShip;
       if(c.wrong) shippedWrong++; else correctShips++;
     } else {
       fb.className = "a2-feedback " + (c.wrong ? "good" : "bad");
-      fb.innerHTML = c.explainFlag;
+      fb.innerHTML = srNote(c.wrong, c.rows) + c.explainFlag;
       if(c.wrong) caught++; else flaggedWrong++;
     }
     fb.hidden = false;
@@ -217,6 +222,17 @@
       $("a2-next").hidden = false;
     } else { finish(); }
     updateStatus();
+    /* The two choice buttons are now off, so focus moves on: to Next case,
+       or after the last case to the closing feedback. */
+    if(idx < cases.length-1) $("a2-next").focus({preventScroll:true});
+  }
+  /* For screen readers: whether the choice was right, and which rows the
+     feedback's "highlighted" refers to. Sighted readers get both from the
+     verdict line and the marked rows. */
+  function srNote(right, rows){
+    const ids = rows.map(r=>"O-" + (r+1));
+    return '<span class="vh">' + (right ? "Correct. " : "Incorrect. ") +
+      (ids.length ? "Highlighted in the table: " + ids.join(" and ") + ". " : "") + '</span>';
   }
   function updateStatus(){
     $("a2-status").innerHTML = "Score: <strong>" + caught + "</strong> bad answer" + (caught===1?"":"s") + " caught · <strong>" + correctShips + "</strong> good answer" + (correctShips===1?"":"s") + " shipped · <strong>" + shippedWrong + "</strong> shipped wrong · <strong>" + flaggedWrong + "</strong> false alarm" + (flaggedWrong===1?"":"s");
@@ -236,7 +252,20 @@
 
   $("a2-ship").addEventListener("click", ()=>decide(true));
   $("a2-flag").addEventListener("click", ()=>decide(false));
-  $("a2-next").addEventListener("click", ()=>{ idx++; renderCase(); });
+  $("a2-next").addEventListener("click", ()=>{ idx++; renderCase(); $("a2-progress").focus({preventScroll:true}); });
+
+  /* The table scrolls sideways on a narrow screen. Only then is its box a
+     keyboard stop, so arrow keys can scroll it. */
+  function fitTable(){
+    const d = $("a2-data");
+    if(d.scrollWidth > d.clientWidth + 1){
+      d.tabIndex = 0; d.setAttribute("role","region"); d.setAttribute("aria-label","Orders table, scrolls sideways");
+    } else {
+      d.removeAttribute("tabindex"); d.removeAttribute("role"); d.removeAttribute("aria-label");
+    }
+  }
+  window.addEventListener("resize", fitTable);
+  fitTable();
   $("a2-reset").addEventListener("click", ()=>{
     idx = 0; shippedWrong = 0; flaggedWrong = 0; caught = 0; correctShips = 0;
     renderCase();

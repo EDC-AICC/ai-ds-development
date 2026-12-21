@@ -17,7 +17,7 @@
     max-width:56rem; margin:0 auto; overflow:hidden;
     box-shadow:0 1px 3px rgba(28,39,51,.06);
   }
-  .a-actions{display:flex; gap:.5rem; flex:none}
+  .a-actions{display:flex; gap:.5rem; flex:none; flex-wrap:wrap; justify-content:flex-end; max-width:100%}
   .activity-instructions{display:flex; align-items:center; gap:1rem; 
     padding:.7rem .9rem; font-size:.92rem; color:var(--slate);
     border-bottom:1px dashed var(--line); background:var(--card);
@@ -47,14 +47,16 @@
     font-family:var(--mono); font-size:.68rem; letter-spacing:.04em;
     border:1px solid var(--line); border-radius:99px; padding:.22rem .7rem;
     color:var(--slate); background:var(--card);
-    cursor:pointer; transition:border-color .12s, color .12s;
+    cursor:pointer; transition:border-color .12s, color .12s; position:relative;
   }
+  /* Same look, but the pressable area reaches 24px tall. */
+  .a1-stop::before{content:""; position:absolute; inset:-2px 0}
   .a1-stop:hover{border-color:var(--accent); color:var(--accent)}
   .a1-stop:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
   .a1-stop.here{border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:700}
   .a1-stop.past{border-color:var(--accent); color:var(--ink)}
   .a1-stage{min-height:15rem}
-  .a1-stage h4{font-family:var(--serif); font-size:1.05rem; margin:.2rem 0 .5rem}
+  .a1-stage h2{font-family:var(--serif); font-size:1.05rem; margin:.2rem 0 .5rem}
   .a1-stage p{font-size:.93rem; margin:0 0 .8rem; max-width:38rem}
   .a1-reccard{
     font-family:var(--mono); font-size:.78rem; border:1.5px solid var(--accent);
@@ -72,7 +74,14 @@
   .a1-reccard .f .now{color:var(--good); font-weight:700}
   .a1-reccard .f.new .now{color:var(--good)}
   table.a1-table{border-collapse:collapse; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:.76rem; margin:.2rem 0 .6rem}
-  table.a1-table th, table.a1-table td{border:1px solid var(--line); padding:.28rem .55rem; text-align:left; white-space:nowrap}
+  table.a1-table th, table.a1-table td{border:1px solid var(--line); padding:.28rem .55rem; text-align:left}
+  /* Cells stay on one line while the table fits (it takes its full width
+     when there is room) and wrap on a narrow screen, where the last column
+     used to be cut off. */
+  @media (max-width:420px){ table.a1-wide th, table.a1-wide td{padding:.28rem .35rem} }
+  /* When it does have to wrap, the time is the cell that gives: an id or an
+     amount broken across two lines reads as two values. */
+  table.a1-wide th, table.a1-wide td:not(:last-child){white-space:nowrap}
   table.a1-table th{background:var(--chrome); font-weight:600}
   table.a1-table td.nullv{color:var(--warn)}
   table.a1-table tr.you td{background:var(--accent-soft); font-weight:700}
@@ -87,7 +96,8 @@
 </head>
 <body>
 
-<div class="activity" id="act1">
+<main class="activity" id="act1">
+    <h1 class="vh">Follow the record</h1>
     <div class="activity-instructions">
   <span class="a-instr">One record, five stops. Watch what changes at each one. Pay closest attention to the stops where <strong>nothing broke, but somebody's choice changed the data</strong>.</span>
   <div class="a-actions">
@@ -96,10 +106,11 @@
       </div>
 </div>
   <div class="activity-body">
-    <div class="a1-rail" id="a1-rail"></div>
-    <div class="a1-stage" id="a1-stage" aria-live="polite"></div>
+    <div class="a1-rail" id="a1-rail" role="group" aria-label="Stops"></div>
+    <div class="a1-stage" id="a1-stage"></div>
+    <div class="vh" id="a1-live" role="status"></div>
   </div>
-</div>
+</main>
 
 <script>
 (function(){
@@ -112,7 +123,7 @@
     let h = '<div class="a1-reccard"><span class="lbl">your record</span>';
     fields.forEach(f=>{
       h += '<span class="f'+(f.isNew?' new':'')+'">'+f.k+': ';
-      if(f.was !== undefined) h += '<span class="was">'+f.was+'</span><span class="now">'+f.now+'</span>';
+      if(f.was !== undefined) h += '<span class="was"><span class="vh">was </span>'+f.was+'</span><span class="now"><span class="vh">, now </span>'+f.now+'</span>';
       else if(f.isNew) h += '<span class="now">'+f.now+' ← added</span>';
       else h += '<b>'+f.v+'</b>';
       h += '</span>';
@@ -126,9 +137,9 @@
         + card([{k:"order_id",v:"W-2210"},{k:"user",v:"U-441"},{k:"amount",v:"\"$120.00\""},{k:"time",v:"2026-07-21 08:02 CEST"}]) },
     { title:"The store's own database",
       body: '<p>Your record sits with every other order in a database. Overnight, a scheduled job copies the day\'s orders somewhere built for analysis, so that heavy questions never slow the store down. Your record makes that trip unchanged.</p>'
-        + '<table class="a1-table"><tr><th>order_id</th><th>user</th><th>amount</th><th>time</th></tr>'
+        + '<table class="a1-table a1-wide"><caption class="vh">Three orders in the store\'s database</caption><tr><th scope="col">order_id</th><th scope="col">user</th><th scope="col">amount</th><th scope="col">time</th></tr>'
         + '<tr><td>W-2209</td><td>U-102</td><td>"$8.99"</td><td>2026-07-21 07:55 CEST</td></tr>'
-        + '<tr class="you"><td>W-2210</td><td>U-441</td><td>"$120.00"</td><td>2026-07-21 08:02 CEST</td></tr>'
+        + '<tr class="you"><td><span class="vh">Your record: </span>W-2210</td><td>U-441</td><td>"$120.00"</td><td>2026-07-21 08:02 CEST</td></tr>'
         + '<tr><td>W-2211</td><td>U-583</td><td>"$66.00"</td><td>2026-07-21 08:09 CEST</td></tr></table>' },
     { title:"Cleaning is where the choices live",
       body: '<p>Now code written by an analyst reshapes your record so it can stand next to orders from the mobile app, the phone line, and everywhere else. Watch the fields.</p>'
@@ -142,9 +153,9 @@
         + '<p class="a1-callout">Four of those are <b>judgment calls</b> somebody coded. One style of ID, money as a plain number in one currency, every timestamp moved to UTC, and a region looked up from a customer file. All reasonable, all invisible to whoever reads the final chart.</p>' },
     { title:"Summing up",
       body: '<p>Your record joins every other EU order from today and becomes part of a single row in a small summary table. It is tiny, fast, and shaped like the question people keep asking.</p>'
-        + '<table class="a1-table"><tr><th>region</th><th>orders</th><th>revenue</th></tr>'
+        + '<table class="a1-table"><caption class="vh">Today\'s orders summed up by region</caption><tr><th scope="col">region</th><th scope="col">orders</th><th scope="col">revenue</th></tr>'
         + '<tr><td>US</td><td>2</td><td>212.00</td></tr>'
-        + '<tr class="you"><td>EU</td><td>3</td><td>195.00</td></tr></table>'
+        + '<tr class="you"><td><span class="vh">The row your record is in: </span>EU</td><td>3</td><td>195.00</td></tr></table>'
         + '<p class="a1-callout">Your $120 is in there, but it no longer exists as itself. You can\'t see individual taps from up here.</p>' },
     { title:"Weeks later, the chart",
       body: '<p>A manager glances at this for four seconds and decides where next quarter\'s budget goes.</p>'
@@ -166,21 +177,31 @@
     rail.appendChild(el);
   });
 
+  let announce = false;
   function render(){
     stops.forEach((s,i)=>{
       const el = $("a1-stop-"+i);
       el.className = "a1-stop" + (i===idx ? " here" : (i<idx ? " past" : ""));
+      if(i===idx) el.setAttribute("aria-current","step"); else el.removeAttribute("aria-current");
     });
     const st = steps[idx];
-    $("a1-stage").innerHTML = "<h4>"+st.title+"</h4>"+st.body;
-    $("a1-back").disabled = (idx===0);
-    $("a1-next").disabled = (idx===steps.length-1);
+    $("a1-stage").innerHTML = "<h2><span class=\"vh\">Stop "+(idx+1)+" of "+steps.length+": </span>"+st.title+"</h2>"+st.body;
+    if(announce) $("a1-live").textContent = "Stop "+(idx+1)+" of "+steps.length+": "+st.title;
+    /* A button that turns disabled while it has focus drops the focus, so
+       hand it to the other button first. */
+    const back = $("a1-back"), next = $("a1-next"), at = document.activeElement;
+    back.disabled = false; next.disabled = false;
+    if(idx===0 && at===back) next.focus({preventScroll:true});
+    if(idx===steps.length-1 && at===next) back.focus({preventScroll:true});
+    back.disabled = (idx===0);
+    next.disabled = (idx===steps.length-1);
   }
 
   $("a1-next").addEventListener("click", ()=>{ if(idx<steps.length-1){ idx++; render(); } });
   $("a1-back").addEventListener("click", ()=>{ if(idx>0){ idx--; render(); } });
 
   render();
+  announce = true;
 })();
 </script>
 

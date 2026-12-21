@@ -196,9 +196,11 @@ The database queries run smoothly, the machine-learning classification model ach
 {% assignment "Your Audit" %}
 Use the three questions below to complete your audit. You can't type into this table on the page, so copy the questions into a document or notes app and write your answers there. Then submit your work the way your instructor tells you to. Complete the framework on your own before discussing your response with others.
 
+{% tablename "Your Audit" %}
 | What did the AI generate? | What organizational, operational, or human context is missing? | What specific human verification step or prompt adjustment is required? |
 | --- | --- | --- |
 | | | |
+{% endtablename %}
 {% endassignment %}
 
 {% reflect "What common workplace situations could cause an employee to have low internal chat activity or low office badge use that have nothing to do with wanting to quit?" %}

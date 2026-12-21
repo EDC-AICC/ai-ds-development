@@ -54,15 +54,18 @@
   .a5-zone{fill:transparent; stroke:transparent; cursor:pointer}
   .a5-zone.hover{fill:rgba(14,116,144,.08); stroke:var(--accent); stroke-dasharray:4 3}
   .a5-zone.armored{fill:rgba(14,116,144,.16); stroke:var(--accent); stroke-width:2}
+  .a5-zone:focus-visible, .a5-zone.kbfocus{outline:2px solid var(--accent); outline-offset:2px}
+  .a5-result:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
   .a5-zonelabel{font-family:var(--mono); font-size:11px; fill:var(--slate); pointer-events:none}
-  .a5-hit{fill:#c2410c; opacity:.75}
-  .a5-hit.ghost{fill:#1c2733; opacity:.55}
+  .a5-hit{fill:#c2410c; opacity:.85}
+  .a5-hit.ghost{fill:#1c2733; opacity:.95}
   .a5-tally{font-family:var(--mono); font-size:.78rem}
   .a5-tally table{border-collapse:collapse; width:100%}
   .a5-tally td, .a5-tally th{border-bottom:1px solid var(--line); padding:.35rem .4rem; text-align:left}
   .a5-tally th{font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--slate)}
   .a5-tally td.num{text-align:right; font-variant-numeric:tabular-nums}
-  .a5-tally tr.armored td{color:var(--accent); font-weight:700}
+  .a5-tally tbody th{font-size:inherit; letter-spacing:normal; text-transform:none; color:inherit; font-weight:400}
+  .a5-tally tr.armored td, .a5-tally tr.armored th{color:var(--accent); font-weight:700}
   .a5-actionrow{margin:1rem 0}
   /* Spans the full row under both columns rather than being squeezed
      into the one beside the diagram. */
@@ -74,7 +77,8 @@
 </head>
 <body>
 
-<div class="activity" id="act5">
+<main class="activity" id="act5">
+  <h1 class="vh">Armor allocation</h1>
     <div class="activity-instructions">
   <span class="a-instr">The diagram maps every hit recorded on the <strong>120 bombers that returned</strong> last month. Click <strong>two</strong> zones to armor, then send out the next wave.</span>
   <div class="a-actions">
@@ -83,12 +87,12 @@
 </div>
   <div class="activity-body">
     <div class="a5-layout">
-      <svg id="a5-plane" viewBox="0 0 300 300" width="100%" style="max-width:20rem" aria-label="Top-down bomber diagram with hit locations">
+      <svg id="a5-plane" viewBox="0 0 300 300" width="100%" style="max-width:20rem" role="group" aria-label="Top-down bomber diagram with hit locations">
         <ellipse cx="150" cy="150" rx="26" ry="130" fill="#e8edf2" stroke="#b8c2cc"/>
         <rect x="30" y="120" width="240" height="34" rx="14" fill="#e8edf2" stroke="#b8c2cc"/>
         <rect x="115" y="255" width="70" height="16" rx="8" fill="#e8edf2" stroke="#b8c2cc"/>
         <g id="a5-zones"></g>
-        <g id="a5-hits" pointer-events="none"></g>
+        <g id="a5-hits" pointer-events="none" aria-hidden="true"></g>
       </svg>
       <div class="a5-side">
         <div id="a5-tally" class="a5-tally"></div>
@@ -96,11 +100,11 @@
           <button class="btn primary" id="a5-fly" type="button" disabled>Send out the next wave</button>
         </div>
       </div>
-      <div class="a5-result" id="a5-result" hidden></div>
+      <div class="a5-result" id="a5-result" tabindex="-1" hidden></div>
     </div>
   </div>
-  <div class="activity-status" id="a5-status">Armor chosen: none yet. Pick two zones.</div>
-</div>
+  <div class="activity-status" id="a5-status" role="status">Armor chosen: none yet. Pick two zones.</div>
+</main>
 
 <script>
 (function(){
@@ -167,24 +171,34 @@
     zones.forEach(z=>{
       const boxes = [{x:z.shape.x,y:z.shape.y,w:z.shape.w,h:z.shape.h}];
       if(z.shape.x2 !== undefined) boxes.push({x:z.shape.x2,y:z.shape.y2,w:z.shape.w2,h:z.shape.h2});
-      boxes.forEach(b=>{
+      boxes.forEach((b,bi)=>{
         const r = document.createElementNS(SVGNS,"rect");
         r.setAttribute("class","a5-zone");
         r.dataset.zone = z.id;
         r.setAttribute("x",b.x); r.setAttribute("y",b.y);
         r.setAttribute("width",b.w); r.setAttribute("height",b.h);
         r.setAttribute("rx","8");
-        r.setAttribute("tabindex","0");
-        r.setAttribute("role","button");
-        r.setAttribute("aria-label","Armor the "+z.label);
+        if(bi===0){
+          /* One tab stop per zone. A second box (the other wing tip) is the same
+             control for the mouse and shows the same focus ring. */
+          r.setAttribute("tabindex","0");
+          r.setAttribute("role","button");
+          r.setAttribute("aria-label","Armor the "+z.label);
+          r.setAttribute("aria-pressed","false");
+          r.addEventListener("keydown", (e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(z.id);} });
+          r.addEventListener("focus", ()=>{ if(r.matches(":focus-visible")) zoneEls(z.id).forEach(el=>el.classList.add("kbfocus")); });
+          r.addEventListener("blur", ()=>zoneEls(z.id).forEach(el=>el.classList.remove("kbfocus")));
+        } else {
+          r.setAttribute("aria-hidden","true");
+        }
         r.addEventListener("click", ()=>toggle(z.id));
-        r.addEventListener("keydown", (e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(z.id);} });
         r.addEventListener("mouseenter", ()=>zoneEls(z.id).forEach(el=>el.classList.add("hover")));
         r.addEventListener("mouseleave", ()=>zoneEls(z.id).forEach(el=>el.classList.remove("hover")));
         g.appendChild(r);
       });
       const t = document.createElementNS(SVGNS,"text");
       t.setAttribute("class","a5-zonelabel");
+      t.setAttribute("aria-hidden","true");
       t.setAttribute("x",z.labelPos[0]); t.setAttribute("y",z.labelPos[1]);
       t.textContent = z.label;
       g.appendChild(t);
@@ -198,19 +212,35 @@
     if(armored.includes(id)) armored = armored.filter(a=>a!==id);
     else if(armored.length < 2) armored = armored.concat([id]);
     else return;
-    zones.forEach(z=>zoneEls(z.id).forEach(el=>el.classList.toggle("armored", armored.includes(z.id))));
+    syncZones();
     renderTally();
     $("a5-fly").disabled = (armored.length !== 2);
     $("a5-status").textContent = armored.length===0 ? "Armor chosen: none yet. Pick two zones."
       : "Armor chosen: " + armored.map(a=>zones.find(z=>z.id===a).label).join(" + ") + (armored.length<2 ? ". Pick one more." : ". Ready to fly.");
   }
 
+  /* Each zone's look and what a screen reader is told: armored or not, and
+     whether it can still be changed (two are chosen, or the wave has flown). */
+  function syncZones(){
+    zones.forEach(z=>zoneEls(z.id).forEach(el=>{
+      const on = armored.includes(z.id);
+      el.classList.toggle("armored", on);
+      if(el.getAttribute("role")==="button"){
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+        if(flown || (!on && armored.length>=2)) el.setAttribute("aria-disabled","true");
+        else el.removeAttribute("aria-disabled");
+        /* once the wave has flown the zones are done: no Tab stops left on them */
+        el.setAttribute("tabindex", flown ? "-1" : "0");
+      }
+    }));
+  }
+
   function renderTally(){
-    let h = '<table><tr><th>Zone</th><th style="text-align:right">Hits recorded<br>(returning planes)</th></tr>';
+    let h = '<table><caption class="vh">Hits recorded on returning planes, by zone</caption><thead><tr><th scope="col">Zone</th><th scope="col" style="text-align:right">Hits recorded<br>(returning planes)</th></tr></thead><tbody>';
     zones.forEach(z=>{
-      h += '<tr'+(armored.includes(z.id)?' class="armored"':'')+'><td>'+z.label+(armored.includes(z.id)?' ▸ armored':'')+'</td><td class="num">'+z.hits+'</td></tr>';
+      h += '<tr'+(armored.includes(z.id)?' class="armored"':'')+'><th scope="row">'+z.label+(armored.includes(z.id)?' ▸ armored':'')+'</th><td class="num">'+z.hits+'</td></tr>';
     });
-    $("a5-tally").innerHTML = h + "</table>";
+    $("a5-tally").innerHTML = h + "</tbody></table>";
   }
 
   function fly(){
@@ -233,7 +263,11 @@
     }
     res.innerHTML = '<span class="rate">Return rate: ' + BASE_RETURN + '% → <b>' + rate + '%</b></span>' + story;
     ghostHits();
+    syncZones();
     $("a5-fly").disabled = true;
+    res.focus({preventScroll:true});
+    /* the result can open below the bottom of the window; bring it up */
+    res.scrollIntoView({block:"nearest"});
     $("a5-status").innerHTML = "<strong>Wave complete.</strong> Dark dots are hits on the planes that never returned. That's the data you didn't have.";
   }
 

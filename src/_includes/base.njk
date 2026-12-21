@@ -4,10 +4,14 @@
 {% include "head.njk" %}
 </head>
 <body>
-
-{% include "theme-toggle.njk" %}
+{#- First thing a keyboard reaches: jumps past the navigation. Shown only
+    while it has focus. #}
+<a class="skip" href="#main" data-skip>Skip to main content</a>
 
 <header class="masthead">
+  {#- Inside the header so it belongs to a landmark; it is fixed to the corner
+      of the window, so where it sits in the markup does not move it. #}
+  {% include "theme-toggle.njk" %}
   <div class="col">
     {% if backLink %}<a class="back-link" href="{{ '/' | url }}" data-back-link><span aria-hidden="true">←</span> Back to the course</a>{% endif %}
     {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
@@ -16,7 +20,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="col" data-review-root data-review-src="{{ page.inputPath }}" data-review-version="{{ build.version }}" data-review-base="{{ '/' | url }}">
     {{ content | safe }}
   </div>
@@ -28,6 +32,9 @@
   </div>
 </footer>
 
+{#- What a screen reader says after a link that opens a new tab; the build
+    points every such link here (see "new-tab-note" in eleventy.config.js). #}
+<span id="new-tab-note" hidden>opens in a new tab</span>
 {% include "scripts.njk" %}
 </body>
 </html>

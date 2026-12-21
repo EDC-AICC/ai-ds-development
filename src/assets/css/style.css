@@ -13,9 +13,13 @@
   --ink:light-dark(#1c2733,#e6ebf0);
   --slate:light-dark(#5d6b7a,#a1aeba);
   --line:light-dark(#dde3e9,#2a333c);
+  /* --edge outlines a control that has nothing else to show where it is (a
+     text box). WCAG 1.4.11 asks 3:1 against the page for that; --line is
+     for decoration and dividers only. */
+  --edge:light-dark(#7f8d9b,#6b7885);
   --accent:light-dark(#0e7490,#58bed6);
   --accent-soft:light-dark(#e3f1f5,#14303a);
-  --good:light-dark(#15803d,#5fd39a);
+  --good:light-dark(#147a3a,#5fd39a);
   --good-soft:light-dark(#e9f5ec,#132a1f);
   --warn:light-dark(#b45309,#e0a763);
   --warn-soft:light-dark(#fdf3e7,#2b2116);
@@ -32,7 +36,7 @@
   --lb-eval:light-dark(#8b0000,#e08d83);    --lb-eval-soft:light-dark(#f9e9e7,#331b18);
 
   /* code highlighting (Prism token classes) */
-  --code-comment:light-dark(#7a8794,#8b98a5);
+  --code-comment:light-dark(#5f6c79,#8b98a5);
   --code-keyword:light-dark(#7c3aed,#c4a7ff);
   --code-string:light-dark(#0e7490,#6dd3e6);
   --code-number:light-dark(#b45309,#f0b96d);
@@ -60,10 +64,21 @@ body{
 .col{max-width:42rem; margin:0 auto; padding:0 1.25rem}
 
 main{padding:3.5rem 0 1rem}
-main h2{font-family:var(--serif); font-size:1.75rem; line-height:1.2; margin:2.75rem 0 1.1rem; text-wrap:balance; font-weight:600}
-main h2:first-child{margin-top:0}
-main h3{font-family:var(--serif); font-size:1.15rem; margin:2rem 0 .6rem; font-weight:600}
-main h4{font-family:var(--serif); font-size:1.02rem; margin:1.6rem 0 .5rem; font-weight:600}
+/* Headings are styled by the level they were written at, not the tag they
+   end up as: the lesson layout renumbers heading tags so no level is skipped
+   (levelHeadings in eleventy.config.js) and marks each with hl-N, N being the
+   level the author wrote. "### Title" is .hl-3 and looks like an h3 whatever
+   tag carries it. Pages that are not renumbered have no hl- classes and are
+   matched by tag. */
+main h2:where(:not([class*="hl-"])), main .hl-2{font-family:var(--serif); font-size:1.75rem; line-height:1.2; margin:2.75rem 0 1.1rem; text-wrap:balance; font-weight:600}
+main h2:where(:not([class*="hl-"])):first-child, main .hl-2:first-child{margin-top:0}
+main h3:where(:not([class*="hl-"])), main .hl-3{font-family:var(--serif); font-size:1.15rem; line-height:inherit; margin:2rem 0 .6rem; text-wrap:initial; font-weight:600}
+main h4:where(:not([class*="hl-"])), main .hl-4{font-family:var(--serif); font-size:1.02rem; line-height:inherit; margin:1.6rem 0 .5rem; text-wrap:initial; font-weight:600}
+/* Levels the site has no design for keep the browser's own look for that
+   level, whatever tag they were renumbered to. */
+main .hl-1{font-size:2em; margin:.67em 0; font-weight:bold}
+main .hl-5{font-size:.83em; margin:1.67em 0; font-weight:bold}
+main .hl-6{font-size:.67em; margin:2.33em 0; font-weight:bold}
 p{margin:0 0 1rem}
 .note{color:var(--slate); font-size:.92rem}
 a{color:var(--accent)}
@@ -82,6 +97,9 @@ hr{border:none; border-top:1px solid var(--line); margin:2.5rem 0}
 table{width:100%; min-width:30rem; border-collapse:collapse; font-size:.92rem}
 th,td{border:1px solid var(--line); padding:.45rem .65rem; text-align:left; vertical-align:top}
 th{background:var(--chrome); font-weight:600; font-size:.85rem}
+/* The first cell of each row is the row's header for a screen reader (see
+   td_open in eleventy.config.js). It looks like any other cell. */
+tbody th{background:none; font-weight:inherit; font-size:inherit; color:var(--ink)}
 td{color:var(--ink)}
 td:empty{height:3.5rem}   /* a blank row is a fill-in row; give it room */
 /* {% smalltable %}: a short data table fits the screen instead of scrolling */
@@ -100,7 +118,26 @@ td:empty{height:3.5rem}   /* a blank row is a fill-in row; give it room */
   font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
   font-weight:600; padding:.12rem .45rem; border-radius:4px; white-space:nowrap;
 }
-button:focus-visible, a:focus-visible, summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+/* <main> and the page heading take focus from the skip link and on a section
+   change, so a screen reader starts reading there. Nobody tabs to them, so
+   they show no ring. */
+main:focus, h1:focus{outline:none}
+
+/* Text for screen readers only. */
+.vh{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+/* A control that is out of sight until the keyboard reaches it: the skip
+   link, the phone menu's Close button, a figure's Enlarge button. */
+.skip{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+.embed .skip{display:none}   /* an LMS embed has no navigation to skip */
+.skip:focus{
+  position:fixed; left:.6rem; top:.6rem; z-index:100; width:auto; height:auto; margin:0;
+  clip:auto; clip-path:none; overflow:visible;
+  font-family:var(--sans); font-size:.95rem; font-weight:600; text-decoration:none; cursor:pointer;
+  background:var(--card); color:var(--accent); border:2px solid var(--accent); border-radius:8px; padding:.5rem .9rem;
+}
 
 /* ---------- home page: masthead, module cards, footer, theme toggle ---------- */
 header.masthead{border-bottom:1px solid var(--line); padding:3.5rem 0 2.5rem; background:var(--card)}
@@ -152,7 +189,7 @@ footer.endcap{border-top:1px solid var(--line); padding:2rem 0 4rem; color:var(-
 
 /* {% section %} marker (shown only when the shell script is absent) */
 .sectionbar{display:flex; align-items:baseline; gap:.85rem; flex-wrap:wrap; margin:3rem 0 1.1rem}
-.sectiontitle{font-family:var(--serif); font-size:1.75rem; line-height:1.2; font-weight:600; text-wrap:balance}
+.sectiontitle{font-family:var(--serif); font-size:1.75rem; line-height:1.2; font-weight:600; text-wrap:balance; margin:0}
 
 /* {% activity %}: the frame carries no border, so an activity shorter than
    its declared height leaves page background rather than an empty box */
@@ -229,8 +266,8 @@ details.excode pre{margin:0 1rem 1rem; max-height:32rem}
 details.q{border:1px solid var(--line); border-radius:8px; background:var(--card); margin:0 0 .7rem; padding:0}
 details.q > summary{cursor:pointer; padding:.85rem 1rem; font-weight:600; list-style:none; display:flex; gap:.6rem; align-items:baseline}
 details.q > summary::-webkit-details-marker{display:none}
-details.q > summary::before{content:"?"; font-family:var(--mono); color:var(--accent); flex:none}
-details.q[open] > summary::before{content:"→"}
+details.q > summary::before{content:"?"; content:"?" / ""; font-family:var(--mono); color:var(--accent); flex:none}
+details.q[open] > summary::before{content:"→"; content:"→" / ""}
 details.q .answer{padding:0 1rem 1rem; color:var(--ink); font-size:.95rem; border-top:1px dashed var(--line)}
 details.q .answer p:first-child{margin-top:.9rem}
 
@@ -246,12 +283,13 @@ details.q .answer p:first-child{margin-top:.9rem}
 .pb-why{font-size:.95rem}
 .pb-why > :first-child{margin-top:.6rem}
 .pb-why > :last-child{margin-bottom:0}
-.pb-box,.pb-input{font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:.5rem .65rem}
+.pb-box,.pb-input{font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--edge); border-radius:6px; padding:.5rem .65rem}
 .pb-box{display:block; width:100%; resize:vertical; margin:0 0 .6rem}
-.pb-box:focus,.pb-input:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+.pb-box::placeholder,.pb-input::placeholder{color:var(--slate); opacity:1}
+.pb-box:focus,.pb-input:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
 .pb-btn{font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; color:var(--accent); background:var(--card); border:1px solid var(--accent); border-radius:6px; padding:.4rem .8rem}
-.pb-btn:hover:not(:disabled){background:var(--accent-soft)}
-.pb-btn:disabled{cursor:default; opacity:.5}
+.pb-btn:hover:not(:disabled):not([aria-disabled="true"]){background:var(--accent-soft)}
+.pb-btn:disabled,.pb-btn[aria-disabled="true"]{cursor:default; opacity:.5}
 .pb-btn.on{background:var(--accent); color:var(--paper); opacity:1}
 .pb-btn:focus-visible,.pb summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .pb-reveal > summary{cursor:pointer; color:var(--accent); font-size:.92rem; font-weight:600}
@@ -292,10 +330,10 @@ details.q .answer p:first-child{margin-top:.9rem}
 details.fold{border:1px solid var(--line); border-radius:8px; background:var(--card); margin:0 0 .6rem}
 details.fold > summary{cursor:pointer; padding:.8rem 1rem; font-weight:600; list-style:none; display:flex; gap:.7rem; align-items:baseline}
 details.fold > summary::-webkit-details-marker{display:none}
-details.fold > summary::before{content:"+"; font-family:var(--mono); color:var(--accent); flex:none; width:1.1rem}
-details.fold[open] > summary::before{content:"−"}
-details.fold > summary::after{content:"Show"; margin-left:auto; flex:none; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
-details.fold[open] > summary::after{content:"Hide"}
+details.fold > summary::before{content:"+"; content:"+" / ""; font-family:var(--mono); color:var(--accent); flex:none; width:1.1rem}
+details.fold[open] > summary::before{content:"−"; content:"−" / ""}
+details.fold > summary::after{content:"Show"; content:"Show" / ""; margin-left:auto; flex:none; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+details.fold[open] > summary::after{content:"Hide"; content:"Hide" / ""}
 details.fold .fold-body{padding:0 1rem 1rem; border-top:1px dashed var(--line)}
 details.fold .fold-body > :first-child{margin-top:.9rem}
 details.fold .fold-body > :last-child{margin-bottom:0}
@@ -311,8 +349,8 @@ details.fold .fold-body > :last-child{margin-bottom:0}
 details.optional{border:1px dashed var(--line); border-radius:10px; margin:1.6rem 0; background:var(--chrome)}
 details.optional > summary{cursor:pointer; padding:.85rem 1.1rem; font-weight:600; list-style:none; display:flex; gap:.7rem; align-items:center}
 details.optional > summary::-webkit-details-marker{display:none}
-details.optional > summary::after{content:"Show"; margin-left:auto; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
-details.optional[open] > summary::after{content:"Hide"}
+details.optional > summary::after{content:"Show"; content:"Show" / ""; margin-left:auto; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+details.optional[open] > summary::after{content:"Hide"; content:"Hide" / ""}
 details.optional .optional-body{padding:.2rem 1.1rem 1.1rem; background:var(--paper); border-top:1px dashed var(--line); border-radius:0 0 10px 10px}
 details.optional .optional-body > :first-child{margin-top:1rem}
 details.optional .optional-body > :last-child{margin-bottom:0}
@@ -379,12 +417,12 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 .iconbox{display:flex; gap:1.1rem; align-items:center; border:1px solid var(--accent); border-left-width:3px; background:var(--accent-soft); border-radius:8px; padding:.9rem 1.1rem; margin:1.6rem 0}
 .iconbox img{flex:none; width:5.5rem; height:auto}
 .iconbox-body > :last-child{margin-bottom:0}
-.cms h4{margin:0 0 .5rem}
+.cms h4,.cms .hl-4{margin:0 0 .5rem}
 .cms > :last-child{margin-bottom:0}
 
 /* {% notebook %}: Colab handoff */
 .notebook{background:var(--card); border:1px solid var(--line); border-radius:10px; margin:2rem 0; padding:1.1rem 1.2rem; box-shadow:0 1px 3px var(--shadow)}
-.notebook h4{margin:0 0 .6rem}
+.notebook h4,.notebook .hl-4{margin:0 0 .6rem}
 .notebook p,.notebook li{font-size:.95rem}
 .notebook > :last-child{margin-bottom:0}
 .btn-colab{
@@ -396,7 +434,10 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 .btn-colab.is-placeholder{background:var(--card); color:var(--slate); border-color:var(--line); cursor:not-allowed}
 
 /* {% figure %}: images sit on white so they read the same in dark mode */
-figure.figure{margin:1.6rem 0}
+figure.figure{margin:1.6rem 0; position:relative}
+/* "Enlarge image", for the keyboard: shows under the picture while focused,
+   so it covers none of it */
+.figure-zoom.skip:focus{position:static; display:inline-block; margin-top:.5rem}
 figure.figure img{display:block; max-width:100%; height:auto; border-radius:8px; background:#fff; padding:.4rem; cursor:zoom-in}
 figure.figure.logos img{cursor:default}
 figure.figure figcaption{font-size:.85rem; color:var(--slate); margin-top:.5rem}
@@ -414,6 +455,7 @@ dialog.lightbox img{display:block; max-width:96vw; max-height:92vh; width:auto; 
   border:none; background:rgba(255,255,255,.15); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer;
 }
 .lightbox-close:hover{background:rgba(255,255,255,.3)}
+.lightbox-close:focus-visible{outline-color:#fff}
 
 /* ---------- code highlighting ---------- */
 .token.comment,.token.prolog,.token.doctype,.token.cdata{color:var(--code-comment); font-style:italic}
@@ -452,5 +494,14 @@ dialog.lightbox img{display:block; max-width:96vw; max-height:92vh; width:auto; 
   .who{width:4.6rem}
 }
 @media print{
-  #theme-toggle{display:none}
+  #theme-toggle,.skip{display:none}
+}
+/* Windows High Contrast and other forced-color modes drop background colors,
+   which is how a chosen pile button and the current part are marked. Give
+   each a border-based cue there. */
+@media (forced-colors:active){
+  .pb-btn.on{outline:3px solid Highlight; outline-offset:-3px}
+  .pb-opt[open]{border-width:2px}
+  .side-secs li.active a, li.current > .part-link{outline:2px solid Highlight; outline-offset:-2px}
+  .tip .tip-label::before{forced-color-adjust:none; background:CanvasText}
 }
