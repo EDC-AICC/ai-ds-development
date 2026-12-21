@@ -60,7 +60,7 @@ body{
 main{padding:3.5rem 0 1rem}
 /* Headings are styled by the level they were written at, not the tag they
    end up as: the lesson layout renumbers heading tags so no level is skipped
-   (levelHeadings in eleventy.config.js) and marks each with hl-N, N being the
+   (levelHeadings in _config/accessibility.js) and marks each with hl-N, N being the
    level the author wrote. "### Title" is .hl-3 and looks like an h3 whatever
    tag carries it. Pages that are not renumbered have no hl- classes and are
    matched by tag. */
@@ -92,7 +92,7 @@ table{width:100%; min-width:30rem; border-collapse:collapse; font-size:.92rem}
 th,td{border:1px solid var(--line); padding:.45rem .65rem; text-align:left; vertical-align:top}
 th{background:var(--chrome); font-weight:600; font-size:.85rem}
 /* The first cell of each row is the row's header for a screen reader (see
-   td_open in eleventy.config.js). It looks like any other cell. */
+   td_open in _config/markdown.js). It looks like any other cell. */
 tbody th{background:none; font-weight:inherit; font-size:inherit; color:var(--ink)}
 td{color:var(--ink)}
 td:empty{height:3.5rem}   /* a blank row is a fill-in row; give it room */
