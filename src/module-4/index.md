@@ -3,17 +3,17 @@ order: 0
 title: Communicating Insights, Responsible AI, and Future Trends
 ---
 
-{% section "Overview", "overview" %}
+{% section "This module", "this-module" %}
 
 <p class="note"><strong>Estimated time:</strong> Approximately 3–4 hours</p>
 
-Producing an analysis is only one part of effective data practice. Your findings also need to be communicated in ways that help other people understand the evidence, make decisions, and take appropriate action.
+Producing an analysis is one part of data practice. Your findings also have to reach other people in a form that helps them understand the evidence, make decisions, and act.
 
-In this module, you will extend the Share stage of the course progression by learning how to communicate data findings through visualizations, summaries, dashboards, presentations, and stakeholder-facing narratives. You will explore how AI can help you create and refine these products while learning to evaluate whether the resulting communication is accurate, clear, accessible, and appropriate for its intended audience.
+This module extends the Share stage of the course. You will use AI to help create and refine visualizations, summaries, dashboards, presentations, and stakeholder-facing narratives, and check that each one is accurate, clear, accessible, and right for its audience.
 
-You will also examine your responsibilities when using AI in data work. Issues such as accountability, privacy, bias, authenticity, intellectual property, regulation, and environmental impact become increasingly important as AI is integrated into analytical workflows and organizational decision-making.
+You will also look at your responsibilities when you use AI in data work: accountability, privacy, bias, authenticity, intellectual property, regulation, and environmental impact.
 
-Finally, you will look ahead through the perspectives of practicing data professionals. The industry practitioners whose work informed the AI-Enhanced Data Practitioner profile also discussed the trends they believe are reshaping data work, including agentic AI, context engineering, increased automation, changing roles, and growing expectations for accountability. The particular tools you use will continue to change, but foundational data knowledge, organizational understanding, critical thinking, communication, responsible judgment, and continuous learning will remain central to your work as an AI-Enhanced Data Practitioner.
+Finally, you will look ahead with the practicing data professionals whose work informed the AI-Enhanced Data Practitioner profile. They see agentic AI, context engineering, more automation, changing roles, and growing expectations for accountability reshaping data work. The tools will keep changing. Foundational data knowledge, organizational understanding, critical thinking, communication, responsible judgment, and continuous learning stay central to your work.
 
 {% section "Essential Question and Objectives", "essential-question-and-objectives" %}
 
@@ -33,6 +33,6 @@ Finally, you will look ahead through the perspectives of practicing data profess
 
 {% section "Module Roadmap", "module-roadmap" %}
 
-Here is what you will explore in Module 4. Each part builds toward a final hands-on lab, Prompt, Polish, Present, and Audit, in which you will create, refine, and evaluate an AI-supported communication product.
+Each part builds toward a final hands-on lab, Prompt, Polish, Present, and Audit, in which you create, refine, and evaluate an AI-supported communication product.
 
 {% figure "module4-roadmap.svg", "Module 4 roadmap. Part 1, Creating and Auditing AI-Assisted Visualizations: use AI to create visualizations, then verify that they are accurate, clear, accessible, and faithful to the data, about 60 minutes. Part 2, Communicating Insights for Different Audiences: adapt visualizations, summaries, and dashboards to audience needs without going beyond the evidence, about 60 minutes. Part 3, Responsible AI in Data Practice: examine accountability, privacy, bias, authenticity, intellectual property, regulation, and environmental impacts, about 60 minutes. Part 4, Looking Ahead: What Data Practitioners See Coming: explore practitioner trends, then bring the module together in a final communication and audit activity, about 45 minutes." %}
