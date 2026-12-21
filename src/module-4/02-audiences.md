@@ -111,7 +111,7 @@ Streamlit reruns the whole script from top to bottom every time a user changes a
 | Table output | `st.dataframe()` |
 | Run the app | `streamlit run app.py` (in a terminal) |
 
-{% figure "module4-dashboard.png", "The Regional Clinic Wait-Time Tracker dashboard running in a browser. A dropdown has Clinics A, B, C, and D selected and a slider sets the SLA target to 30 minutes. A table lists each clinic's wait time and status: A 14, B 28, and D 19 are Compliant, and C 42 is Exceeded. Below it, a bar chart shows the four clinics, with Clinic C in red above a dashed 30-minute target line and the others in gray.", "The dashboard built from the example code below, with every clinic selected and the target at 30 minutes." %}
+{% figure "module4-dashboard.webp", "The Regional Clinic Wait-Time Tracker dashboard running in a browser. A dropdown has Clinics A, B, C, and D selected and a slider sets the SLA target to 30 minutes. A table lists each clinic's wait time and status: A 14, B 28, and D 19 are Compliant, and C 42 is Exceeded. Below it, a bar chart shows the four clinics, with Clinic C in red above a dashed 30-minute target line and the others in gray.", "The dashboard built from the example code below, with every clinic selected and the target at 30 minutes." %}
 
 {% callout "checkpoint", "Audit in Action: What Testing the Starter Code Revealed" %}
 AI-generated dashboard code often runs, looks reasonable, and still contains problems. Testing the first draft of this dashboard turned up two:

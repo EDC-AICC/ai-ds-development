@@ -18,7 +18,7 @@ AI can help you write visualization code, and you will rarely get a finished pro
 
 Before you ask AI to create a chart, decide what you want the audience to see. AI can suggest a chart type. You decide whether it fits the data and the communication goal.
 
-{% figure "module4-chart-types.jpg", "Common chart types and what they show. Bar chart: compare values across categories; shows how values differ across categories. Line chart: show change over time; shows how a value changes over time. Scatter plot: show a relationship between two numeric variables; shows whether two variables move together and the overall pattern, including outliers. Histogram with box plot: show the distribution or spread of values; shows how values are spread out, including the typical range and any outliers." %}
+{% figure "module4-chart-types.webp", "Common chart types and what they show. Bar chart: compare values across categories; shows how values differ across categories. Line chart: show change over time; shows how a value changes over time. Scatter plot: show a relationship between two numeric variables; shows whether two variables move together and the overall pattern, including outliers. Histogram with box plot: show the distribution or spread of values; shows how values are spread out, including the typical range and any outliers." %}
 
 {% sort "Each chart type has its own things to check. Which chart type does each check belong to?", "Bar chart", "Line chart", "Scatter plot", "Histogram or box plot" %}
 [1] Use a common baseline and clear labels.
@@ -81,7 +81,7 @@ This prompt asks for a chart of the four clinics' median wait times, with the ne
 
 It names the threshold, the colors, the labels, the axis, and the main takeaway.
 
-{% figure "module4-clinic-wait-times.png", "Bar chart titled Median Patient Wait Times by Facility, with the subtitle Clinic C exceeded the network service-level target of 30 minutes in Q3. Clinic A 14 minutes, Clinic B 28 minutes, and Clinic D 19 minutes are gray bars. Clinic C, 42 minutes, is a red bar. A dashed red line at 30 minutes is labeled Target Threshold (30m). The y-axis, Minutes to Consult, runs from 0 to 50.", "The chart produced by the communicative prompt." %}
+{% figure "module4-clinic-wait-times.webp", "Bar chart titled Median Patient Wait Times by Facility, with the subtitle Clinic C exceeded the network service-level target of 30 minutes in Q3. Clinic A 14 minutes, Clinic B 28 minutes, and Clinic D 19 minutes are gray bars. Clinic C, 42 minutes, is a red bar. A dashed red line at 30 minutes is labeled Target Threshold (30m). The y-axis, Minutes to Consult, runs from 0 to 50.", "The chart produced by the communicative prompt." %}
 
 A detailed prompt still doesn't guarantee a correct or responsible chart. You need to read the code and inspect the graphic.
 
