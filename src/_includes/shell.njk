@@ -5,6 +5,15 @@
 <link rel="stylesheet" href="{{ '/assets/css/shell.css' | url }}">
 </head>
 <body class="shell">
+{%- set lesson = content | levelHeadings | splitSections %}
+{#- Targets for the sidebar's #section links, so each link points at
+    something. Hidden, and first on the page, on purpose: a browser does not
+    scroll to a hidden target, and it starts keyboard navigation from where
+    the target is, so Tab on a freshly opened lesson begins at the skip link. #}
+<div hidden>{% for s in lesson.list %}<span id="{{ s.id }}"></span>{% endfor %}</div>
+{#- The sidebar's list of this page's sections. The page script marks the
+    one on screen. #}
+{%- set sectionLinks %}{% for s in lesson.list %}<li><a href="#{{ s.id }}">{{ s.title | safe }}</a></li>{% endfor %}{% endset %}
 {#- First thing a keyboard reaches: jumps past the navigation. Shown only
     while it has focus. #}
 <a class="skip" href="#main" data-skip>Skip to main content</a>
@@ -26,7 +35,7 @@
     <p class="modtitle">{{ module.title }}</p>
   </div>
   {%- if single %}
-  <ul class="side-secs single" data-secs></ul>
+  <ul class="side-secs single" data-secs>{{ sectionLinks | safe }}</ul>
   {%- else %}
   <ul class="side-parts">
   {%- for p in pages %}
@@ -36,7 +45,7 @@
         <span class="ptitle">{{ short(p) }}</span>
       </a>
       {%- if p.url == page.url %}
-      <ul class="side-secs" data-secs></ul>
+      <ul class="side-secs" data-secs>{{ sectionLinks | safe }}</ul>
       {%- endif %}
     </li>
   {%- endfor %}
@@ -66,7 +75,7 @@
     <div class="pagecol">
       <div class="parthead"><h1 data-heading tabindex="-1">{{ title }}</h1></div>
       <div class="lesson-body" data-content data-review-root data-review-src="{{ page.inputPath }}" data-review-version="{{ build.version }}" data-review-base="{{ '/' | url }}">
-{{ content | levelHeadings | safe }}
+{{ lesson.html | safe }}
       </div>
       <nav class="secnav" data-secnav aria-label="Sections" hidden>
         <a class="navbtn" id="sec-back" data-back></a>
@@ -81,7 +90,6 @@
 {#- What a screen reader says after a link that opens a new tab; the build
     points every such link here (see "new-tab-note" in _config/accessibility.js). #}
 <span id="new-tab-note" hidden>opens in a new tab</span>
-<script src="{{ '/assets/js/shell.js' | url }}"></script>
 {% include "scripts.njk" %}
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* The four practice blocks: {% reflect %}, {% choice %}, {% answer %} and
    {% sort %}. An author writes each one as plain text, and the README shows
    how. Each renders as ordinary HTML that works with no script (the
-   feedback sits in <details>); src/assets/js/blocks.js adds the checking.
+   feedback sits in <details>); src/assets/js/practice.js adds the checking.
    A block written wrongly stops the build with a message naming the page. */
 import { inline, block, attr, oneBlock } from "./markdown.js";
 

@@ -11,13 +11,18 @@
 <meta name="description" content="{{ title }}{% if module and module.label %}, {{ module.label }}{% endif %} of {{ site.name }}. Students learn to direct AI tools on real data work, and to tell whether the result is any good.">
 {%- endif %}
 
-{# no-flash: apply a saved theme choice before first paint #}
+{#- Before the first paint: apply a saved theme choice, and mark the page
+    as scripted (.js), so a lesson opens on one section instead of showing
+    all of them for a moment. A browser too old to run main.js is left
+    unmarked and gets the lesson as one long page. #}
 <script>
 (function(){
+  var root=document.documentElement;
   try{
     var t=localStorage.getItem("aids-theme");
-    if(t==="dark"||t==="light") document.documentElement.setAttribute("data-theme",t);
+    if(t==="dark"||t==="light") root.setAttribute("data-theme",t);
   }catch(e){}
+  if("noModule" in HTMLScriptElement.prototype) root.classList.add("js");
 })();
 </script>
 

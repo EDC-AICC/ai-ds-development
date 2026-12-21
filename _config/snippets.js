@@ -8,7 +8,8 @@ import { withPrefix, colabUrl } from "./paths.js";
 
 export default function (eleventyConfig) {
   /* {% activity "file.html", "Title", "600px" %}: an activity from
-     src/activities/ in a frame, with a title bar and a fullscreen button. */
+     src/activities/ in a frame, with a title bar and a fullscreen button.
+     The frame loads when the reader gets near it. */
   eleventyConfig.addShortcode("activity", function (filename, title, height = "620px") {
     const src = withPrefix(`activities/${filename}`);
     const label = title || filename.replace(/\.html$/, "").replace(/-/g, " ");
@@ -29,7 +30,7 @@ export default function (eleventyConfig) {
      a plain-text transcript in src/assets/transcripts/ (blank line between
      paragraphs), shown in a collapsed block under the video with buttons to
      copy it or open the file. Captions are burned into these recordings, so
-     site.js turns Vimeo's own caption track off. */
+     video.js turns Vimeo's own caption track off. */
   eleventyConfig.addShortcode("video", function (vimeoId, title = "Video", transcript = "") {
     if (!/^\d+$/.test(String(vimeoId))) {
       throw new Error(`{% video "${vimeoId}" %} in ${this.page.inputPath} needs a numeric Vimeo id`);
@@ -65,19 +66,6 @@ ${paras}
     return `<details class="excode"><summary>See Example Code${tag}</summary>
 <div class="excode-actions"><button type="button" class="transcript-btn" data-copy-code>Copy code</button><a class="transcript-btn" href="${href}" download="${attr(name)}">Download ${attr(name)}</a></div>
 ${pre}</details>`;
-  });
-
-  /* {% section "Title", "id" %}. The id names the section in the sidebar
-     link, the URL hash, and any embed URL, so it must not change when the
-     title is edited. */
-  eleventyConfig.addShortcode("section", function (title, id) {
-    if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) {
-      throw new Error(`{% section "${title}" %} in ${this.page.inputPath} needs an id: {% section "${title}", "short-id" %} (lowercase letters, digits, hyphens)`);
-    }
-    /* A real heading, for when scripts are off and the bars show. With
-       shell.js running the bar is hidden and the page's h1 carries the
-       section title. */
-    return `<div class="sectionbar" data-sec="${id}"><h2 class="sectiontitle">${inline(title)}</h2></div>`;
   });
 
   /* {% check "hint" %} groups several {% q "Question?" %}…{% endq %}

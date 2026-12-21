@@ -87,14 +87,17 @@ li.current > .part-link .pnum{border-color:var(--accent); color:var(--accent); b
 .parthead h1{font-family:var(--serif); font-size:1.7rem; line-height:1.2; font-weight:600; margin:0; text-wrap:balance}
 
 /* ---------- sections ----------
-   shell.js wraps the content between {% section %} markers into
-   <section data-title> blocks and stamps .js on <html>. Without JS the page
-   falls back to one long scroll with the section bars visible. */
+   The build wraps each {% section %} in <section data-title>, and the page
+   is marked .js before it is drawn (head.njk). With scripts on, one section
+   shows at a time and its title is the page's h1. Without them the lesson
+   is one long scroll with a title bar on each section, and the sidebar's
+   section links are left out, since there is nothing for them to switch. */
 .js .lesson-body .sectionbar{display:none}
-.lesson-body section[data-title]{display:none}
-.lesson-body section[data-title].current{display:block; animation:secfade .22s ease}
+.js .lesson-body section[data-title]{display:none}
+.js .lesson-body section[data-title].current{display:block; animation:secfade .22s ease}
 @keyframes secfade{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
-@media (prefers-reduced-motion:reduce){ .lesson-body section[data-title].current{animation:none} }
+@media (prefers-reduced-motion:reduce){ .js .lesson-body section[data-title].current{animation:none} }
+html:not(.js) .side-secs{display:none}
 
 /* ---------- section footer nav ---------- */
 .secnav[hidden],.navbtn[hidden]{display:none}

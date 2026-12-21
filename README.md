@@ -25,7 +25,8 @@ src/
   module-4/             one unit: overview + parts
   activities/           self-contained interactive HTML, one file per activity
                         (see AUTHORING.md there before writing one)
-  assets/css, js, img   site styles, scripts, images
+  assets/css, img       site styles, images
+  assets/js/            page scripts, one small file per behavior; main.js lists them
   assets/review/        review mode (loaded only for reviewers)
   data/                 CSVs the notebooks load
   _includes/            layouts and shared partials
@@ -178,7 +179,7 @@ $400. Two of the four orders were completed.
 
 `{% smalltable "Dana Whitfield's orders" %}…{% endsmalltable %}` around a markdown table makes a short table fit a phone screen instead of scrolling sideways, and gives it a title. Use it when a question depends on every column being visible. The title is optional; it is shown above the table and is what a screen reader announces as the table's name.
 
-The blocks are defined in `_config/practice-blocks.js`, styled in `style.css`, and checked by `src/assets/js/blocks.js`. A block written wrongly (no `[x]`, a pile number that doesn't exist) stops the build with a message naming the page.
+The blocks are defined in `_config/practice-blocks.js`, styled in `style.css`, and checked by `src/assets/js/practice.js`. A block written wrongly (no `[x]`, a pile number that doesn't exist) stops the build with a message naming the page.
 
 ## Embedding in an LMS
 

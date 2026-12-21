@@ -3,6 +3,7 @@
      markdown.js         how markdown becomes HTML (tables, links)
      snippets.js         {% figure %}, {% fold %}, {% callout %} and the rest
      practice-blocks.js  {% reflect %}, {% choice %}, {% answer %}, {% sort %}
+     sections.js         {% section %}, and wrapping each section of a lesson
      navigation.js       sidebar, home page cards and Back/Next, from page data
      accessibility.js    heading levels and the "opens in a new tab" note
      paths.js            the URL prefix on GitHub Pages, and Colab links */
@@ -14,6 +15,7 @@ import { md } from "./_config/markdown.js";
 import { PATH_PREFIX } from "./_config/paths.js";
 import snippets from "./_config/snippets.js";
 import practiceBlocks from "./_config/practice-blocks.js";
+import sections from "./_config/sections.js";
 import navigation from "./_config/navigation.js";
 import accessibility from "./_config/accessibility.js";
 
@@ -48,6 +50,7 @@ export default function (eleventyConfig) {
 
   snippets(eleventyConfig);
   practiceBlocks(eleventyConfig);
+  sections(eleventyConfig);
   navigation(eleventyConfig);
   accessibility(eleventyConfig);
 

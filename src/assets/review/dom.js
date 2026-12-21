@@ -9,8 +9,7 @@
 const SKIP = "[data-rv-ui], .sectionbar, .activity-embed, iframe, script, style, button";
 
 /* Block boundaries read as a space even when the DOM has no whitespace
-   between them: shell.js moves elements into sections and leaves the
-   whitespace between them behind. */
+   between them. */
 const BLOCK = "p, li, dt, dd, h1, h2, h3, h4, h5, h6, div, section, details, summary, " +
   "blockquote, pre, figure, figcaption, table, tr, td, th, ul, ol";
 
