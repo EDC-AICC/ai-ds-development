@@ -116,8 +116,10 @@
     sections.forEach(function (s, j) { s.classList.toggle("current", j === i); });
     sideSecs.forEach(function (li, j) {
       li.classList.toggle("active", j === i);
-      /* the same "you are here" for a screen reader as the highlight is for the eye */
-      if (j === i) li.firstChild.setAttribute("aria-current", "true"); else li.firstChild.removeAttribute("aria-current");
+      /* the same "you are here" for a screen reader as the highlight is for
+         the eye. "step", not "true": the part above it is already the
+         "current page", and on an overview both are called "Overview". */
+      if (j === i) li.firstChild.setAttribute("aria-current", "step"); else li.firstChild.removeAttribute("aria-current");
     });
     heading.textContent = sections[i].dataset.title;
     pos.innerHTML = '<span class="vh">Section ' + (i + 1) + " of " + sections.length + "</span>" +
@@ -156,12 +158,14 @@
 
   var side = document.getElementById("sidebar");
   document.addEventListener("keydown", function (e) {
-    /* Left and right belong to whatever has focus when it uses them itself
-       (a text box, a slider, a set of tabs), and to an open dialog. */
+    /* Arrow keys belong to whatever has focus: a text box, a slider, a
+       scrolling table, or a button or link, where a stray press should do
+       nothing rather than leave the section. So they change section only
+       when nothing in particular has focus (the page itself, or the section
+       heading, where focus lands after Continue). */
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-    if (e.target.closest("input,textarea,select,[contenteditable],[role=slider],[role=radio],[role=tab],[role=tablist],dialog")) return;
-    /* a table or code block that takes focus so the arrows can scroll it */
-    if (e.target.closest(".tablescroll,pre,.transcript-body")) return;
+    var t = e.target;
+    if (t !== document.body && t !== document.documentElement && t !== heading && t !== main) return;
     if (document.querySelector("dialog[open]") || side.classList.contains("open")) return;
     if (e.key === "ArrowRight") fwdBtn.click();
     if (e.key === "ArrowLeft") backBtn.click();

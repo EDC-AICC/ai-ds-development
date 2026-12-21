@@ -13,6 +13,16 @@
 
   function each(root, sel, fn) { [].forEach.call(root.querySelectorAll(sel), fn); }
   function say(msg) { if (window.aidsSay) window.aidsSay(msg); }
+  function reveal(el) { if (window.aidsReveal) window.aidsReveal(el); }
+
+  /* "Show the answer" reads "Hide the answer" while the answer is open, so a
+     right answer that opens it by itself does not leave a button that says
+     it will show what is already showing (and then hides it). */
+  each(document, ".pb-reveal > summary", function (sum) {
+    if (sum.textContent.trim() !== "Show the answer") return;
+    var d = sum.parentNode;
+    d.addEventListener("toggle", function () { sum.textContent = d.open ? "Hide the answer" : "Show the answer"; });
+  });
 
   /* "$1,840.00" and "1840" are the same answer; so are "Completed." and "completed". */
   function norm(s) {
@@ -63,7 +73,7 @@
   /* answer: check what was typed */
   each(document, ".pb-answer", function (root) {
     var form = root.querySelector(".pb-form"), input = root.querySelector(".pb-input");
-    var msg = root.querySelector(".pb-msg"), reveal = root.querySelector(".pb-reveal");
+    var msg = root.querySelector(".pb-msg"), answer = root.querySelector(".pb-reveal");
     var accept = [];
     try { accept = JSON.parse(root.dataset.accept || "[]"); } catch (e) { return; }
     form.hidden = false;
@@ -73,27 +83,35 @@
     function check() {
       var typed = input.value;
       if (!norm(typed)) return;
+      var was = msg.hidden ? null : msg.innerHTML;
       msg.hidden = false;
-      /* What was typed is tried as written first, against the answers and
-         then the "If N:" lines, so "15%" finds "If 15%:" before "If 15:".
-         Then the number in it is tried the same way. */
-      var right = false, nudge = null;
-      [same, sameNumber].forEach(function (match) {
-        if (right || nudge) return;
-        right = accept.some(function (a) { return match(a, typed); });
-        if (right) return;
-        each(root, "[data-when]", function (n) { if (!nudge && match(n.dataset.when, typed)) nudge = n; });
-      });
-      if (right) {
-        msg.className = "pb-msg good";
-        msg.textContent = "Correct.";
-        reveal.open = true;
-        return;
+      fill();
+      /* The same answer checked twice gives the same message, and a status
+         region whose text does not change is not spoken again: say it. */
+      if (msg.innerHTML === was) say(msg.textContent);
+      function fill() {
+        /* What was typed is tried as written first, against the answers and
+           then the "If N:" lines, so "15%" finds "If 15%:" before "If 15:".
+           Then the number in it is tried the same way. */
+        var right = false, nudge = null;
+        [same, sameNumber].forEach(function (match) {
+          if (right || nudge) return;
+          right = accept.some(function (a) { return match(a, typed); });
+          if (right) return;
+          each(root, "[data-when]", function (n) { if (!nudge && match(n.dataset.when, typed)) nudge = n; });
+        });
+        if (right) {
+          msg.className = "pb-msg good";
+          msg.textContent = "Correct.";
+          if (answer.open) reveal(msg); else answer.open = true; /* opening it scrolls it into view */
+          return;
+        }
+        nudge = nudge || root.querySelector("[data-hint]");
+        msg.className = "pb-msg warn";
+        if (nudge) msg.innerHTML = nudge.innerHTML;
+        else msg.textContent = "Check your work and try again.";
+        reveal(msg);
       }
-      nudge = nudge || root.querySelector("[data-hint]");
-      msg.className = "pb-msg warn";
-      if (nudge) msg.innerHTML = nudge.innerHTML;
-      else msg.textContent = "Check your work and try again.";
     }
   });
 
@@ -119,12 +137,14 @@
         each(btns, "button", function (x) {
           x.setAttribute("aria-disabled", "true");
           x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          /* the pick keeps its Tab stop (focus is on it); the others are spent */
+          if (x !== b) x.setAttribute("tabindex", "-1");
         });
         item.classList.add(ok ? "right" : "miss");
-        var reveal = item.querySelector(".pb-reveal");
-        reveal.open = true;
+        var rv = item.querySelector(".pb-reveal");
+        rv.open = true;
         /* Right or wrong shows as a color on the pile name; say it too. */
-        var why = reveal.querySelector(".pb-why");
+        var why = rv.querySelector(".pb-why");
         var spoken = (ok ? "Correct. " : "Not quite. ") + (why ? why.textContent.trim() : "");
         if (done === total) {
           msg.hidden = false;
@@ -132,6 +152,7 @@
           msg.textContent = "You matched " + right + " of " + total + ".";
           /* one announcement: the pick, then the count */
           spoken += " " + msg.textContent;
+          setTimeout(function () { reveal(msg); }, 0);
         }
         say(spoken);
       });

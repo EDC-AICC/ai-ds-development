@@ -21,6 +21,7 @@ The dataset is every animal that came into the City of Austin's animal shelter i
 {% assignment "Shelter Intake Analysis" %}
 Work through all five stages with an AI writing the code from your prompts, and hand in one piece of work for each stage:
 
+{% tablename "Shelter Intake Analysis" %}
 | Stage | What to Hand In |
 |---|---|
 | **Understand** | A one-page brief: the question, the audience and the decision, what the data can and cannot answer, and the questions you would still ask the manager. Where the request is unclear, state the assumption you made. |
@@ -28,6 +29,7 @@ Work through all five stages with an AI writing the code from your prompts, and 
 | **Prepare** | A decision log: every change you made, how many rows it affected, why you made it, and how you checked it. |
 | **Analyze** | At least three findings, each with the code that produced it, one check that confirms it, and a note on who might be missing from it. |
 | **Share** | A short summary and one or two charts for the manager, with the data's limits stated plainly and the results of a bias check reported as observations. |
+{% endtablename %}
 
 {% notebook "Notebook 5 · Module Deliverable", "m3-build.ipynb" %}
 Opens in Colab and loads the shelter file. Everything after the setup cell is yours.
@@ -35,6 +37,7 @@ Opens in Colab and loads the shelter file. Everything after the setup cell is yo
 
 You will also submit a short **AI Use Record**:
 
+{% tablename "AI Use Record" %}
 | Reflection Element | Your Notes |
 |---|---|
 | **Purpose for using AI** | What did you ask AI to help with at each stage? |
@@ -42,6 +45,7 @@ You will also submit a short **AI Use Record**:
 | **Most valuable contribution** | What did AI do that saved you the most time or caught something you missed? |
 | **Most important correction** | Where was AI's output wrong, incomplete, or based on an assumption that did not fit this data? How did you find out? |
 | **Human decision** | What is one decision you made that AI could not have made for you, and what evidence supported it? |
+{% endtablename %}
 {% endassignment %}
 
 {% callout "checkpoint", "Before You Submit" %}

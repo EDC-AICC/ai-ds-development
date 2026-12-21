@@ -20,6 +20,9 @@ body.shell main{flex:1; padding:2.4rem 0 1rem}
 .crumbs{display:flex; align-items:center; gap:.45rem; min-width:0; flex:1; flex-wrap:nowrap; overflow:hidden;
   font-size:.82rem; color:var(--slate); white-space:nowrap}
 .crumbs a{color:var(--slate); text-decoration:none}
+/* .crumbs hides its overflow (a long title ends in "…"), which would cut
+   off a ring drawn outside the link; draw it inside instead. */
+.crumbs a:focus-visible{outline-offset:-2px}
 .crumbs a:hover{color:var(--accent)}
 /* The "›" between crumbs is decoration, drawn by CSS so it is not text on
    the page (it is deliberately faint, and a contrast checker would fail it). */

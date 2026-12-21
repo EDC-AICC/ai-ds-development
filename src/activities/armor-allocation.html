@@ -229,6 +229,8 @@
         el.setAttribute("aria-pressed", on ? "true" : "false");
         if(flown || (!on && armored.length>=2)) el.setAttribute("aria-disabled","true");
         else el.removeAttribute("aria-disabled");
+        /* once the wave has flown the zones are done: no Tab stops left on them */
+        el.setAttribute("tabindex", flown ? "-1" : "0");
       }
     }));
   }
@@ -264,6 +266,8 @@
     syncZones();
     $("a5-fly").disabled = true;
     res.focus({preventScroll:true});
+    /* the result can open below the bottom of the window; bring it up */
+    res.scrollIntoView({block:"nearest"});
     $("a5-status").innerHTML = "<strong>Wave complete.</strong> Dark dots are hits on the planes that never returned. That's the data you didn't have.";
   }
 

@@ -132,6 +132,7 @@ Those actions might improve the **on-time percentage** while making the service 
 
 ### Consider the Stakeholders
 
+{% tablename "Consider the Stakeholders" %}
 | Stakeholder | Primary Goal | Possible Risk |
 |---|---|---|
 | **Operations director** | Reliable service within budget | Overall averages may hide problems on particular routes. |
@@ -141,16 +142,17 @@ Those actions might improve the **on-time percentage** while making the service 
 | **Accessibility advocates** | Reliable, accessible service | A stop with few riders may still be essential to people who need it. |
 | **Data and IT teams** | Stable definitions, good data coverage, and reliable systems | Missing data may affect some routes or equipment more than others. |
 | **City or regulator** | Equitable and accountable public service | Budget goals may outweigh access needs. |
+{% endtablename %}
 
 ### Stakeholder, User, Goal, and Success Criterion Activity
 
 Click on each item below and follow the instructions to complete the activity.
 
 {% accordion %}
-{% fold "Step 1" %}
+{% fold "Step 1", "of the Stakeholder, User, Goal, and Success Criterion Activity" %}
 Review the stakeholder table above. Notice how the goal and risk change depending on whose perspective you consider.
 {% endfold %}
-{% fold "Step 2" %}
+{% fold "Step 2", "of the Stakeholder, User, Goal, and Success Criterion Activity" %}
 Ask AI to identify:
 
 - stakeholders that may be missing;

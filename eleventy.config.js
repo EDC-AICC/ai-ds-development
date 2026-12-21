@@ -311,6 +311,19 @@ ${pre}</details>`;
     return oneBlock(`<div class="smalltable">${html}</div>`);
   });
 
+  /* {% tablename "Name" %} a markdown table {% endtablename %}
+     A table with no visible title still needs a name for a screen reader,
+     which announces it on entering the table ("Data Practitioner Review
+     Protocol, table, 5 rows"). The name becomes a <caption> that only a
+     screen reader sees. Use the heading the table already sits under, so
+     nothing new is written. A table with a visible title uses smalltable. */
+  eleventyConfig.addPairedShortcode("tablename", function (content, name) {
+    let html = md.render(String(content || "").trim());
+    if (!html.includes("<table>")) throw new Error(`{% tablename %} in ${this.page.inputPath} needs a markdown table inside it.`);
+    if (!name) throw new Error(`{% tablename %} in ${this.page.inputPath} needs a name: {% tablename "Name" %}.`);
+    return oneBlock(html.replace("<table>", `<table><caption class="vh">${inline(name)}</caption>`));
+  });
+
   /* {% reflect "Question" %}sample answer{% endreflect %}
      A question to stop and answer. The box saves nothing. */
   eleventyConfig.addPairedShortcode("reflect", function (content, question) {
@@ -339,8 +352,13 @@ ${reveal}</div>`);
     const html = opts.map((o) =>
       `<details class="pb-opt"${o.mark === "x" ? " data-right" : ""}><summary><span>${inline(o.text)}</span></summary><div class="pb-why">${block(o.why || (o.mark === "x" ? "Correct." : "Look again."))}</div></details>`
     ).join("\n");
-    return oneBlock(`<div class="pb pb-choice"><p class="pb-label">Quick check</p><div class="pb-q">${block(question)}</div>
+    /* The options sit in a group named by the question, so a screen reader
+       moving through them hears which question they answer. */
+    const id = qid();
+    return oneBlock(`<div class="pb pb-choice"><p class="pb-label">Quick check</p><div class="pb-q" id="${id}">${block(question)}</div>
+<div class="pb-opts" role="group" aria-labelledby="${id}">
 ${html}
+</div>
 </div>`);
   });
 
@@ -419,8 +437,12 @@ ${html}
 
   /* Click-to-open blocks. {% fold "Title" %}…{% endfold %} is one item; wrap
      several in {% accordion %}…{% endaccordion %} to number them. */
-  eleventyConfig.addPairedShortcode("fold", function (content, title) {
-    return `<details class="fold"><summary>${inline(title)}</summary><div class="fold-body">\n${block(content)}\n</div></details>`;
+  /* An optional third argument is said to a screen reader only, after the
+     title, for a fold whose title means little on its own ("Step 1"):
+     {% fold "Step 1", "of the stakeholder activity" %}. */
+  eleventyConfig.addPairedShortcode("fold", function (content, title, context = "") {
+    const more = context ? `<span class="vh"> ${inline(context)}</span>` : "";
+    return `<details class="fold"><summary>${inline(title)}${more}</summary><div class="fold-body">\n${block(content)}\n</div></details>`;
   });
   eleventyConfig.addPairedShortcode("accordion", function (content) {
     return `<div class="accordion">\n${content}\n</div>`;

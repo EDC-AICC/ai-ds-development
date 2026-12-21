@@ -22,6 +22,7 @@ A regional parcel-delivery company has experienced a decline in on-time delivery
 
 ### What You Know So Far
 
+{% tablename "What You Know So Far" %}
 | Area | Available Information |
 |---|---|
 | **Package and scan events** | Package ID, service level, promised delivery window, facility scans, timestamps |
@@ -29,6 +30,7 @@ A regional parcel-delivery company has experienced a decline in on-time delivery
 | **Location and outside conditions** | Available GPS information, traffic estimates, weather |
 | **Workforce and shifts** | Shift schedules and staffing levels; the project may not rank individual drivers |
 | **Customer service information** | Delivery instructions, complaints, addresses, and location details are sensitive information |
+{% endtablename %}
 
 ### Known Constraints and Open Questions
 
@@ -69,12 +71,14 @@ Then complete the remaining sections of the [Problem Framing Canvas](#appendix-a
 
 When you review your own or someone else's problem framing, use four steps:
 
+{% tablename "Data Practitioner Review Protocol" %}
 | Step | Ask Yourself |
 |---|---|
 | **Clarify** | What statement, term, measure, or stakeholder role is still unclear? |
 | **Value** | What part of the framing is especially useful or well supported? |
 | **Concern** | What important context, assumption, risk, or tradeoff is missing? |
 | **Suggest** | What specific revision or validation step would make the framing stronger? |
+{% endtablename %}
 
 {% section "AI Prompt Sequence", "ai-prompt-sequence" %}
 
@@ -205,6 +209,7 @@ What is one important assumption you would verify before beginning the data anal
 
 **Use concise notes. Mark unknown information clearly. Do not invent information just to make the canvas look complete.**
 
+{% tablename "Problem Framing Canvas" %}
 | Framing Element | Questions to Guide Your Thinking |
 |---|---|
 | **1. Organizational concern** | What is happening? Why does it matter now? |
@@ -219,6 +224,7 @@ What is one important assumption you would verify before beginning the data anal
 | **10. Constraints and risks** | What organizational, user, data, technical, ethical, policy, timing, budget, or capacity limits need to be considered? |
 | **11. Assumptions and verification** | What are you assuming? How will you check the assumptions that could have the greatest impact? |
 | **12. AI and human roles** | Where can AI assist? What must people decide, verify, approve, monitor, or own? |
+{% endtablename %}
 
 {% section "Appendix B: AI Question and Recommendation Audit", "appendix-b-ai-question-and-recommendation-audit" %}
 
@@ -233,14 +239,17 @@ Possible categories include:
 - **Inappropriate or Unsafe**
 - **Needs Stakeholder Verification**
 
+{% tablename "AI Question and Recommendation Audit" %}
 | AI Question or Recommendation | Category | Why Did You Make This Judgment? | Action: Accept / Revise / Reject / Verify |
 |---|---|---|---|
 | | | | |
 | | | | |
 | | | | |
+{% endtablename %}
 
 ### AI Use Record
 
+{% tablename "AI Use Record" %}
 | Reflection Element | Your Notes |
 |---|---|
 | **Purpose for using AI** | What thinking task did you ask AI to help with? |
@@ -248,6 +257,7 @@ Possible categories include:
 | **Most valuable contribution** | What did AI identify that you had not considered? |
 | **Most important limitation** | Where was AI too general, incorrect, incomplete, biased, or based on an invented assumption? |
 | **Human decision** | What did you decide, and what evidence or stakeholder input supported your decision? |
+{% endtablename %}
 
 {% section "Coming Next: Module 3", "coming-next-module-3" %}
 

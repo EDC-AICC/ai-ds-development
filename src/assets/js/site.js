@@ -46,12 +46,16 @@
   }
 
   /* One polite live region for the whole page: say("Copied") is spoken by a
-     screen reader and shows nothing. It sits outside the lesson text. */
-  var live;
+     screen reader and shows nothing. It sits outside the lesson text. The
+     message is wiped once it has been spoken, or a reader going down the
+     page later meets an old "Correct" at the bottom of a new section. */
+  var live, liveClear;
   function say(msg) {
     if (!live) return;
     live.textContent = "";
+    clearTimeout(liveClear);
     setTimeout(function () { live.textContent = msg; }, 50);
+    liveClear = setTimeout(function () { live.textContent = ""; }, 7000);
   }
   function initLive() {
     live = document.createElement("div");
@@ -60,6 +64,29 @@
     live.setAttribute("data-live", "");
     document.body.appendChild(live);
     window.aidsSay = say; /* blocks.js announces sort results through it */
+  }
+
+  /* Something that opens or appears below the bottom of the window (a fold's
+     contents, the feedback after Check) is scrolled up into view, but never
+     so far that what was pressed goes off the top: a keyboard user would
+     otherwise not know anything happened. */
+  var TOP = 72; /* clear of the sticky top bar */
+  function reveal(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    var r = el.getBoundingClientRect(), h = window.innerHeight;
+    if (!r.height || r.bottom <= h) return;
+    var by = Math.min(r.bottom - h + 16, r.top - TOP);
+    if (by > 0) window.scrollBy({ top: by, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  function initReveal() {
+    window.aidsReveal = reveal;
+    /* Only folds opened after the page has loaded, never those that start open. */
+    var ready = false;
+    window.addEventListener("load", function () { setTimeout(function () { ready = true; }, 300); });
+    document.addEventListener("toggle", function (e) {
+      var d = e.target;
+      if (ready && d.open && d.tagName === "DETAILS") reveal(d);
+    }, true);
   }
 
   /* A table, code block or transcript wider or taller than its box scrolls
@@ -140,7 +167,7 @@
       if (!btn) return;
       var f = btn.closest(".activity-embed").querySelector("iframe");
       var go = f.requestFullscreen || f.webkitRequestFullscreen;
-      if (go) go.call(f);
+      if (go) { go.call(f); say("Full screen. Press Escape to leave."); }
     });
   }
 
@@ -253,7 +280,7 @@
     document.body.appendChild(s);
   }
 
-  function init() { initLive(); initSkip(); initScrollables(); initTheme(); initActivityHeights(); initFullscreen(); initLightbox(); initVimeoCaptions(); initCopyButtons(); initReview(); }
+  function init() { initLive(); initReveal(); initSkip(); initScrollables(); initTheme(); initActivityHeights(); initFullscreen(); initLightbox(); initVimeoCaptions(); initCopyButtons(); initReview(); }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

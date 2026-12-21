@@ -435,8 +435,9 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 
 /* {% figure %}: images sit on white so they read the same in dark mode */
 figure.figure{margin:1.6rem 0; position:relative}
-/* "Enlarge image", for the keyboard: sits on the figure's corner while focused */
-.figure-zoom.skip:focus{position:absolute; left:.8rem; top:.8rem}
+/* "Enlarge image", for the keyboard: shows under the picture while focused,
+   so it covers none of it */
+.figure-zoom.skip:focus{position:static; display:inline-block; margin-top:.5rem}
 figure.figure img{display:block; max-width:100%; height:auto; border-radius:8px; background:#fff; padding:.4rem; cursor:zoom-in}
 figure.figure.logos img{cursor:default}
 figure.figure figcaption{font-size:.85rem; color:var(--slate); margin-top:.5rem}
