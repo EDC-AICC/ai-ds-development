@@ -119,12 +119,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="0"]:foc
 main:focus, h1:focus{outline:none}
 
 /* Text for screen readers only. */
-.vh{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+.vh, .skip{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
   clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
-/* A control that is out of sight until the keyboard reaches it: the skip
-   link, the phone menu's Close button, a figure's Enlarge button. */
-.skip{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
-  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+.vh{position:absolute !important}
+/* .skip is the same, for a control that is out of sight until the keyboard
+   reaches it and then shows: the skip link, the phone menu's Close button,
+   a figure's Enlarge button. */
 .embed .skip{display:none}   /* an LMS embed has no navigation to skip */
 .skip:focus{
   position:fixed; left:.6rem; top:.6rem; z-index:100; width:auto; height:auto; margin:0;
@@ -133,19 +133,44 @@ main:focus, h1:focus{outline:none}
   background:var(--card); color:var(--accent); border:2px solid var(--accent); border-radius:8px; padding:.5rem .9rem;
 }
 
+/* ---------- shared pieces ----------
+   Looks that several blocks have in common, written once. Each block's own
+   rule further down adds only what is particular to it. */
+
+/* The small uppercase label that names a box: "Quick check", "Tip", … */
+.masthead .kicker, .check .check-label, .pb-label, .callout-title, .tip .tip-label{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+}
+/* A raised card: home page cards, assignments, notebooks. */
+.lcard, .cms, .notebook, .whoblock{
+  background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 1px 3px var(--shadow);
+}
+/* A click-to-open box. */
+details.q, details.fold, details.transcript, details.excode{
+  border:1px solid var(--line); border-radius:8px; background:var(--card);
+}
+/* These draw their own open/closed mark, so the browser's triangle goes. */
+details.q > summary::-webkit-details-marker, .pb-opt > summary::-webkit-details-marker,
+details.fold > summary::-webkit-details-marker, details.optional > summary::-webkit-details-marker{display:none}
+/* A small quiet button: Fullscreen, Copy, Download. */
+.activity-fullscreen-btn, .transcript-btn{
+  font-family:var(--sans); font-size:.82rem; font-weight:600;
+  border:1px solid var(--line); color:var(--slate); background:var(--card);
+  border-radius:6px; padding:.3rem .7rem; cursor:pointer;
+}
+.activity-fullscreen-btn:hover, .transcript-btn:hover{border-color:var(--accent); color:var(--accent)}
+
 /* ---------- home page: masthead, module cards, footer, theme toggle ---------- */
 header.masthead{border-bottom:1px solid var(--line); padding:3.5rem 0 2.5rem; background:var(--card)}
 .masthead .back-link{display:inline-flex; align-items:center; gap:.5rem; margin:0 0 1.75rem; padding:.65rem 1.2rem; border-radius:999px; background:var(--accent); color:var(--paper); font-weight:600; font-size:1.05rem; text-decoration:none}
 .masthead .back-link:hover{filter:brightness(1.08)}
-.masthead .kicker{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 .9rem}
+.masthead .kicker{color:var(--accent); margin:0 0 .9rem}
 .masthead h1{font-family:var(--serif); font-size:2.4rem; line-height:1.15; margin:0 0 1rem; text-wrap:balance; font-weight:600}
 .masthead p{color:var(--slate); max-width:36rem; margin:0}
 
 .cards{display:grid; gap:.9rem; margin:1.4rem 0 2rem}
 .lcard{
-  display:block; text-decoration:none; color:inherit;
-  background:var(--card); border:1px solid var(--line); border-radius:10px;
-  padding:1rem 1.15rem; box-shadow:0 1px 3px var(--shadow);
+  display:block; text-decoration:none; color:inherit; padding:1rem 1.15rem;
   transition:border-color .18s, transform .18s;
 }
 .lcard:hover{border-color:var(--accent); transform:translateY(-2px)}
@@ -199,13 +224,7 @@ a.activity-title{
   color:var(--ink); font-weight:600; text-decoration:none;
 }
 a.activity-title:hover{color:var(--accent); text-decoration:underline}
-.activity-fullscreen-btn{
-  font-family:var(--sans); font-size:.82rem; font-weight:600;
-  border:1px solid var(--line); color:var(--slate); background:var(--card);
-  border-radius:6px; padding:.3rem .7rem; cursor:pointer;
-  display:flex; align-items:center; gap:.35rem; flex:none;
-}
-.activity-fullscreen-btn:hover{border-color:var(--accent); color:var(--accent)}
+.activity-fullscreen-btn{display:flex; align-items:center; gap:.35rem; flex:none}
 .activity-embed iframe{width:100%; border:none; display:block; background:transparent}
 
 /* {% video %}: a Vimeo player held at 16:9 */
@@ -213,31 +232,23 @@ figure.video{margin:1.5rem 0 1.5rem}
 .video-frame{position:relative; aspect-ratio:16/9; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#000; box-shadow:0 1px 3px var(--shadow)}
 .video-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:none}
 figure.video + details.transcript{margin-top:-.75rem}
-details.transcript{border:1px solid var(--line); border-radius:8px; background:var(--card); margin:0 0 1.5rem}
-details.transcript summary{cursor:pointer; padding:.6rem 1rem; font-weight:600; font-size:.95rem}
-.transcript-actions{display:flex; flex-wrap:wrap; gap:.5rem; padding:.2rem 1rem .8rem}
-.transcript-btn{
-  font-family:var(--sans); font-size:.82rem; font-weight:600; text-decoration:none;
-  border:1px solid var(--line); color:var(--slate); background:var(--card);
-  border-radius:6px; padding:.3rem .7rem; cursor:pointer;
-}
-.transcript-btn:hover{border-color:var(--accent); color:var(--accent)}
+details.transcript{margin:0 0 1.5rem}
+details.transcript summary, details.excode summary{cursor:pointer; padding:.6rem 1rem; font-weight:600; font-size:.95rem}
+.transcript-actions, .excode-actions{display:flex; flex-wrap:wrap; gap:.5rem; padding:.2rem 1rem .8rem}
+.transcript-btn{text-decoration:none}
 .transcript-body{padding:.9rem 1rem .3rem; border-top:1px dashed var(--line); font-size:.95rem; max-height:28rem; overflow-y:auto}
 
 /* {% examplecode %}: a complete code file, closed until opened */
-details.excode{border:1px solid var(--line); border-radius:8px; background:var(--card); margin:1rem 0 1.5rem}
-details.excode summary{cursor:pointer; padding:.6rem 1rem; font-weight:600; font-size:.95rem}
+details.excode{margin:1rem 0 1.5rem}
 .excode-lang{font-family:var(--mono); font-size:.78rem; font-weight:500; color:var(--slate); margin-left:.4rem}
-.excode-actions{display:flex; flex-wrap:wrap; gap:.5rem; padding:.2rem 1rem .8rem}
 details.excode pre{margin:0 1rem 1rem; max-height:32rem}
 
 /* {% check %} / {% q %}: think first, then reveal */
 .check{margin:2rem 0 2.5rem}
-.check .check-label{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); margin:0 0 .8rem}
+.check .check-label{color:var(--slate); margin:0 0 .8rem}
 .think-hint{font-size:.85rem; color:var(--slate); font-style:italic; margin:.2rem 0 1rem}
-details.q{border:1px solid var(--line); border-radius:8px; background:var(--card); margin:0 0 .7rem; padding:0}
+details.q{margin:0 0 .7rem; padding:0}
 details.q > summary{cursor:pointer; padding:.85rem 1rem; font-weight:600; list-style:none; display:flex; gap:.6rem; align-items:baseline}
-details.q > summary::-webkit-details-marker{display:none}
 details.q > summary::before{content:"?"; content:"?" / ""; font-family:var(--mono); color:var(--accent); flex:none}
 details.q[open] > summary::before{content:"→"; content:"→" / ""}
 details.q .answer{padding:0 1rem 1rem; color:var(--ink); font-size:.95rem; border-top:1px dashed var(--line)}
@@ -248,7 +259,7 @@ details.q .answer p:first-child{margin-top:.9rem}
    practice.js has not run. */
 .pb{border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; background:var(--card); padding:1rem 1.1rem 1.1rem; margin:1.6rem 0}
 .pb [hidden]{display:none !important}
-.pb-label{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 .5rem}
+.pb-label{color:var(--accent); margin:0 0 .5rem}
 .pb-q{font-weight:600}
 .pb-q > :first-child{margin-top:0}
 .pb-q > :last-child{margin-bottom:.8rem}
@@ -274,7 +285,6 @@ details.q .answer p:first-child{margin-top:.9rem}
 .pb-opt{border:1px solid var(--line); border-radius:6px; margin:0 0 .5rem; background:var(--paper)}
 .pb-opt:last-child{margin-bottom:0}
 .pb-opt > summary{cursor:pointer; list-style:none; padding:.6rem .8rem; display:flex; gap:.65rem; align-items:baseline}
-.pb-opt > summary::-webkit-details-marker{display:none}
 .pb-opt > summary::before{content:""; flex:none; width:.85rem; height:.85rem; border:2px solid var(--slate); border-radius:50%; transform:translateY(.12rem)}
 .pb-opt > summary > span{flex:1; min-width:0}
 .pb-opt[open]{border-color:var(--warn); background:var(--warn-soft)}
@@ -299,13 +309,15 @@ details.q .answer p:first-child{margin-top:.9rem}
 .pb-item.miss .pb-why strong:first-child{color:var(--warn)}
 
 /* {% fold %} / {% accordion %} / {% optional %}: click-to-open blocks */
-details.fold{border:1px solid var(--line); border-radius:8px; background:var(--card); margin:0 0 .6rem}
+details.fold{margin:0 0 .6rem}
 details.fold > summary{cursor:pointer; padding:.8rem 1rem; font-weight:600; list-style:none; display:flex; gap:.7rem; align-items:baseline}
-details.fold > summary::-webkit-details-marker{display:none}
 details.fold > summary::before{content:"+"; content:"+" / ""; font-family:var(--mono); color:var(--accent); flex:none; width:1.1rem}
 details.fold[open] > summary::before{content:"−"; content:"−" / ""}
-details.fold > summary::after{content:"Show"; content:"Show" / ""; margin-left:auto; flex:none; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
-details.fold[open] > summary::after{content:"Hide"; content:"Hide" / ""}
+/* "Show" / "Hide" at the right of a fold or an optional block. The second
+   content line gives it no spoken text; the summary already says its state. */
+details.fold > summary::after, details.optional > summary::after{content:"Show"; content:"Show" / ""; margin-left:auto; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+details.fold[open] > summary::after, details.optional[open] > summary::after{content:"Hide"; content:"Hide" / ""}
+details.fold > summary::after{flex:none}
 details.fold .fold-body{padding:0 1rem 1rem; border-top:1px dashed var(--line)}
 details.fold .fold-body > :first-child{margin-top:.9rem}
 details.fold .fold-body > :last-child{margin-bottom:0}
@@ -320,9 +332,6 @@ details.fold .fold-body > :last-child{margin-bottom:0}
 
 details.optional{border:1px dashed var(--line); border-radius:10px; margin:1.6rem 0; background:var(--chrome)}
 details.optional > summary{cursor:pointer; padding:.85rem 1.1rem; font-weight:600; list-style:none; display:flex; gap:.7rem; align-items:center}
-details.optional > summary::-webkit-details-marker{display:none}
-details.optional > summary::after{content:"Show"; content:"Show" / ""; margin-left:auto; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
-details.optional[open] > summary::after{content:"Hide"; content:"Hide" / ""}
 details.optional .optional-body{padding:.2rem 1.1rem 1.1rem; background:var(--paper); border-top:1px dashed var(--line); border-radius:0 0 10px 10px}
 details.optional .optional-body > :first-child{margin-top:1rem}
 details.optional .optional-body > :last-child{margin-bottom:0}
@@ -332,7 +341,7 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 .callout{border-left:3px solid var(--accent); padding-left:1rem; margin:1.6rem 0}
 .callout > :last-child{margin-bottom:0}
 .callout.warn{border-left-color:var(--warn)}
-.callout-title{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 .6rem}
+.callout-title{color:var(--accent); margin:0 0 .6rem}
 .callout.highlight{
   border:1px solid var(--accent); border-left-width:3px; background:var(--accent-soft);
   border-radius:0 8px 8px 0; padding:1rem 1.2rem; font-size:1.05rem; font-weight:600;
@@ -351,7 +360,7 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 .learnmore .lm-desc{color:var(--slate); font-size:.9rem}
 
 /* {% assignment %} / {% discussion %}: set up in the course management system */
-.cms{border:1px solid var(--line); border-radius:10px; background:var(--card); padding:1rem 1.2rem 1.1rem; margin:1.6rem 0; box-shadow:0 1px 3px var(--shadow)}
+.cms{padding:1rem 1.2rem 1.1rem; margin:1.6rem 0}
 .cms .cms-label{
   display:inline-block; font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
   font-weight:600; padding:.14rem .5rem; border-radius:4px; margin:0 0 .7rem;
@@ -362,7 +371,7 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 
 /* {% tip %} */
 .tip{border-left:3px solid var(--warn); background:var(--warn-soft); border-radius:0 8px 8px 0; padding:.75rem 1rem .8rem; margin:1.4rem 0; font-size:.95rem}
-.tip .tip-label{display:flex; align-items:center; gap:.45rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--warn); margin:0 0 .35rem}
+.tip .tip-label{display:flex; align-items:center; gap:.45rem; color:var(--warn); margin:0 0 .35rem}
 /* A lightbulb drawn as a mask, so it takes the label's color in both themes
    and scales with the text. An emoji would render as a fixed-color bitmap. */
 .tip .tip-label::before{
@@ -380,7 +389,7 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 .cms > :last-child{margin-bottom:0}
 
 /* {% notebook %}: Colab handoff */
-.notebook{background:var(--card); border:1px solid var(--line); border-radius:10px; margin:2rem 0; padding:1.1rem 1.2rem; box-shadow:0 1px 3px var(--shadow)}
+.notebook{margin:2rem 0; padding:1.1rem 1.2rem}
 .notebook h4,.notebook .hl-4{margin:0 0 .6rem}
 .notebook p,.notebook li{font-size:.95rem}
 .notebook > :last-child{margin-bottom:0}
@@ -425,7 +434,7 @@ dialog.lightbox img{display:block; max-width:96vw; max-height:92vh; width:auto; 
 .token.punctuation,.token.operator{color:var(--code-punct)}
 
 /* ---------- teaching-model page ---------- */
-.whoblock{background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:2rem 0; box-shadow:0 1px 3px var(--shadow)}
+.whoblock{overflow:hidden; margin:2rem 0}
 .whohead{padding:.55rem .9rem; background:var(--chrome); border-bottom:1px solid var(--line);
   font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--slate)}
 .whohead b{color:var(--ink); font-weight:600}
