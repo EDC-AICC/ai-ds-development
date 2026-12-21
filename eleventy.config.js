@@ -232,25 +232,6 @@ ${pre}</details>`;
     return `<div class="sectionbar" data-sec="${id}"><h2 class="sectiontitle">${inline(title)}</h2></div>`;
   });
 
-  eleventyConfig.addPairedShortcode("todo", function (content, label = "To write") {
-    return `<div class="todo"><p class="todolabel">${inline(label)}</p>\n${block(content)}\n</div>`;
-  });
-
-  eleventyConfig.addShortcode("slot", function (kind, note = "", height = "220px") {
-    const kinds = {
-      activity: { label: "Activity", icon: "▦" },
-      video:    { label: "Video",    icon: "▶" },
-      notebook: { label: "Notebook", icon: "⌘" },
-      figure:   { label: "Figure",   icon: "◫" },
-      lesson:   { label: "Lesson",   icon: "▤" },
-    };
-    const k = kinds[kind] || kinds.activity;
-    return `<div class="slot" style="min-height:${attr(height)}">
-  <div class="slothead"><span class="sloticon" aria-hidden="true">${k.icon}</span><span class="slotlabel">${k.label}</span></div>
-  <div class="slotbody">${note ? inline(note) : "Not built yet."}</div>
-</div>`;
-  });
-
   eleventyConfig.addPairedShortcode("check", function (content, hint) {
     const h = hint
       ? `<p class="think-hint">${inline(hint)}</p>`
@@ -485,17 +466,6 @@ ${html}
        more, so it is announced only when it has a caption to be named by. */
     return `<figure class="figure"${cap ? "" : ' role="none"'}><img src="${src}" alt="${attr(alt)}" loading="lazy">${cap}</figure>`;
   });
-
-  /* Lesson summary boxes, one per recurring beat of the theory segments:
-     {% concept %}…{% endconcept %}, {% aihelps %}, {% aiprompt %}, {% aieval %}. */
-  const lessonBox = (kind, label) =>
-    function (content) {
-      return `<div class="lbox lbox-${kind}"><p><strong class="lbox-label">${label}:</strong> ${inline(content)}</p></div>`;
-    };
-  eleventyConfig.addPairedShortcode("concept", lessonBox("concept", "Concept"));
-  eleventyConfig.addPairedShortcode("aihelps", lessonBox("helps", "How AI Helps"));
-  eleventyConfig.addPairedShortcode("aiprompt", lessonBox("prompt", "Example AI Prompt"));
-  eleventyConfig.addPairedShortcode("aieval", lessonBox("eval", "Evaluating AI Output"));
 
   eleventyConfig.addPairedShortcode("notebook", function (content, title, notebook = "") {
     const link = notebook

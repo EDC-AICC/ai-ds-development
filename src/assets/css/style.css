@@ -29,12 +29,6 @@
   --chrome:light-dark(#f0f3f6,#1f262d);
   --shadow:light-dark(rgba(28,39,51,.06),rgba(0,0,0,.4));
 
-  /* lesson summary boxes (colors follow the theory document's palette) */
-  --lb-concept:light-dark(#00695c,#6cc7b5); --lb-concept-soft:light-dark(#e4f1ee,#12302b);
-  --lb-helps:light-dark(#1b5e20,#8fce8f);   --lb-helps-soft:light-dark(#e9f3e9,#182b1b);
-  --lb-prompt:light-dark(#5d4037,#cbab99);  --lb-prompt-soft:light-dark(#f3ede9,#2a221d);
-  --lb-eval:light-dark(#8b0000,#e08d83);    --lb-eval-soft:light-dark(#f9e9e7,#331b18);
-
   /* code highlighting (Prism token classes) */
   --code-comment:light-dark(#5f6c79,#8b98a5);
   --code-keyword:light-dark(#7c3aed,#c4a7ff);
@@ -237,28 +231,6 @@ details.excode summary{cursor:pointer; padding:.6rem 1rem; font-weight:600; font
 .excode-actions{display:flex; flex-wrap:wrap; gap:.5rem; padding:.2rem 1rem .8rem}
 details.excode pre{margin:0 1rem 1rem; max-height:32rem}
 
-/* {% slot %}: placeholder for something not built yet */
-.slot{
-  background:var(--card); border:1px solid var(--line); border-radius:10px;
-  margin:2rem auto; overflow:hidden; box-shadow:0 1px 3px var(--shadow);
-  display:flex; flex-direction:column;
-}
-.slothead{display:flex; align-items:center; gap:.5rem; background:var(--chrome); border-bottom:1px solid var(--line); padding:.55rem .9rem}
-.sloticon{color:var(--slate); font-size:.85rem; line-height:1}
-.slotlabel{font-family:var(--mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--slate); font-weight:600}
-.slotbody{
-  flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
-  padding:1.6rem 1.2rem; color:var(--slate); font-size:.92rem; max-width:34rem; margin:0 auto;
-}
-
-/* {% todo %}: author note */
-.todo{margin:0 0 1.4rem}
-.todolabel{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); margin:0 0 .5rem}
-.todo p,.todo li{color:var(--slate); font-size:.92rem}
-.todo ul,.todo ol{margin:0 0 .6rem}
-.todo > :last-child{margin-bottom:0}
-.todo strong{color:var(--ink)}
-
 /* {% check %} / {% q %}: think first, then reveal */
 .check{margin:2rem 0 2.5rem}
 .check .check-label{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); margin:0 0 .8rem}
@@ -372,19 +344,6 @@ details.optional .optional-body > :last-child{margin-bottom:0}
 .callout.takeaways{border-left-color:var(--good)}
 .callout.takeaways .callout-title{color:var(--good)}
 .callout.checkpoint ul,.callout.checkpoint ol{margin-bottom:0}
-
-/* {% concept %} {% aihelps %} {% aiprompt %} {% aieval %}: lesson summary boxes */
-.lbox{border-left:3px solid; border-radius:0 8px 8px 0; padding:.85rem 1.05rem; margin:1.5rem 0; font-size:.95rem}
-.lbox p{margin:0}
-.lbox .lbox-label{font-weight:600}
-.lbox-concept{background:var(--lb-concept-soft); border-color:var(--lb-concept)}
-.lbox-concept .lbox-label{color:var(--lb-concept)}
-.lbox-helps{background:var(--lb-helps-soft); border-color:var(--lb-helps)}
-.lbox-helps .lbox-label{color:var(--lb-helps)}
-.lbox-prompt{background:var(--lb-prompt-soft); border-color:var(--lb-prompt)}
-.lbox-prompt .lbox-label{color:var(--lb-prompt)}
-.lbox-eval{background:var(--lb-eval-soft); border-color:var(--lb-eval)}
-.lbox-eval .lbox-label{color:var(--lb-eval)}
 
 /* learn-more resource lists inside lessons */
 .learnmore{list-style:none; padding:0; margin:0 0 1.4rem}

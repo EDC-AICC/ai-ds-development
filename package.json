@@ -6,7 +6,6 @@
   "type": "module",
   "scripts": {
     "start": "eleventy --serve",
-    "dev": "eleventy --serve",
     "build": "eleventy",
     "clean": "rm -rf _site",
     "test": "node --test --test-timeout=10000",
@@ -15,6 +14,7 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-    "markdown-it": "^14.3.0"
+    "markdown-it": "^14.3.0",
+    "prismjs": "^1.30.0"
   }
 }

@@ -6,7 +6,7 @@ Course site. Static HTML built with [Eleventy](https://www.11ty.dev/) from markd
 
 ```bash
 npm install
-npm run dev
+npm start
 ```
 
 Serves at <http://localhost:8080>. `npm run build` writes the site to `_site/`.
@@ -70,7 +70,7 @@ navLabel: When AI Fails     # optional: shorter name for the sidebar and Next bu
 
 The sidebar, breadcrumb, and Back/Next buttons are generated from `order` and `title`. Adding a page means adding a file. Adding a unit means adding a folder and its data file.
 
-Modules 1 and 2 use the practice blocks described below. Modules 3 and 4 do not yet.
+Modules 1, 2 and 4 use the practice blocks described below. Module 3 does not yet.
 
 ## Writing a page
 
@@ -127,10 +127,7 @@ What stays with the author:
 | `{% tryit %}…{% endtryit %}` | Hands-on exercise, shown as a card. |
 | `{% tip %}…{% endtip %}` | Short aside with a Tip label. |
 | `{% iconbox "file.png" %}…{% endiconbox %}` | Shaded box with a small image from `src/assets/img/` on the left. |
-| `{% concept %}…{% endconcept %}` | Lesson summary box. Also `aihelps`, `aiprompt`, `aieval`. |
 | `{% notebook "Title", "file.ipynb" %}…{% endnotebook %}` | Colab link for a notebook in `notebooks/`. |
-| `{% slot "video", "note", "180px" %}` | Placeholder for something not built yet. Kinds: activity, video, notebook, figure, lesson. |
-| `{% todo %}…{% endtodo %}` | Author note, shown muted. |
 
 Snippets are defined in `eleventy.config.js`. Markdown works inside paired snippets.
 
@@ -187,7 +184,7 @@ The blocks are defined in `eleventy.config.js` under "practice blocks", styled i
 Add `?embed` to any page URL to get the content without the sidebar and navigation. Add `#section-id` to show one section, or leave it off for the whole page. Add `&theme=light` or `&theme=dark` to match the host page.
 
 ```html
-<iframe src="https://SITE/module-1/04-decision-lab/?embed&theme=light#try-it-yourself-hr-retention-and-burnout-risk-model"
+<iframe src="https://SITE/module-1/04-decision-lab/?embed&theme=light#your-audit-assignment"
         width="100%" height="900" style="border:none"></iframe>
 ```
 
@@ -214,6 +211,12 @@ it locally, run `npm run review-server` (passcode `review`) and open
 it and importing review files people downloaded before it existed.
 
 `npm test` runs the tests for the review logic, the stores and the server.
+
+## Making changes
+
+Wording changes can be made straight on `main` in GitHub's web editor; the site republishes in about a minute. A page that is written wrongly (a practice block with no `[x]`, a section with no id) stops the build. The live site then stays as it was, and the failed run under the repo's Actions tab names the page and the problem.
+
+Changes to the site itself (layouts, styles, scripts, `eleventy.config.js`) go on a branch and in through a pull request.
 
 ## Deployment
 
